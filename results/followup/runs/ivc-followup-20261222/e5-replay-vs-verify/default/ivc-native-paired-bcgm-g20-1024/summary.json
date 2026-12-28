@@ -1,0 +1,17 @@
+{
+  "profile": "native-paired-bcgm-g20",
+  "n": 1024,
+  "workers": 4,
+  "mode": "cached",
+  "bounded": false,
+  "saved_all": false,
+  "publications": 11,
+  "wall_s": 2.7764798530006374,
+  "self_verify_s": 0.155397968,
+  "prover_s": 2.6210818850006374,
+  "longest_update_ms": 708.374755,
+  "final_bytes": 342694,
+  "verify_ms": 28.33,
+  "peak_live_heap_bytes": 428625480,
+  "publications_sha256": "a33a9621315bfc55c91f69d5eb4a24f9a21421ffc4ca5af2ed5057a5ab075709"
+}

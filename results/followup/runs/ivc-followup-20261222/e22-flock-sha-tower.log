@@ -1,0 +1,450 @@
+/home/ubuntu/sha-tower-pkg.tar.gz: OK
+run.py: OK
+c185179c39786938c626791d6601042e1d13d70c119656e4b98d1724508dfd8d  run.py
+79a8455a50809370a372b2ef3038930c0ce290fd84fb86c10b3a6c9e65bf33d2  run_sha_tower.py
+14dfdf3fd8fa2e94fb398c25c2d773c1a1a10f07bc2bd1beda14d48673fdcfbd  patches/sha256-tower.patch
+ab84442da805247b205bd4f981c8239137c8a17a1b01ad879af0409a61aeaf59  sha_tower/Cargo.toml
+5e91ebe38099eac4426172598c1e508adfd394e8e90151675ebb334fb62266ea  sha_tower/Cargo.lock
+f1a9682fe3a76381f22166e086c7cba00a9f955462acf620ae818bfbf948af6e  sha_tower/src/main.rs
+[2026-12-23T06:01:15Z] exporting d5050a6 and applying the patch
+[2026-12-23T06:01:15Z] + cargo build --release --locked --manifest-path /home/ubuntu/scratch/sha-tower/sha-tower-crate/Cargo.toml -j 8
+[2026-12-23T06:01:48Z] oracle: hashlib chain and the binding tag
+[2026-12-23T06:01:48Z] prove K=8 (4096 hashes), repetition 1/3
+[2026-12-23T06:02:01Z] verify K=8 in a fresh process
+[2026-12-23T06:02:09Z] prove K=32 (16384 hashes), repetition 1/3
+[2026-12-23T06:02:37Z] verify K=32 in a fresh process
+[2026-12-23T06:02:45Z] prove K=32 (16384 hashes), repetition 2/3
+[2026-12-23T06:03:14Z] verify K=32 in a fresh process
+[2026-12-23T06:03:22Z] prove K=8 (4096 hashes), repetition 2/3
+[2026-12-23T06:03:34Z] verify K=8 in a fresh process
+[2026-12-23T06:03:43Z] prove K=8 (4096 hashes), repetition 3/3
+[2026-12-23T06:03:55Z] verify K=8 in a fresh process
+[2026-12-23T06:04:03Z] prove K=32 (16384 hashes), repetition 3/3
+[2026-12-23T06:04:32Z] verify K=32 in a fresh process
+[2026-12-23T06:04:40Z] tamper check at K=8
+[2026-12-23T06:04:48Z] BLAKE3 control: matched crate against the clean checkout and against the patched export
+[2026-12-23T06:04:48Z] + cargo build --release --locked --bin flock-tower-matched --manifest-path /home/ubuntu/scratch/sha-tower/matched-clean/Cargo.toml -j 8
+[2026-12-23T06:05:23Z] + cargo build --release --locked --bin flock-tower-matched --manifest-path /home/ubuntu/scratch/sha-tower/matched-patched/Cargo.toml -j 8
+{
+ "label": "AWS m7i.4xlarge, RAYON_NUM_THREADS=4, taskset -c 0-3",
+ "per_K": {
+  "8": {
+   "n_hashes": 4096,
+   "prove_processes": 3,
+   "prove_ok": 3,
+   "verify_processes": 3,
+   "verify_accepted": 3,
+   "h_end_matches_hashlib": true,
+   "bundle_bytes": [
+    297999
+   ],
+   "bundles_identical_across_reps": true,
+   "setup_s": {
+    "median": 7.605771047,
+    "min": 7.596337942,
+    "max": 7.6697441699999995,
+    "n": 3
+   },
+   "online_prove_s": {
+    "median": 4.612366916,
+    "min": 4.603015806,
+    "max": 4.686241482,
+    "n": 3
+   },
+   "root_discharge_s": {
+    "median": 0.042772523,
+    "min": 0.042256498,
+    "max": 0.043584586,
+    "n": 3
+   },
+   "prove_wall_s": {
+    "median": 12.55,
+    "min": 12.45,
+    "max": 12.56,
+    "n": 3
+   },
+   "prove_peak_rss_bytes_time": {
+    "median": 3593838592,
+    "min": 3534848000,
+    "max": 3651280896,
+    "n": 3
+   },
+   "prove_peak_rss_bytes_wait4": {
+    "median": 3593838592,
+    "min": 3534848000,
+    "max": 3651280896,
+    "n": 3
+   },
+   "prove_peak_rss_bytes_self": {
+    "median": 3593838592,
+    "min": 3534848000,
+    "max": 3651280896,
+    "n": 3
+   },
+   "prove_peak_rss_bytes_vmhwm": {
+    "median": 3593838592,
+    "min": 3534848000,
+    "max": 3651280896,
+    "n": 3
+   },
+   "vk_generate_s": {
+    "median": 7.646062425,
+    "min": 7.644720722,
+    "max": 7.648629904,
+    "n": 3
+   },
+   "verify_ms": {
+    "median": 54.388803,
+    "min": 54.008566,
+    "max": 54.450543999999994,
+    "n": 3
+   },
+   "verify_wall_s": {
+    "median": 8.13,
+    "min": 8.13,
+    "max": 8.14,
+    "n": 3
+   },
+   "verify_peak_rss_bytes_time": {
+    "median": 3440640000,
+    "min": 3427086336,
+    "max": 3469115392,
+    "n": 3
+   },
+   "verify_peak_rss_bytes_wait4": {
+    "median": 3440640000,
+    "min": 3427086336,
+    "max": 3469115392,
+    "n": 3
+   },
+   "verify_peak_rss_bytes_self": {
+    "median": 3440640000,
+    "min": 3427086336,
+    "max": 3469115392,
+    "n": 3
+   },
+   "verify_peak_rss_bytes_vmhwm": {
+    "median": 3440640000,
+    "min": 3427086336,
+    "max": 3469115392,
+    "n": 3
+   },
+   "loadavg_range": [
+    2.25048828125,
+    2.896484375
+   ]
+  },
+  "32": {
+   "n_hashes": 16384,
+   "prove_processes": 3,
+   "prove_ok": 3,
+   "verify_processes": 3,
+   "verify_accepted": 3,
+   "h_end_matches_hashlib": true,
+   "bundle_bytes": [
+    297999
+   ],
+   "bundles_identical_across_reps": true,
+   "setup_s": {
+    "median": 7.651171104,
+    "min": 7.624680202,
+    "max": 7.6899096799999995,
+    "n": 3
+   },
+   "online_prove_s": {
+    "median": 20.370447786,
+    "min": 20.254394259,
+    "max": 20.412587236,
+    "n": 3
+   },
+   "root_discharge_s": {
+    "median": 0.046968509,
+    "min": 0.046446936,
+    "max": 0.047874765,
+    "n": 3
+   },
+   "prove_wall_s": {
+    "median": 28.35,
+    "min": 28.15,
+    "max": 28.35,
+    "n": 3
+   },
+   "prove_peak_rss_bytes_time": {
+    "median": 3773698048,
+    "min": 3654209536,
+    "max": 3793522688,
+    "n": 3
+   },
+   "prove_peak_rss_bytes_wait4": {
+    "median": 3773698048,
+    "min": 3654209536,
+    "max": 3793522688,
+    "n": 3
+   },
+   "prove_peak_rss_bytes_self": {
+    "median": 3773698048,
+    "min": 3654209536,
+    "max": 3793522688,
+    "n": 3
+   },
+   "prove_peak_rss_bytes_vmhwm": {
+    "median": 3773698048,
+    "min": 3654209536,
+    "max": 3793522688,
+    "n": 3
+   },
+   "vk_generate_s": {
+    "median": 7.636504822,
+    "min": 7.633173515,
+    "max": 7.710380181,
+    "n": 3
+   },
+   "verify_ms": {
+    "median": 54.062121,
+    "min": 53.469503,
+    "max": 54.319483000000005,
+    "n": 3
+   },
+   "verify_wall_s": {
+    "median": 8.12,
+    "min": 8.11,
+    "max": 8.2,
+    "n": 3
+   },
+   "verify_peak_rss_bytes_time": {
+    "median": 3456327680,
+    "min": 3428679680,
+    "max": 3468591104,
+    "n": 3
+   },
+   "verify_peak_rss_bytes_wait4": {
+    "median": 3456327680,
+    "min": 3428679680,
+    "max": 3468591104,
+    "n": 3
+   },
+   "verify_peak_rss_bytes_self": {
+    "median": 3456327680,
+    "min": 3428679680,
+    "max": 3468591104,
+    "n": 3
+   },
+   "verify_peak_rss_bytes_vmhwm": {
+    "median": 3456327680,
+    "min": 3428679680,
+    "max": 3468591104,
+    "n": 3
+   },
+   "loadavg_range": [
+    2.29833984375,
+    2.9853515625
+   ]
+  }
+ },
+ "tamper": {
+  "leaves": 8,
+  "honest_accepted": true,
+  "all_rejected": true,
+  "n_cases": 25
+ },
+ "blake3": {
+  "control": {
+   "clean": {
+    "prove_exit": 0,
+    "binary_sha256": "21988a41a79c92164370445e274eb6bfd4abd31d058e6d16fdf277c36e1396ec",
+    "root_sha256": "a6cee05c405bdfcd9261056cf6284292b0935006715578b1b21e08867ba36452",
+    "root_bytes": 297999
+   },
+   "patched": {
+    "prove_exit": 0,
+    "binary_sha256": "57683a5fdde79c1551778b2ce73bc7122e9e9d304f307fdb43c07fe56b865374",
+    "root_sha256": "a6cee05c405bdfcd9261056cf6284292b0935006715578b1b21e08867ba36452",
+    "root_bytes": 297999
+   },
+   "clean_verifier_accepts_clean_proof": true,
+   "clean_verifier_accepts_patched_proof": true,
+   "patched_verifier_accepts_clean_proof": true,
+   "patched_verifier_accepts_patched_proof": true,
+   "vk_fingerprint": {
+    "clean": {
+     "base_circuit": "a3ed7a82642ec05bb84a5d75715cacc4468cc855f047af5eb2ee7bcff8e1f5c1",
+     "blocks_per_leaf": 1024,
+     "chain_circuit": "f7a065447042245cccc573887e714d1a9f754583a7d0f120c9753e51d6037fa3",
+     "chain_registry": "c2a387fffa3d06ccf25e341c2faa4e5d9b62015fc3f74a8364206ff08abb24a3",
+     "config": "Chain128",
+     "fl_circuit": "57a212df293320b9d7013c1b2e1cd284955eb1356c619f094ebae0e93ee61216",
+     "outer_registry": "503617249dcb35d7d766340d0b5a0c3e3fb526bc686f3fb402b3a4ea914b9f1b",
+     "publics_len": 4544,
+     "steady_circuit": "f6ddfff87ba73f62e21be4f22ef6d9fabb70349c4ab53d3ffb462d10a11f4424"
+    },
+    "patched": {
+     "base_circuit": "a3ed7a82642ec05bb84a5d75715cacc4468cc855f047af5eb2ee7bcff8e1f5c1",
+     "blocks_per_leaf": 1024,
+     "chain_circuit": "f7a065447042245cccc573887e714d1a9f754583a7d0f120c9753e51d6037fa3",
+     "chain_registry": "c2a387fffa3d06ccf25e341c2faa4e5d9b62015fc3f74a8364206ff08abb24a3",
+     "config": "Chain128",
+     "fl_circuit": "57a212df293320b9d7013c1b2e1cd284955eb1356c619f094ebae0e93ee61216",
+     "outer_registry": "503617249dcb35d7d766340d0b5a0c3e3fb526bc686f3fb402b3a4ea914b9f1b",
+     "publics_len": 4544,
+     "steady_circuit": "f6ddfff87ba73f62e21be4f22ef6d9fabb70349c4ab53d3ffb462d10a11f4424"
+    }
+   },
+   "vk_fingerprints_equal": true,
+   "statements_equal": true,
+   "root_bytes_identical": true,
+   "ok": true
+  },
+  "example": []
+ },
+ "builds": {
+  "sha_tower_build_wall_s": 33.243996143341064,
+  "matched_clean_build_wall_s": 35.33307218551636,
+  "matched_patched_build_wall_s": 3.071049213409424
+ },
+ "work_disk_bytes": 464277524,
+ "work_disk_bytes_by_dir": {
+  "matched-clean": 65618,
+  "matched-patched": 65579,
+  "proofs": 2383992,
+  "sha-tower-crate": 33236,
+  "target-clean": 213437151,
+  "target-sha": 239080284,
+  "upstream-sha256": 9211664
+ },
+ "total_wall_s": 298.04109954833984
+}
+[2026-12-23T06:06:13Z] all checks passed (298 s)
+[2026-12-23T06:06:13Z] reusing the existing export and build
+[2026-12-23T06:06:13Z] oracle: hashlib chain and the binding tag
+[2026-12-23T06:06:13Z] prove K=128 (65536 hashes), repetition 1/3
+[2026-12-23T06:07:44Z] verify K=128 in a fresh process
+[2026-12-23T06:07:52Z] prove K=128 (65536 hashes), repetition 2/3
+[2026-12-23T06:09:22Z] verify K=128 in a fresh process
+[2026-12-23T06:09:31Z] prove K=128 (65536 hashes), repetition 3/3
+[2026-12-23T06:11:01Z] verify K=128 in a fresh process
+{
+ "label": "AWS m7i.4xlarge, RAYON_NUM_THREADS=4, taskset -c 0-3",
+ "per_K": {
+  "128": {
+   "n_hashes": 65536,
+   "prove_processes": 3,
+   "prove_ok": 3,
+   "verify_processes": 3,
+   "verify_accepted": 3,
+   "h_end_matches_hashlib": true,
+   "bundle_bytes": [
+    297999
+   ],
+   "bundles_identical_across_reps": true,
+   "setup_s": {
+    "median": 7.641226807,
+    "min": 7.630197614,
+    "max": 7.718605886,
+    "n": 3
+   },
+   "online_prove_s": {
+    "median": 82.41772082,
+    "min": 82.111434368,
+    "max": 82.708416818,
+    "n": 3
+   },
+   "root_discharge_s": {
+    "median": 0.049215374,
+    "min": 0.048114737,
+    "max": 0.050409917,
+    "n": 3
+   },
+   "prove_wall_s": {
+    "median": 90.35,
+    "min": 90.14,
+    "max": 90.65,
+    "n": 3
+   },
+   "prove_peak_rss_bytes_time": {
+    "median": 3920982016,
+    "min": 3875061760,
+    "max": 3931475968,
+    "n": 3
+   },
+   "prove_peak_rss_bytes_wait4": {
+    "median": 3920982016,
+    "min": 3875061760,
+    "max": 3931475968,
+    "n": 3
+   },
+   "prove_peak_rss_bytes_self": {
+    "median": 3920982016,
+    "min": 3875061760,
+    "max": 3931475968,
+    "n": 3
+   },
+   "prove_peak_rss_bytes_vmhwm": {
+    "median": 3920982016,
+    "min": 3875061760,
+    "max": 3931475968,
+    "n": 3
+   },
+   "vk_generate_s": {
+    "median": 7.731910044,
+    "min": 7.681049755,
+    "max": 7.74318591,
+    "n": 3
+   },
+   "verify_ms": {
+    "median": 53.651298,
+    "min": 52.656066,
+    "max": 54.488434000000005,
+    "n": 3
+   },
+   "verify_wall_s": {
+    "median": 8.21,
+    "min": 8.17,
+    "max": 8.24,
+    "n": 3
+   },
+   "verify_peak_rss_bytes_time": {
+    "median": 3476418560,
+    "min": 3454070784,
+    "max": 3498000384,
+    "n": 3
+   },
+   "verify_peak_rss_bytes_wait4": {
+    "median": 3476418560,
+    "min": 3454070784,
+    "max": 3498000384,
+    "n": 3
+   },
+   "verify_peak_rss_bytes_self": {
+    "median": 3476418560,
+    "min": 3454070784,
+    "max": 3498000384,
+    "n": 3
+   },
+   "verify_peak_rss_bytes_vmhwm": {
+    "median": 3476418560,
+    "min": 3454070784,
+    "max": 3498000384,
+    "n": 3
+   },
+   "loadavg_range": [
+    2.6279296875,
+    3.07568359375
+   ]
+  }
+ },
+ "tamper": null,
+ "blake3": null,
+ "builds": {},
+ "work_disk_bytes": 465171521,
+ "work_disk_bytes_by_dir": {
+  "matched-clean": 65618,
+  "matched-patched": 65579,
+  "proofs": 3277989,
+  "sha-tower-crate": 33236,
+  "target-clean": 213437151,
+  "target-sha": 239080284,
+  "upstream-sha256": 9211664
+ },
+ "total_wall_s": 295.9356880187988
+}
+[2026-12-23T06:11:09Z] all checks passed (296 s)

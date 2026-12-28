@@ -1,0 +1,71 @@
+{
+  "blake3_impl": "blake3 crate 1.8 (runtime CPU feature detection; 64 bytes of XOF output per step), as linked into the verifier",
+  "build": {
+    "debug_assertions": false,
+    "domain": "flock-blake3-chain-v1",
+    "env_PCS_TRACE": null,
+    "env_RAYON_NUM_THREADS": null,
+    "hash": "blake3",
+    "rayon_threads": 4,
+    "target_features": {
+      "avx2": true,
+      "avx512f": true,
+      "gfni": true,
+      "neon": false,
+      "pclmulqdq": true,
+      "sha": true,
+      "vpclmulqdq": true
+    }
+  },
+  "digest": "f9b4f96e436dccf1c8c67e9bb079e827411e9683ad1e73ec4a273784c4179ce8510e506ce1d844e0a1e80419aace3d7de09a6e2a27d2d60329f3ba2344592a6f",
+  "every": 1024,
+  "full_ms_median": 0.30902,
+  "full_ms_runs": [
+    0.315694,
+    0.297155,
+    0.297365,
+    0.30902,
+    0.297138,
+    0.31249099999999996,
+    0.35759799999999997
+  ],
+  "h0": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "mode": "replay",
+  "n": 4096,
+  "ns_per_hash": 75.4443359375,
+  "releases": [
+    {
+      "digest": "4c30cfc5f22a7a9488c20bd16ce02c01e45601ee4dd9a9bb87abf7a4fae0d98aa06587fac5ec70c1e684d0f3cd9916cd2c5a8f23e638a34b847d60c0259974c9",
+      "hashes": 1024,
+      "new_hashes": 1024,
+      "new_ms": 0.074364,
+      "prefix_ms": 0.07444999999999999,
+      "t": 1
+    },
+    {
+      "digest": "48c5a83f53aabb117fe13f363fd4dbc51a00557b276e1ec54430fc7276ea70d606a3263b7006cd00d87493245b9cf537d7e77fc4335f9d27ddb3b1f24364079d",
+      "hashes": 2048,
+      "new_hashes": 1024,
+      "new_ms": 0.074229,
+      "prefix_ms": 0.148881,
+      "t": 2
+    },
+    {
+      "digest": "ca3b2717d122bf8aea8ce5586dc388f429580e10aef65bb7f38f9dbd87f12547dd38396a1dde42893664fa279f4db6add99ae976248b03e03a39afeadc1eb5fa",
+      "hashes": 3072,
+      "new_hashes": 1024,
+      "new_ms": 0.076603,
+      "prefix_ms": 0.229868,
+      "t": 3
+    },
+    {
+      "digest": "f9b4f96e436dccf1c8c67e9bb079e827411e9683ad1e73ec4a273784c4179ce8510e506ce1d844e0a1e80419aace3d7de09a6e2a27d2d60329f3ba2344592a6f",
+      "hashes": 4096,
+      "new_hashes": 1024,
+      "new_ms": 0.074385,
+      "prefix_ms": 0.29748600000000003,
+      "t": 4
+    }
+  ],
+  "reps": 7
+}

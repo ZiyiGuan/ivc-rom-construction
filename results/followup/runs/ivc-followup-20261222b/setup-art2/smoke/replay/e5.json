@@ -1,0 +1,462 @@
+{
+  "empty_process": {
+    "hashes": 0,
+    "start": "0000000000000000000000000000000000000000000000000000000000000000",
+    "processes": [
+      {
+        "checked": true,
+        "cold_ms": 0.000283,
+        "digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hw_sha_feature": true,
+        "main_ms": 0.102082,
+        "max_ms": 2.9e-05,
+        "mean_ms": 2.585714285714286e-05,
+        "median_ms": 2.4999999999999998e-05,
+        "min_ms": 2.4e-05,
+        "mode": "replay",
+        "n": 0,
+        "p10_ms": 2.4999999999999998e-05,
+        "p90_ms": 2.8e-05,
+        "per_hash_ns_median": null,
+        "repeat": 21,
+        "sha256_backend": "x86_64 SHA-NI",
+        "start": "0000000000000000000000000000000000000000000000000000000000000000",
+        "timer_resolution_ns": 21.0,
+        "wall_ms": 1.2373249999200198,
+        "startup_ms": 1.1352429999200198,
+        "rss_bytes": 19578880
+      }
+    ],
+    "cold_ms": 0.000283,
+    "median_ms": 2.4999999999999998e-05,
+    "min_ms": 2.4e-05,
+    "per_hash_ns": null,
+    "startup_ms": 1.1352429999200198,
+    "wall_ms": 1.2373249999200198,
+    "sha256_backend": "x86_64 SHA-NI"
+  },
+  "lengths": {
+    "16384": {
+      "summary": {
+        "profile": "native-paired-bcgm-g20",
+        "n": 16384,
+        "presentation": "/home/ubuntu/art2/ivc-rom-artifact/checks/native-paired-bcgm-g20-16384.bin",
+        "source": "bundled fixture",
+        "presentation_bytes": 284175,
+        "presentation_sha256": "6f5af31c418c69b91a6ddece96ca93704db7b7d810003110ef16a4b6311182e7",
+        "sha256_backend": "x86_64 SHA-NI",
+        "workers": 4,
+        "certificates": 2,
+        "uncovered_hashes": 4096,
+        "new_hashes": 84,
+        "fresh_replay_cold_ms": 0.872725,
+        "fresh_replay_median_ms": 0.8465659999999999,
+        "fresh_replay_min_ms": 0.814974,
+        "replay_ns_per_hash": 51.67028808593749,
+        "fresh_verify_cold_ms": 29.104263,
+        "fresh_verify_median_ms": 28.944802,
+        "fresh_verify_min_ms": 28.871912,
+        "verify_proof_checks_median_ms": 28.7242955,
+        "verify_replay_median_ms": 0.21128950000000002,
+        "verify_framing_median_ms": 0.009216999999999587,
+        "verify_proof_checks_cold_ms": 28.880035,
+        "verify_replay_cold_ms": 0.20930600000000002,
+        "verify_setup_ms": 114.664918,
+        "control_replay_of_uncovered_median_ms": 0.209412,
+        "fresh_ratio_verify_over_replay": 34.19083922576622,
+        "fresh_ratio_cold": 33.348721533128995,
+        "fresh_ratio_with_setup": 164.73594889570026,
+        "trusting_replay_median_ms": 0.004135,
+        "trusting_replay_cold_ms": 0.007182999999999999,
+        "trusting_ratio_verify_over_replay": 6999.952116082225,
+        "replay_startup_ms": 1.1531510000294105,
+        "verify_startup_ms": 5.364101999902402,
+        "verify_rss_bytes": 71643136,
+        "empty_process_wall_ms": 1.2373249999200198
+      },
+      "verification": {
+        "cold": {
+          "total_ms": 29.104263,
+          "replay_ms": 0.20930600000000002,
+          "check_ms": 28.880035,
+          "framing_ms": 0.014921999999998548
+        },
+        "warm": {
+          "total_ms": 28.944802,
+          "replay_ms": 0.21128950000000002,
+          "check_ms": 28.7242955,
+          "framing_ms": 0.009216999999999587
+        },
+        "min_total_ms": 28.871912,
+        "setup_ms": 114.664918,
+        "read_ms": 0.076962,
+        "endpoint_ms": 0.8376180000000001,
+        "wall_ms": 312.7903269999024,
+        "startup_ms": 5.364101999902402,
+        "rss_bytes": 71643136,
+        "certificates": 2,
+        "replay_hashes": 4096,
+        "cover": [
+          [
+            0,
+            8192,
+            true
+          ],
+          [
+            8192,
+            4096,
+            true
+          ],
+          [
+            12288,
+            2048,
+            false
+          ],
+          [
+            14336,
+            1024,
+            false
+          ],
+          [
+            15360,
+            512,
+            false
+          ],
+          [
+            15872,
+            256,
+            false
+          ],
+          [
+            16128,
+            128,
+            false
+          ],
+          [
+            16256,
+            64,
+            false
+          ],
+          [
+            16320,
+            32,
+            false
+          ],
+          [
+            16352,
+            16,
+            false
+          ],
+          [
+            16368,
+            8,
+            false
+          ],
+          [
+            16376,
+            4,
+            false
+          ],
+          [
+            16380,
+            2,
+            false
+          ],
+          [
+            16382,
+            1,
+            false
+          ],
+          [
+            16383,
+            1,
+            false
+          ]
+        ],
+        "processes": [
+          {
+            "certificates": 2,
+            "cover": [
+              [
+                0,
+                8192,
+                true
+              ],
+              [
+                8192,
+                4096,
+                true
+              ],
+              [
+                12288,
+                2048,
+                false
+              ],
+              [
+                14336,
+                1024,
+                false
+              ],
+              [
+                15360,
+                512,
+                false
+              ],
+              [
+                15872,
+                256,
+                false
+              ],
+              [
+                16128,
+                128,
+                false
+              ],
+              [
+                16256,
+                64,
+                false
+              ],
+              [
+                16320,
+                32,
+                false
+              ],
+              [
+                16352,
+                16,
+                false
+              ],
+              [
+                16368,
+                8,
+                false
+              ],
+              [
+                16376,
+                4,
+                false
+              ],
+              [
+                16380,
+                2,
+                false
+              ],
+              [
+                16382,
+                1,
+                false
+              ],
+              [
+                16383,
+                1,
+                false
+              ]
+            ],
+            "endpoint_ms": 0.8376180000000001,
+            "in_process_ms": 307.426225,
+            "mode": "verify-split",
+            "n": 16384,
+            "negative_checks": 9,
+            "peak_heap_bytes": 66950305,
+            "peak_rss_bytes": 71643136,
+            "presentation_sha256": "6f5af31c418c69b91a6ddece96ca93704db7b7d810003110ef16a4b6311182e7",
+            "profile": "native-paired-bcgm-g20",
+            "public_bytes": 284175,
+            "read_ms": 0.076962,
+            "replay_hashes": 4096,
+            "replayed": [
+              [
+                12288,
+                2048
+              ],
+              [
+                14336,
+                1024
+              ],
+              [
+                15360,
+                512
+              ],
+              [
+                15872,
+                256
+              ],
+              [
+                16128,
+                128
+              ],
+              [
+                16256,
+                64
+              ],
+              [
+                16320,
+                32
+              ],
+              [
+                16352,
+                16
+              ],
+              [
+                16368,
+                8
+              ],
+              [
+                16376,
+                4
+              ],
+              [
+                16380,
+                2
+              ],
+              [
+                16382,
+                1
+              ],
+              [
+                16383,
+                1
+              ]
+            ],
+            "samples": [
+              {
+                "check_ms": 28.880035,
+                "framing_ms": 0.014921999999998548,
+                "replay_ms": 0.20930600000000002,
+                "total_ms": 29.104263
+              },
+              {
+                "check_ms": 28.653938,
+                "framing_ms": 0.008607999999998839,
+                "replay_ms": 0.209366,
+                "total_ms": 28.871912
+              },
+              {
+                "check_ms": 28.794653,
+                "framing_ms": 0.009826000000000334,
+                "replay_ms": 0.213213,
+                "total_ms": 29.017692
+              }
+            ],
+            "setup_ms": 114.664918,
+            "sha256_backend": "x86_64 SHA-NI",
+            "t": 164,
+            "workers": 4,
+            "wall_ms": 312.7903269999024,
+            "rss_bytes": 71643136,
+            "line": "Verified saved presentation at 16384 in 29.10 ms. Passed 9 negative checks."
+          }
+        ]
+      },
+      "replay_full": {
+        "hashes": 16384,
+        "start": "0000000000000000000000000000000000000000000000000000000000000000",
+        "processes": [
+          {
+            "checked": true,
+            "cold_ms": 0.872725,
+            "digest": "cff6a055443c520f3fe3b25c4a2e2bea7f1a5277cde9c99c8a91ad3325bf269f",
+            "hw_sha_feature": true,
+            "main_ms": 18.802554,
+            "max_ms": 0.883208,
+            "mean_ms": 0.849557238095238,
+            "median_ms": 0.8465659999999999,
+            "min_ms": 0.814974,
+            "mode": "replay",
+            "n": 16384,
+            "p10_ms": 0.828338,
+            "p90_ms": 0.873027,
+            "per_hash_ns_median": 51.67028808593749,
+            "repeat": 21,
+            "sha256_backend": "x86_64 SHA-NI",
+            "start": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timer_resolution_ns": 21.0,
+            "wall_ms": 19.95570500002941,
+            "startup_ms": 1.1531510000294105,
+            "rss_bytes": 21544960
+          }
+        ],
+        "cold_ms": 0.872725,
+        "median_ms": 0.8465659999999999,
+        "min_ms": 0.814974,
+        "per_hash_ns": 51.67028808593749,
+        "startup_ms": 1.1531510000294105,
+        "wall_ms": 19.95570500002941,
+        "sha256_backend": "x86_64 SHA-NI"
+      },
+      "replay_new": {
+        "hashes": 84,
+        "start": "b3611e5582db72680dd64ba901a98254c76c8f2ca745cfbee17603d5e2626cbb",
+        "processes": [
+          {
+            "checked": true,
+            "cold_ms": 0.007182999999999999,
+            "digest": "cff6a055443c520f3fe3b25c4a2e2bea7f1a5277cde9c99c8a91ad3325bf269f",
+            "hw_sha_feature": true,
+            "main_ms": 0.19183899999999998,
+            "max_ms": 0.022286,
+            "mean_ms": 0.004999238095238096,
+            "median_ms": 0.004135,
+            "min_ms": 0.004127,
+            "mode": "replay",
+            "n": 84,
+            "p10_ms": 0.004129,
+            "p90_ms": 0.004145,
+            "per_hash_ns_median": 49.226190476190474,
+            "repeat": 21,
+            "sha256_backend": "x86_64 SHA-NI",
+            "start": "b3611e5582db72680dd64ba901a98254c76c8f2ca745cfbee17603d5e2626cbb",
+            "timer_resolution_ns": 20.0,
+            "wall_ms": 1.1442929999248008,
+            "startup_ms": 0.9524539999248008,
+            "rss_bytes": 21544960
+          }
+        ],
+        "cold_ms": 0.007182999999999999,
+        "median_ms": 0.004135,
+        "min_ms": 0.004127,
+        "per_hash_ns": 49.226190476190474,
+        "startup_ms": 0.9524539999248008,
+        "wall_ms": 1.1442929999248008,
+        "sha256_backend": "x86_64 SHA-NI"
+      },
+      "replay_uncovered": {
+        "hashes": 4096,
+        "start": "a19fc16162d911bb56dfa2c1f9a19ee18b108ebdc99fd507332ddb2fd738d04e",
+        "processes": [
+          {
+            "checked": true,
+            "cold_ms": 0.208924,
+            "digest": "cff6a055443c520f3fe3b25c4a2e2bea7f1a5277cde9c99c8a91ad3325bf269f",
+            "hw_sha_feature": true,
+            "main_ms": 4.840547,
+            "max_ms": 0.24060299999999998,
+            "mean_ms": 0.21611147619047624,
+            "median_ms": 0.209412,
+            "min_ms": 0.202245,
+            "mode": "replay",
+            "n": 4096,
+            "p10_ms": 0.20235,
+            "p90_ms": 0.234029,
+            "per_hash_ns_median": 51.1259765625,
+            "repeat": 21,
+            "sha256_backend": "x86_64 SHA-NI",
+            "start": "a19fc16162d911bb56dfa2c1f9a19ee18b108ebdc99fd507332ddb2fd738d04e",
+            "timer_resolution_ns": 23.0,
+            "wall_ms": 5.783647000043857,
+            "startup_ms": 0.9431000000438567,
+            "rss_bytes": 21544960
+          }
+        ],
+        "cold_ms": 0.208924,
+        "median_ms": 0.209412,
+        "min_ms": 0.202245,
+        "per_hash_ns": 51.1259765625,
+        "startup_ms": 0.9431000000438567,
+        "wall_ms": 5.783647000043857,
+        "sha256_backend": "x86_64 SHA-NI"
+      }
+    }
+  }
+}

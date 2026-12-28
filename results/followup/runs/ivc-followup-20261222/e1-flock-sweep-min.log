@@ -1,0 +1,13 @@
+[1/6] n=16384 cutoff=256 rep=1
+   done checks_ok=True prover 5.16s final 1683940 B
+[2/6] n=16384 cutoff=1024 rep=1
+   done checks_ok=True prover 2.57s final 1011156 B
+[3/6] n=16384 cutoff=1024 rep=2
+   done checks_ok=True prover 2.54s final 1011156 B
+[4/6] n=16384 cutoff=256 rep=2
+   done checks_ok=True prover 5.10s final 1683940 B
+[5/6] n=16384 cutoff=256 rep=3
+   done checks_ok=True prover 5.06s final 1683940 B
+[6/6] n=16384 cutoff=1024 rep=3
+   done checks_ok=True prover 2.53s final 1011156 B
+{"out": "/home/ubuntu/results/ivc-followup-20261222/e1-flock-sweep-min", "runs": 6, "all_ok": true}

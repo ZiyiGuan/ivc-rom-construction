@@ -1,0 +1,5 @@
+plonky2 chunks: circuit=cyclic n=34 batch=100 config=std k=17 workers=4
+cyclic circuit: 2^15 rows (30563 gates before build, 30648 before padding), 85 public inputs, setup 18.0s
+cyclic publication   1:    34 hashes, 2 chunks, 7.31s, 153852 proof bytes for the prefix, 249fb432e3f5650ea9c5e96f56e717883e2cb68090a02e542dcac0a3316f2cb1
+cyclic: 2 chunks, median witness 158 ms + proving 3494 ms, total 7.3s; 307704 proof bytes in all
+peak RSS 1361 MiB

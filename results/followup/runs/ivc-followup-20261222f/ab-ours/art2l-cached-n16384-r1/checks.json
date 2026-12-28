@@ -1,0 +1,20 @@
+{
+ "same_bytes": {
+  "16384": {
+   "runs": 1,
+   "distinct": 1,
+   "ok": true,
+   "provers": [
+    "cached"
+   ]
+  }
+ },
+ "runs": {
+  "ours-cached-g20-cap8192-n16384-r1": {
+   "checks_ok": true,
+   "error": null
+  }
+ },
+ "all_ok": true,
+ "provisional_reference": {}
+}

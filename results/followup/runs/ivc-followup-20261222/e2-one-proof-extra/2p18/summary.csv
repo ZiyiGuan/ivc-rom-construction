@@ -1,0 +1,2 @@
+profile,n,prover,workers,setup_ms,native_ms,prove_ms,verify_ms,verify_setup_ms,proof_bytes,proof_sha256,peak_heap_bytes,prove_heap_bytes,peak_rss_bytes,process_peak_rss_bytes,verify_peak_rss_bytes,wall_s,ivc_proved_hashes,ivc_cap8192_proved_hashes,ivc_over_one_prove
+native-paired-bcgm-g20,262144,low-memory,4,91.380562,13.296606,666364.010868,18.084945,89.66076100000001,558165,53efe93b889b34f84d726149b0ea1a8c4bf2c5d90e1aeeb6b8e64c4134d4b89a,1143792397,1143792397,1181310976,1181310976,71569408,666.5169591820013,1007616,385024,

@@ -1,0 +1,112 @@
+{
+  "abandoned_pending": [],
+  "abandoned_running": {
+    "deadline": 48,
+    "pub_end": 32,
+    "pub_start": 0
+  },
+  "block_r1cs_ms": 827.8114509999999,
+  "build": {
+    "debug_assertions": false,
+    "domain": "flock-sha256-chain-v1",
+    "env_PCS_TRACE": null,
+    "env_RAYON_NUM_THREADS": "4",
+    "rayon_threads": 4,
+    "target_features": {
+      "avx2": true,
+      "avx512f": true,
+      "gfni": true,
+      "neon": false,
+      "pclmulqdq": true,
+      "sha": true,
+      "vpclmulqdq": true
+    }
+  },
+  "every": 100,
+  "h_final": "f34fce81c22cd52be6ede2808cda3a2f269bb810d9b14bed56e3acaf9d6d1c35",
+  "intervals_done": 2,
+  "latency_max_ms": 171.52052,
+  "latency_median_ms": 0.000456,
+  "latency_p99_ms": 171.52052,
+  "max_hashes": 0,
+  "mem_end": {
+    "process_peak_mib": 806.109375,
+    "vmhwm_mib": 806.109375,
+    "vmrss_mib": 661.75
+  },
+  "min_hashes": 1024,
+  "mode": "incremental",
+  "n": 4096,
+  "opt": false,
+  "prefix": {
+    "between_releases_ms": {
+      "max": 171.72727400000002,
+      "median": 0.039335999999999996,
+      "n": 40,
+      "p95": 2.570856,
+      "p99": 171.72727400000002
+    },
+    "cumulative_follower_bytes": 714524,
+    "cumulative_prefix_bytes": 7077596,
+    "final": {
+      "hashes": 4096,
+      "n_proofs": 2,
+      "prefix_bytes": 707276,
+      "prefix_sha256": "4ebb53fc066b8b40256885f953b23b2af4cacb08c25ca31381daef248e289cd6",
+      "proof_bytes": 707008,
+      "publication": 41,
+      "replay_hashes": 896,
+      "state_bytes": 64
+    },
+    "max_prefix_bytes": 707276,
+    "params": {
+      "every": 100,
+      "format_version": 1,
+      "h0": "0000000000000000000000000000000000000000000000000000000000000000",
+      "max_hashes": 0,
+      "min_hashes": 1024,
+      "opt": false,
+      "param_id": "275d8b2a722a82e102ae8ce2a46bd0aa9b47a5cb1809282d115e5b9a5e24914b",
+      "param_string": "flock-chain-prefix;version=1;domain=flock-sha256-chain-v1;flock=d5050a6baaccec3270c0609dd74c9f8d75dd5f24;pcs=ligerito-fast;statement=sha256-iterated-on-32-raw-bytes;schedule=dyadic-publications-ready-half-v1;every=100;min_hashes=1024;max_hashes=0;opt=0;h0=0000000000000000000000000000000000000000000000000000000000000000",
+      "schedule": "dyadic-publications-ready-half-v1"
+    },
+    "proof_store_peak_bytes": 707008,
+    "release_latency_ms": {
+      "max": 171.707708,
+      "median": 0.004254,
+      "n": 41,
+      "p95": 0.055167,
+      "p99": 171.707708
+    },
+    "wait_ms": {
+      "max": 171.52052,
+      "median": 0.000456,
+      "n": 41,
+      "p95": 0.003043,
+      "p99": 171.52052
+    },
+    "write": "all"
+  },
+  "process_ms_to_here": 1079.663366,
+  "publications": 41,
+  "publications_released_within_1ms": 39,
+  "released_last_ms": 1079.550665,
+  "setup_log": [
+    {
+      "build_block_r1cs_ms": 537.622245,
+      "csc_lincheck_circuit_ms": 290.061201,
+      "mem_after": {
+        "process_peak_mib": 584.1875,
+        "vmhwm_mib": 584.1875,
+        "vmrss_mib": 584.1875
+      },
+      "mem_before": {
+        "process_peak_mib": 3.74609375,
+        "vmhwm_mib": 3.74609375,
+        "vmrss_mib": 3.7421875
+      },
+      "nu0": 8,
+      "what": "block_r1cs"
+    }
+  ]
+}

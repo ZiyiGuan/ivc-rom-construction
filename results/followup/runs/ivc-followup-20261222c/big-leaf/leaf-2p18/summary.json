@@ -1,0 +1,180 @@
+{
+ "label": "AWS m7i.4xlarge, RAYON_NUM_THREADS=4, taskset -c 0-3",
+ "per_run": {
+  "262144:4": {
+   "hashes_per_leaf": 262144,
+   "leaves": 4,
+   "n_hashes": 1048576,
+   "leaf_m": 33,
+   "nodes": 3,
+   "first_level_nodes": 2,
+   "spine_nodes_incl_base": 1,
+   "prove_processes": 1,
+   "prove_ok": 1,
+   "killed_rss_limit": [],
+   "verify_processes": 1,
+   "verify_accepted": 1,
+   "h_end_matches_hashlib": true,
+   "bundle_bytes": [
+    298047
+   ],
+   "bundles_identical_across_reps": true,
+   "setup_s": {
+    "median": 37.454336623,
+    "min": 37.454336623,
+    "max": 37.454336623,
+    "n": 1
+   },
+   "online_prove_s": {
+    "median": 20.57647465,
+    "min": 20.57647465,
+    "max": 20.57647465,
+    "n": 1
+   },
+   "root_discharge_s": {
+    "median": 0.05099676,
+    "min": 0.05099676,
+    "max": 0.05099676,
+    "n": 1
+   },
+   "prove_wall_s": {
+    "median": 58.85,
+    "min": 58.85,
+    "max": 58.85,
+    "n": 1
+   },
+   "prove_peak_rss_bytes_time": {
+    "median": 15873671168,
+    "min": 15873671168,
+    "max": 15873671168,
+    "n": 1
+   },
+   "prove_peak_rss_bytes_wait4": {
+    "median": 15873671168,
+    "min": 15873671168,
+    "max": 15873671168,
+    "n": 1
+   },
+   "prove_peak_rss_bytes_self": {
+    "median": 15873671168,
+    "min": 15873671168,
+    "max": 15873671168,
+    "n": 1
+   },
+   "prove_peak_rss_bytes_vmhwm": {
+    "median": 15873671168,
+    "min": 15873671168,
+    "max": 15873671168,
+    "n": 1
+   },
+   "vk_generate_s": {
+    "median": 37.604924494,
+    "min": 37.604924494,
+    "max": 37.604924494,
+    "n": 1
+   },
+   "verify_ms": {
+    "median": 64.86129,
+    "min": 64.86129,
+    "max": 64.86129,
+    "n": 1
+   },
+   "verify_wall_s": {
+    "median": 38.44,
+    "min": 38.44,
+    "max": 38.44,
+    "n": 1
+   },
+   "verify_peak_rss_bytes_wait4": {
+    "median": 15684648960,
+    "min": 15684648960,
+    "max": 15684648960,
+    "n": 1
+   },
+   "verify_peak_rss_bytes_self": {
+    "median": 15684648960,
+    "min": 15684648960,
+    "max": 15684648960,
+    "n": 1
+   },
+   "loadavg_range": [
+    3.13671875,
+    3.95458984375
+   ],
+   "online_n_nodes": {
+    "median": 3,
+    "min": 3,
+    "max": 3,
+    "n": 1
+   },
+   "online_leaf_s_sum": {
+    "median": 17.877885000000003,
+    "min": 17.877885000000003,
+    "max": 17.877885000000003,
+    "n": 1
+   },
+   "online_leaf_ms_median": {
+    "median": 4476.044,
+    "min": 4476.044,
+    "max": 4476.044,
+    "n": 1
+   },
+   "online_fl_s_sum": {
+    "median": 1.6769969999999998,
+    "min": 1.6769969999999998,
+    "max": 1.6769969999999998,
+    "n": 1
+   },
+   "online_fl_ms_median": {
+    "median": 838.4984999999999,
+    "min": 838.4984999999999,
+    "max": 838.4984999999999,
+    "n": 1
+   },
+   "online_base_ms": {
+    "median": 749.636,
+    "min": 749.636,
+    "max": 749.636,
+    "n": 1
+   },
+   "online_spine_s_sum": {
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 1
+   },
+   "online_spine_ms_median": null,
+   "online_nodes_s_sum": {
+    "median": 2.426633,
+    "min": 2.426633,
+    "max": 2.426633,
+    "n": 1
+   },
+   "online_node_ms_mean": {
+    "median": 808.8776666666666,
+    "min": 808.8776666666666,
+    "max": 808.8776666666666,
+    "n": 1
+   },
+   "online_walk_wait_s_sum": {
+    "median": 0.198019,
+    "min": 0.198019,
+    "max": 0.198019,
+    "n": 1
+   }
+  }
+ },
+ "tamper": [
+  {
+   "hashes_per_leaf": 262144,
+   "leaves": 4,
+   "honest_accepted": true,
+   "all_rejected": true,
+   "n_cases": 25
+  }
+ ],
+ "identity": null,
+ "builds": {},
+ "work_disk_bytes": 444336343,
+ "total_wall_s": 136.51859879493713
+}

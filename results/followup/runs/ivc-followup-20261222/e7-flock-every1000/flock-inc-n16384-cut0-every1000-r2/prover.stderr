@@ -1,0 +1,12 @@
+[incremental] proved (0, 2] k=1 hashes=2000 deadline=3 190.0 ms bytes=392544
+[incremental] proved (2, 4] k=1 hashes=2000 deadline=5 90.6 ms bytes=392544
+[incremental] proved (0, 4] k=2 hashes=4000 deadline=6 211.2 ms bytes=410008
+[incremental] proved (4, 6] k=1 hashes=2000 deadline=7 79.9 ms bytes=392544
+[incremental] proved (6, 8] k=1 hashes=2000 deadline=9 81.2 ms bytes=392544
+[incremental] proved (4, 8] k=2 hashes=4000 deadline=10 124.8 ms bytes=410008
+[incremental] proved (8, 10] k=1 hashes=2000 deadline=11 78.7 ms bytes=392544
+[incremental] proved (0, 8] k=3 hashes=8000 deadline=12 311.9 ms bytes=340376
+[incremental] proved (10, 12] k=1 hashes=2000 deadline=13 70.5 ms bytes=392544
+[incremental] proved (8, 12] k=2 hashes=4000 deadline=14 102.0 ms bytes=410008
+[incremental] proved (12, 14] k=1 hashes=2000 deadline=15 63.8 ms bytes=392544
+[incremental] proved (14, 16] k=1 hashes=2000 deadline=17 61.1 ms bytes=392544

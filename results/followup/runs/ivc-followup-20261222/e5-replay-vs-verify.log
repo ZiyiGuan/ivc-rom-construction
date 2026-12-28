@@ -1,0 +1,11 @@
+   1024 hashes  replay 0.0493 ms (cold 0.0525)  verify 28.124 ms = checks 28.103 + replay 0.0130 (256 hashes) + framing 0.0070  ratio 570.8x  | trusting: 24 new hashes 0.0012 ms, ratio 23574x
+   4096 hashes  replay 0.1951 ms (cold 0.1999)  verify 28.395 ms = checks 28.338 + replay 0.0492 (1024 hashes) + framing 0.0074  ratio 145.5x  | trusting: 96 new hashes 0.0046 ms, ratio 6204x
+  16384 hashes  replay 0.7898 ms (cold 0.7989)  verify 28.133 ms = checks 27.927 + replay 0.1978 (4096 hashes) + framing 0.0076  ratio 35.6x  | trusting: 84 new hashes 0.0040 ms, ratio 6991x
+   1024 hashes  replay 0.0488 ms (cold 0.0517)  verify 28.025 ms = checks 28.006 + replay 0.0129 (256 hashes) + framing 0.0070  ratio 574.3x  | trusting: 24 new hashes 0.0012 ms, ratio 23771x
+   4096 hashes  replay 0.1970 ms (cold 0.2010)  verify 28.311 ms = checks 28.254 + replay 0.0492 (1024 hashes) + framing 0.0076  ratio 143.7x  | trusting: 96 new hashes 0.0046 ms, ratio 6186x
+  16384 hashes  replay 0.7988 ms (cold 0.8212)  verify 28.200 ms = checks 27.990 + replay 0.1958 (4096 hashes) + framing 0.0079  ratio 35.3x  | trusting: 84 new hashes 0.0041 ms, ratio 6941x
+   1024 hashes  replay 0.0493 ms (cold 0.0530)  verify 28.220 ms = checks 28.199 + replay 0.0130 (256 hashes) + framing 0.0075  ratio 572.5x  | trusting: 24 new hashes 0.0012 ms, ratio 23674x
+   4096 hashes  replay 0.2022 ms (cold 0.2052)  verify 28.533 ms = checks 28.470 + replay 0.0503 (1024 hashes) + framing 0.0075  ratio 141.1x  | trusting: 96 new hashes 0.0047 ms, ratio 6080x
+  16384 hashes  replay 0.7888 ms (cold 0.7984)  verify 41.849 ms = checks 41.620 + replay 0.1962 (4096 hashes) + framing 0.0091  ratio 53.1x  | trusting: 84 new hashes 0.0041 ms, ratio 10292x
+  65536 hashes  replay 3.2545 ms (cold 3.2717)  verify 59.950 ms = checks 59.720 + replay 0.1980 (4096 hashes) + framing 0.0121  ratio 18.4x  | trusting: 36 new hashes 0.0017 ms, ratio 34633x
+ 262144 hashes  replay 12.7879 ms (cold 12.8571)  verify 92.511 ms = checks 92.300 + replay 0.1957 (4096 hashes) + framing 0.0166  ratio 7.2x  | trusting: 44 new hashes 0.0021 ms, ratio 43865x

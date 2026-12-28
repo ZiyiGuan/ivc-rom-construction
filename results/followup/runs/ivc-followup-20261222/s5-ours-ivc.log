@@ -1,0 +1,60 @@
+7eaf1988d0c96724e2f80f5f949cabb738b27e23d9cb0f9b56509e6369c4f330  results/followup/ours_ivc.py
+[1/24] n=1024 cached rep=1
+   done checks_ok=True prover_s 2.8007 maxrss 435.4 MiB verify 28.22 ms 
+[2/24] n=1024 low-memory rep=1
+   done checks_ok=True prover_s 4.1544 maxrss 68.0 MiB verify 28.1 ms 
+[3/24] n=4096 cached rep=1
+   done checks_ok=True prover_s 11.8101 maxrss 2623.3 MiB verify 28.65 ms 
+[4/24] n=4096 low-memory rep=1
+   done checks_ok=True prover_s 21.511 maxrss 91.8 MiB verify 28.74 ms 
+[5/24] n=16384 cached rep=1
+   done checks_ok=True prover_s 40.3664 maxrss 4741.7 MiB verify 28.22 ms 
+[6/24] n=16384 low-memory rep=1
+   done checks_ok=True prover_s 72.9505 maxrss 132.4 MiB verify 28.19 ms 
+[7/24] n=65536 cached rep=1
+   done checks_ok=True prover_s 214.4132 maxrss 5016.0 MiB verify 115.01 ms 
+[8/24] n=65536 low-memory rep=1
+   done checks_ok=True prover_s 380.879 maxrss 144.4 MiB verify 115.1 ms 
+[9/24] n=1024 low-memory rep=2
+   done checks_ok=True prover_s 4.0937 maxrss 68.3 MiB verify 28.32 ms 
+[10/24] n=4096 cached rep=2
+   done checks_ok=True prover_s 11.7598 maxrss 2623.2 MiB verify 28.6 ms 
+[11/24] n=4096 low-memory rep=2
+   done checks_ok=True prover_s 21.4945 maxrss 92.8 MiB verify 28.51 ms 
+[12/24] n=16384 cached rep=2
+   done checks_ok=True prover_s 40.7594 maxrss 4741.5 MiB verify 28.22 ms 
+[13/24] n=16384 low-memory rep=2
+   done checks_ok=True prover_s 73.0977 maxrss 132.6 MiB verify 28.33 ms 
+[14/24] n=65536 cached rep=2
+   done checks_ok=True prover_s 213.596 maxrss 4904.0 MiB verify 114.77 ms 
+[15/24] n=65536 low-memory rep=2
+   done checks_ok=True prover_s 383.6415 maxrss 148.7 MiB verify 114.99 ms 
+[16/24] n=1024 cached rep=2
+   done checks_ok=True prover_s 2.784 maxrss 434.6 MiB verify 28.33 ms 
+[17/24] n=4096 cached rep=3
+   done checks_ok=True prover_s 11.8003 maxrss 2623.0 MiB verify 28.64 ms 
+[18/24] n=4096 low-memory rep=3
+   done checks_ok=True prover_s 21.5366 maxrss 92.5 MiB verify 28.65 ms 
+[19/24] n=16384 cached rep=3
+   done checks_ok=True prover_s 40.7981 maxrss 4741.6 MiB verify 28.52 ms 
+[20/24] n=16384 low-memory rep=3
+   done checks_ok=True prover_s 72.8086 maxrss 132.3 MiB verify 28.25 ms 
+[21/24] n=65536 cached rep=3
+   done checks_ok=True prover_s 212.6218 maxrss 5174.0 MiB verify 114.63 ms 
+[22/24] n=65536 low-memory rep=3
+   done checks_ok=True prover_s 380.02 maxrss 143.6 MiB verify 114.46 ms 
+[23/24] n=1024 cached rep=3
+   done checks_ok=True prover_s 2.7409 maxrss 434.9 MiB verify 28.19 ms 
+[24/24] n=1024 low-memory rep=3
+   done checks_ok=True prover_s 4.1004 maxrss 68.1 MiB verify 27.95 ms 
+n=1024 cached     runs=3 prover_s median 2.78 maxrss median 434.9 MiB verify median 28.22 ms
+n=1024 low-memory runs=3 prover_s median 4.10 maxrss median 68.1 MiB verify median 28.10 ms
+n=4096 cached     runs=3 prover_s median 11.80 maxrss median 2623.2 MiB verify median 28.64 ms
+n=4096 low-memory runs=3 prover_s median 21.51 maxrss median 92.5 MiB verify median 28.65 ms
+n=16384 cached     runs=3 prover_s median 40.76 maxrss median 4741.6 MiB verify median 28.22 ms
+n=16384 low-memory runs=3 prover_s median 72.95 maxrss median 132.4 MiB verify median 28.25 ms
+n=65536 cached     runs=3 prover_s median 213.60 maxrss median 5016.0 MiB verify median 114.77 ms
+n=65536 low-memory runs=3 prover_s median 380.88 maxrss median 144.4 MiB verify median 114.99 ms
+{"out": "/home/ubuntu/results/ivc-followup-20261222/s5-ours-ivc/ivc", "runs": 24, "all_ok": true, "same_bytes": {"1024": {"runs": 6, "distinct": 1, "ok": true, "provers": ["cached", "low-memory"]}, "4096": {"runs": 6, "distinct": 1, "ok": true, "provers": ["cached", "low-memory"]}, "16384": {"runs": 6, "distinct": 1, "ok": true, "provers": ["cached", "low-memory"]}, "65536": {"runs": 6, "distinct": 1, "ok": true, "provers": ["cached", "low-memory"]}}}
+cdbf1bae700045bc5611d31bdea6ea7c5d901adb8046ce9376c5049bddadb4f2  /home/ubuntu/art/ivc-rom-artifact/baselines/flock/compiler/target-native/release/flock-chain
+ours_ivc exit 0

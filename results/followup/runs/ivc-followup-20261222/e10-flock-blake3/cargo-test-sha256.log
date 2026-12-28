@@ -1,0 +1,16 @@
++ cd /home/ubuntu/art3/ivc-rom-artifact/baselines/flock
++ env CARGO_TARGET_DIR=/home/ubuntu/art3/ivc-rom-artifact/baselines/flock/compiler/target-native cargo test --release --locked -j 12 --manifest-path compiler/chain/Cargo.toml
+   Compiling flock-chain v0.1.0 (/home/ubuntu/art3/ivc-rom-artifact/baselines/flock/compiler/chain)
+    Finished `release` profile [optimized + debuginfo] target(s) in 11.50s
+     Running unittests src/main.rs (compiler/target-native/release/build/flock-chain/1a96b09b7e3c194b/out/flock_chain-1a96b09b7e3c194b)
+
+running 6 tests
+test prefix::tests::small_cases ... ok
+test prefix::tests::encoding_round_trips_and_rejects_bad_framing ... ok
+test prefix::tests::prefixes_with_no_proof_verify_by_recomputation ... ok
+test prefix::tests::regression_2_14_zero_cutoff ... ok
+test prefix::tests::regression_2_14_cutoff_4096 ... ok
+test prefix::tests::covers_are_maximal_partitions_and_monotone ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

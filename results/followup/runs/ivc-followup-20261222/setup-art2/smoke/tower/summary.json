@@ -1,0 +1,334 @@
+{
+ "configs": {
+  "4": {
+   "example": {
+    "setup_s": {
+     "median": 7.0,
+     "min": 7.0,
+     "max": 7.0,
+     "n": 1
+    },
+    "online_prove_s": {
+     "median": 1.93,
+     "min": 1.93,
+     "max": 1.93,
+     "n": 1
+    },
+    "root_discharge_s": {
+     "median": 0.038,
+     "min": 0.038,
+     "max": 0.038,
+     "n": 1
+    },
+    "vk_generate_s": {
+     "median": 5.1,
+     "min": 5.1,
+     "max": 5.1,
+     "n": 1
+    },
+    "verify_s": {
+     "median": 0.051,
+     "min": 0.051,
+     "max": 0.051,
+     "n": 1
+    },
+    "root_proof_kib": {
+     "median": 217.8,
+     "min": 217.8,
+     "max": 217.8,
+     "n": 1
+    },
+    "bundle_kib": {
+     "median": 291.0,
+     "min": 291.0,
+     "max": 291.0,
+     "n": 1
+    },
+    "online_nodes_total_ms": {
+     "median": 552,
+     "min": 552,
+     "max": 552,
+     "n": 1
+    },
+    "wall_s": {
+     "median": 14.42,
+     "min": 14.42,
+     "max": 14.42,
+     "n": 1
+    },
+    "maxrss_bytes": {
+     "median": 3219750912,
+     "min": 3219750912,
+     "max": 3219750912,
+     "n": 1
+    },
+    "peak_footprint_bytes": null,
+    "all_ok": true
+   },
+   "example_checked": {
+    "setup_s": {
+     "median": 7.3,
+     "min": 7.3,
+     "max": 7.3,
+     "n": 1
+    },
+    "online_prove_s": {
+     "median": 3.33,
+     "min": 3.33,
+     "max": 3.33,
+     "n": 1
+    },
+    "root_discharge_s": {
+     "median": 0.037,
+     "min": 0.037,
+     "max": 0.037,
+     "n": 1
+    },
+    "vk_generate_s": {
+     "median": 5.5,
+     "min": 5.5,
+     "max": 5.5,
+     "n": 1
+    },
+    "verify_s": {
+     "median": 0.05,
+     "min": 0.05,
+     "max": 0.05,
+     "n": 1
+    },
+    "root_proof_kib": {
+     "median": 217.8,
+     "min": 217.8,
+     "max": 217.8,
+     "n": 1
+    },
+    "bundle_kib": {
+     "median": 291.0,
+     "min": 291.0,
+     "max": 291.0,
+     "n": 1
+    },
+    "online_nodes_total_ms": {
+     "median": 617,
+     "min": 617,
+     "max": 617,
+     "n": 1
+    },
+    "wall_s": {
+     "median": 16.4,
+     "min": 16.4,
+     "max": 16.4,
+     "n": 1
+    },
+    "maxrss_bytes": {
+     "median": 3273261056,
+     "min": 3273261056,
+     "max": 3273261056,
+     "n": 1
+    },
+    "peak_footprint_bytes": null,
+    "all_ok": true
+   },
+   "tower-prove": {
+    "setup_s": {
+     "median": 7.096733998,
+     "min": 7.096733998,
+     "max": 7.096733998,
+     "n": 1
+    },
+    "online_prove_s": {
+     "median": 2.055580752,
+     "min": 2.055580752,
+     "max": 2.055580752,
+     "n": 1
+    },
+    "root_discharge_s": {
+     "median": 0.038511156,
+     "min": 0.038511156,
+     "max": 0.038511156,
+     "n": 1
+    },
+    "encode_s": {
+     "median": 0.000302475,
+     "min": 0.000302475,
+     "max": 0.000302475,
+     "n": 1
+    },
+    "bytes": {
+     "median": 297999,
+     "min": 297999,
+     "max": 297999,
+     "n": 1
+    },
+    "verify_first_s": null,
+    "verify_median_s": null,
+    "wall_s": {
+     "median": 9.36,
+     "min": 9.36,
+     "max": 9.36,
+     "n": 1
+    },
+    "maxrss_bytes": {
+     "median": 2890752000,
+     "min": 2890752000,
+     "max": 2890752000,
+     "n": 1
+    },
+    "peak_footprint_bytes": null,
+    "all_ok": true,
+    "bytes_sha256_distinct": 1
+   },
+   "tower-verify": {
+    "setup_s": {
+     "median": 7.335119417,
+     "min": 7.335119417,
+     "max": 7.335119417,
+     "n": 1
+    },
+    "online_prove_s": null,
+    "root_discharge_s": null,
+    "encode_s": null,
+    "bytes": {
+     "median": 297999,
+     "min": 297999,
+     "max": 297999,
+     "n": 1
+    },
+    "verify_first_s": {
+     "median": 0.052173462,
+     "min": 0.052173462,
+     "max": 0.052173462,
+     "n": 1
+    },
+    "verify_median_s": {
+     "median": 0.0513534,
+     "min": 0.0513534,
+     "max": 0.0513534,
+     "n": 1
+    },
+    "wall_s": {
+     "median": 7.91,
+     "min": 7.91,
+     "max": 7.91,
+     "n": 1
+    },
+    "maxrss_bytes": {
+     "median": 2876342272,
+     "min": 2876342272,
+     "max": 2876342272,
+     "n": 1
+    },
+    "peak_footprint_bytes": null,
+    "all_ok": true,
+    "bytes_sha256_distinct": 0,
+    "tamper_all_rejected": true,
+    "vk_chain_circuit": "f7a065447042245cccc573887e714d1a9f754583a7d0f120c9753e51d6037fa3"
+   },
+   "leaves-prove": {
+    "setup_s": {
+     "median": 1.4159213130000001,
+     "min": 1.4159213130000001,
+     "max": 1.4159213130000001,
+     "n": 1
+    },
+    "online_prove_s": {
+     "median": 0.149057907,
+     "min": 0.149057907,
+     "max": 0.149057907,
+     "n": 1
+    },
+    "root_discharge_s": null,
+    "encode_s": {
+     "median": 0.000205072,
+     "min": 0.000205072,
+     "max": 0.000205072,
+     "n": 1
+    },
+    "bytes": {
+     "median": 1116584,
+     "min": 1116584,
+     "max": 1116584,
+     "n": 1
+    },
+    "verify_first_s": null,
+    "verify_median_s": null,
+    "wall_s": {
+     "median": 1.6,
+     "min": 1.6,
+     "max": 1.6,
+     "n": 1
+    },
+    "maxrss_bytes": {
+     "median": 700104704,
+     "min": 700104704,
+     "max": 700104704,
+     "n": 1
+    },
+    "peak_footprint_bytes": null,
+    "all_ok": true,
+    "bytes_sha256_distinct": 1,
+    "leaf_prove_ms_per_leaf": {
+     "median": 30.466188,
+     "min": 29.237289,
+     "max": 49.459208999999994,
+     "n": 4
+    },
+    "leaf_proof_bytes": 279052,
+    "leaf_circuit_digest": "f7a065447042245cccc573887e714d1a9f754583a7d0f120c9753e51d6037fa3"
+   },
+   "leaves-verify": {
+    "setup_s": {
+     "median": 1.401248635,
+     "min": 1.401248635,
+     "max": 1.401248635,
+     "n": 1
+    },
+    "online_prove_s": null,
+    "root_discharge_s": null,
+    "encode_s": null,
+    "bytes": {
+     "median": 1116584,
+     "min": 1116584,
+     "max": 1116584,
+     "n": 1
+    },
+    "verify_first_s": {
+     "median": 0.059768633,
+     "min": 0.059768633,
+     "max": 0.059768633,
+     "n": 1
+    },
+    "verify_median_s": {
+     "median": 0.041556789,
+     "min": 0.041556789,
+     "max": 0.041556789,
+     "n": 1
+    },
+    "wall_s": {
+     "median": 1.87,
+     "min": 1.87,
+     "max": 1.87,
+     "n": 1
+    },
+    "maxrss_bytes": {
+     "median": 702451712,
+     "min": 702451712,
+     "max": 702451712,
+     "n": 1
+    },
+    "peak_footprint_bytes": null,
+    "all_ok": true,
+    "bytes_sha256_distinct": 0,
+    "tamper_all_rejected": true
+   },
+   "derived": {
+    "aggregation_s_median_diff": 1.906522845,
+    "prover_ratio_tower_over_leaves": 13.790484472588227,
+    "bytes_ratio_tower_over_leaves": 0.26688453354158753,
+    "verify_ratio_leaves_over_tower": 0.8092315017116685,
+    "same_leaf_circuit": true
+   }
+  }
+ },
+ "probes": []
+}

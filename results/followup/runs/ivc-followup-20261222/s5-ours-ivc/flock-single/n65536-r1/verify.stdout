@@ -1,0 +1,88 @@
+{
+  "accepted": true,
+  "build": {
+    "debug_assertions": false,
+    "domain": "flock-sha256-chain-v1",
+    "env_PCS_TRACE": null,
+    "env_RAYON_NUM_THREADS": "4",
+    "rayon_threads": 4,
+    "target_features": {
+      "avx2": true,
+      "avx512f": true,
+      "gfni": true,
+      "neon": false,
+      "pclmulqdq": true,
+      "sha": true,
+      "vpclmulqdq": true
+    }
+  },
+  "mem_after_setup": {
+    "process_peak_mib": 806.32421875,
+    "vmhwm_mib": 806.32421875,
+    "vmrss_mib": 585.96484375
+  },
+  "mem_end": {
+    "process_peak_mib": 806.32421875,
+    "vmhwm_mib": 806.32421875,
+    "vmrss_mib": 589.578125
+  },
+  "mode": "verify",
+  "opt": false,
+  "process_ms_to_here": 1101.374525,
+  "proof_bytes": 522448,
+  "read_ms": 0.211662,
+  "runs": [
+    {
+      "err": null,
+      "ok": true,
+      "verify_ms": 76.102251
+    },
+    {
+      "err": null,
+      "ok": true,
+      "verify_ms": 59.591744000000006
+    },
+    {
+      "err": null,
+      "ok": true,
+      "verify_ms": 59.637906
+    }
+  ],
+  "setup_log": [
+    {
+      "build_block_r1cs_ms": 536.1269990000001,
+      "csc_lincheck_circuit_ms": 293.060365,
+      "mem_after": {
+        "process_peak_mib": 584.63671875,
+        "vmhwm_mib": 584.63671875,
+        "vmrss_mib": 584.63671875
+      },
+      "mem_before": {
+        "process_peak_mib": 4.2734375,
+        "vmhwm_mib": 4.2734375,
+        "vmrss_mib": 4.26953125
+      },
+      "nu0": 16,
+      "what": "block_r1cs"
+    },
+    {
+      "digest_ms": 76.027441,
+      "mem_after": {
+        "process_peak_mib": 806.32421875,
+        "vmhwm_mib": 806.32421875,
+        "vmrss_mib": 585.96484375
+      },
+      "new_ms": 0.005710000000000001,
+      "nu": 16,
+      "what": "registry"
+    }
+  ],
+  "statement": {
+    "domain": "flock-sha256-chain-v1",
+    "h_end": "fbaa67c8721dae798fc3251941eed2828f34d932348152c8bae68c703814b6fe",
+    "h_start": "0000000000000000000000000000000000000000000000000000000000000000",
+    "n": 65536
+  },
+  "stem": "proof",
+  "verifier_setup_ms": 905.436083
+}

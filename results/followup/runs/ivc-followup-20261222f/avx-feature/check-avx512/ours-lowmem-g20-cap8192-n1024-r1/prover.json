@@ -1,0 +1,321 @@
+{
+ "batch": 100,
+ "bounded": false,
+ "cap": 8192,
+ "chain_hash": "bb91fe5f523fb8aec3d0ebf480c102b23cd1bfd74167ec3bd023a0ee3635aa68",
+ "cutoff": 256,
+ "descriptor_words": 1010140,
+ "digest": "73b858b1c953da71f6c3949a9042ce57ee7c79c0e564e2c7632e9ce99d73f968",
+ "final_checks_ms": [
+  31.851264999999998,
+  31.926922000000005,
+  31.9471
+ ],
+ "n": 1024,
+ "native_ms": 0.056264999999999996,
+ "negative_checks": 9,
+ "peak_heap_bytes": 67761582,
+ "plans": [
+  {
+   "b": 4,
+   "bytes": 148575,
+   "l": 16384,
+   "n": 256,
+   "switches": [
+    [
+     16,
+     8,
+     88
+    ],
+    [
+     16,
+     8,
+     88
+    ]
+   ],
+   "u": 176
+  },
+  {
+   "b": 4,
+   "bytes": 194087,
+   "l": 16384,
+   "n": 512,
+   "switches": [
+    [
+     16,
+     8,
+     88
+    ],
+    [
+     16,
+     8,
+     88
+    ]
+   ],
+   "u": 176
+  },
+  {
+   "b": 4,
+   "bytes": 284655,
+   "l": 16384,
+   "n": 1024,
+   "switches": [
+    [
+     16,
+     8,
+     88
+    ],
+    [
+     16,
+     8,
+     88
+    ]
+   ],
+   "u": 176
+  }
+ ],
+ "presentation_sha256": "6fa754fd23a3beb72275d4729b1656cec98da8d0b909dc92fef9b4fafaba5ca6",
+ "profile": "native-paired-bcgm-g20-cap8192",
+ "prove_ms": 3451.096801,
+ "prover": "low-memory",
+ "prover_instructions": null,
+ "public_bytes": 342694,
+ "publications_sha256": "a33a9621315bfc55c91f69d5eb4a24f9a21421ffc4ca5af2ed5057a5ab075709",
+ "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+ "setup_heap_bytes": 39788174,
+ "setup_ms": 138.028644,
+ "steps": [
+  {
+   "advanced": 0,
+   "certs": [],
+   "digest": "2d7695a887c45cb61a80757127afd676bd16341a5e1cf0f8cb6962e5fca42517",
+   "hashes": 100,
+   "heap": 39788430,
+   "instructions": null,
+   "pending": [],
+   "prove_ms": 0.064947,
+   "public_bytes": 32,
+   "ready_buffers": 0,
+   "replay": 100,
+   "t": 1,
+   "verify_ms": 0.007216
+  },
+  {
+   "advanced": 0,
+   "certs": [],
+   "digest": "1115c4445b6e885f4e252a62b22f3332d93cffb385e87efcb750cb1a4513d836",
+   "hashes": 200,
+   "heap": 39790743,
+   "instructions": null,
+   "pending": [],
+   "prove_ms": 0.055336,
+   "public_bytes": 32,
+   "ready_buffers": 0,
+   "replay": 200,
+   "t": 2,
+   "verify_ms": 0.011814999999999999
+  },
+  {
+   "advanced": 44,
+   "certs": [],
+   "digest": "7f3d43ae9cb555192e60c2f12eb7bbd3550ad4c613463a25f5a58d9d39bbaeb6",
+   "hashes": 300,
+   "heap": 51548791,
+   "instructions": null,
+   "pending": [
+    [
+     0,
+     256,
+     44,
+     128
+    ]
+   ],
+   "prove_ms": 155.762525,
+   "public_bytes": 32,
+   "ready_buffers": 0,
+   "replay": 300,
+   "t": 3,
+   "verify_ms": 0.018779999999999998
+  },
+  {
+   "advanced": 84,
+   "certs": [
+    256
+   ],
+   "digest": "d2115d6aa3621f323f2b6647f2873e4628e28dc84e0533740d8981e9e59a293e",
+   "hashes": 400,
+   "heap": 54186624,
+   "instructions": null,
+   "pending": [],
+   "prove_ms": 729.696953,
+   "public_bytes": 148607,
+   "ready_buffers": 148575,
+   "replay": 144,
+   "t": 4,
+   "verify_ms": 15.923125
+  },
+  {
+   "advanced": 0,
+   "certs": [
+    256
+   ],
+   "digest": "cd1c775ddf6d0408e6441cccdcdcde7a772347bcfcc8920343e732e919ff1565",
+   "hashes": 500,
+   "heap": 40277023,
+   "instructions": null,
+   "pending": [],
+   "prove_ms": 0.199519,
+   "public_bytes": 148607,
+   "ready_buffers": 148575,
+   "replay": 244,
+   "t": 5,
+   "verify_ms": 15.875114
+  },
+  {
+   "advanced": 88,
+   "certs": [
+    256
+   ],
+   "digest": "771f8a751729f10bf705a86cd924518022dc689a65855f746cc5de16a740ac88",
+   "hashes": 600,
+   "heap": 54552272,
+   "instructions": null,
+   "pending": [
+    [
+     0,
+     512,
+     88,
+     128
+    ]
+   ],
+   "prove_ms": 1382.418994,
+   "public_bytes": 148607,
+   "ready_buffers": 148575,
+   "replay": 344,
+   "t": 6,
+   "verify_ms": 15.893823000000001
+  },
+  {
+   "advanced": 40,
+   "certs": [
+    512
+   ],
+   "digest": "e03c7df83b91bfcbb3e2e51291813c7aef77ff5d996a0ab0347db9476f1210cc",
+   "hashes": 700,
+   "heap": 45764777,
+   "instructions": null,
+   "pending": [],
+   "prove_ms": 208.329355,
+   "public_bytes": 194119,
+   "ready_buffers": 194087,
+   "replay": 188,
+   "t": 7,
+   "verify_ms": 16.21781
+  },
+  {
+   "advanced": 32,
+   "certs": [
+    512
+   ],
+   "digest": "acab39d6de9a73bd06a469225d81a1c37e3b8a06e43339d1ec60c34914d14c33",
+   "hashes": 800,
+   "heap": 41694122,
+   "instructions": null,
+   "pending": [
+    [
+     512,
+     256,
+     32,
+     128
+    ]
+   ],
+   "prove_ms": 52.174845,
+   "public_bytes": 194119,
+   "ready_buffers": 194087,
+   "replay": 288,
+   "t": 8,
+   "verify_ms": 16.275005
+  },
+  {
+   "advanced": 96,
+   "certs": [
+    512,
+    256
+   ],
+   "digest": "ca3b4b6d41d02acd1e8fb05240bcc11e340c2db8d328e14f62540816c7b379a3",
+   "hashes": 900,
+   "heap": 54587635,
+   "instructions": null,
+   "pending": [],
+   "prove_ms": 921.638198,
+   "public_bytes": 342694,
+   "ready_buffers": 342662,
+   "replay": 132,
+   "t": 9,
+   "verify_ms": 31.980819
+  },
+  {
+   "advanced": 0,
+   "certs": [
+    512,
+    256
+   ],
+   "digest": "36c1cb4f826ae42ceba848227e0c5f786178ca9dceca6772e5d728d09c30a2f6",
+   "hashes": 1000,
+   "heap": 40963057,
+   "instructions": null,
+   "pending": [],
+   "prove_ms": 0.433415,
+   "public_bytes": 342694,
+   "ready_buffers": 342662,
+   "replay": 232,
+   "t": 10,
+   "verify_ms": 31.854121
+  },
+  {
+   "advanced": 0,
+   "certs": [
+    512,
+    256
+   ],
+   "digest": "73b858b1c953da71f6c3949a9042ce57ee7c79c0e564e2c7632e9ce99d73f968",
+   "hashes": 1024,
+   "heap": 40976538,
+   "instructions": null,
+   "pending": [
+    [
+     512,
+     512,
+     0,
+     128
+    ],
+    [
+     0,
+     1024,
+     0,
+     512
+    ]
+   ],
+   "prove_ms": 0.322714,
+   "public_bytes": 342694,
+   "ready_buffers": 342662,
+   "replay": 256,
+   "t": 11,
+   "verify_ms": 31.851264999999998
+  }
+ ],
+ "stripes": 4,
+ "system": "terminal_sha256",
+ "updates": 11,
+ "verify_ms": 31.851264999999998,
+ "widths": [
+  2048,
+  8192,
+  16384,
+  16384,
+  16384,
+  16384,
+  2048
+ ],
+ "workers": 4
+}

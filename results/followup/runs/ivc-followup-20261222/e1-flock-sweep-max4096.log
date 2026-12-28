@@ -1,0 +1,25 @@
+[1/12] n=16384 cutoff=zero rep=1
+   done checks_ok=True prover 7.35s final 2796132 B
+[2/12] n=16384 cutoff=256 rep=1
+   done checks_ok=True prover 4.79s final 2510596 B
+[3/12] n=16384 cutoff=1024 rep=1
+   done checks_ok=True prover 2.15s final 1837812 B
+[4/12] n=16384 cutoff=4096 rep=1
+   done checks_ok=True prover 0.87s final 156 B
+[5/12] n=16384 cutoff=256 rep=2
+   done checks_ok=True prover 4.72s final 2510596 B
+[6/12] n=16384 cutoff=1024 rep=2
+   done checks_ok=True prover 2.13s final 1837812 B
+[7/12] n=16384 cutoff=4096 rep=2
+   done checks_ok=True prover 0.86s final 156 B
+[8/12] n=16384 cutoff=zero rep=2
+   done checks_ok=True prover 7.39s final 2796132 B
+[9/12] n=16384 cutoff=1024 rep=3
+   done checks_ok=True prover 2.14s final 1837812 B
+[10/12] n=16384 cutoff=4096 rep=3
+   done checks_ok=True prover 0.86s final 156 B
+[11/12] n=16384 cutoff=zero rep=3
+   done checks_ok=True prover 7.42s final 2796132 B
+[12/12] n=16384 cutoff=256 rep=3
+   done checks_ok=True prover 4.69s final 2510596 B
+{"out": "/home/ubuntu/results/ivc-followup-20261222/e1-flock-sweep-max4096", "runs": 12, "all_ok": true}

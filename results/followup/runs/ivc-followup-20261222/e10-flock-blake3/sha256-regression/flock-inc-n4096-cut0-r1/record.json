@@ -1,0 +1,869 @@
+{
+ "run_id": "flock-inc-n4096-cut0-r1",
+ "system": "flock-compiler",
+ "mode": "incremental-prefix",
+ "kind": "measured",
+ "n": 4096,
+ "every": 100,
+ "cutoff": "zero",
+ "min_hashes": 0,
+ "max_hashes": 0,
+ "rep": 1,
+ "order": 4,
+ "threads": 4,
+ "cpus": "0-3",
+ "start_utc": "2026-12-23T05:25:10Z",
+ "status": "done",
+ "env": {
+  "platform": "linux",
+  "uname": "Linux redacted 7.0.0-1021-aws #22~24.04.1-Ubuntu SMP PREEMPT Wed Dec  2 14:32:18 UTC 2026 x86_64 x86_64",
+  "python": "3.12.3",
+  "nproc": 16,
+  "load_before": [
+   1.82763671875,
+   1.97314453125,
+   2.48388671875
+  ],
+  "utc": "2026-12-23T05:25:10Z",
+  "pinned_cpus": "0-3",
+  "cpu_model": "Intel(R) Xeon(R) Platinum 8488C",
+  "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  16\nOn-line CPU(s) list:                     0-15\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Xeon(R) Platinum 8488C\nCPU family:                              6\nModel:                                   143\nThread(s) per core:                      2\nCore(s) per socket:                      8\nSocket(s):                               1\nStepping:                                8\nBogoMIPS:                                4800.00\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq monitor ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd ida arat avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid cldemote movdiri movdir64b md_clear serialize amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               384 KiB (8 instances)\nL1i cache:                               256 KiB (8 instances)\nL2 cache:                                16 MiB (8 instances)\nL3 cache:                                105 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-15\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected",
+  "mem_total_mib": 63253,
+  "kernel": "7.0.0-1021-aws",
+  "os_release": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nVERSION_ID=\"24.04\"",
+  "thp": "always [madvise] never",
+  "governor": "",
+  "perf_version": "perf version 7.0.14",
+  "instance_type": "m7i.4xlarge",
+  "availability_zone": "us-east-1d",
+  "ami_id": "ami-0bc61800db4b2b4d5",
+  "other_load": "PID %CPU   RSS COMMAND\n 198572  1.0 21952 python3\n     15  0.0     0 rcu_sched\n 192006  0.0     0 kworker/u64:2-events_power_efficient\n 196191  0.0     0 kworker/u64:4-events_power_efficient\n 108262  0.0 49784 fwupd"
+ },
+ "prover": {
+  "role": "prover",
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "perf",
+   "stat",
+   "-x",
+   ",",
+   "-e",
+   "instructions:u,cycles:u",
+   "-o",
+   "/home/ubuntu/results/ivc-followup-20261222/e10-flock-blake3/sha256-regression/flock-inc-n4096-cut0-r1/prover.perf.csv",
+   "--",
+   "/usr/bin/time",
+   "-v",
+   "-o",
+   "/home/ubuntu/results/ivc-followup-20261222/e10-flock-blake3/sha256-regression/flock-inc-n4096-cut0-r1/prover.time.txt",
+   "env",
+   "RAYON_NUM_THREADS=4",
+   "FLOCK_CHAIN_HWM_RESET=0",
+   "/home/ubuntu/art3/ivc-rom-artifact/baselines/flock/compiler/target-native/release/flock-chain",
+   "incremental",
+   "--n",
+   "4096",
+   "--every",
+   "100",
+   "--min-hashes",
+   "0",
+   "--max-hashes",
+   "0",
+   "--out",
+   "/home/ubuntu/results/ivc-followup-20261222/e10-flock-blake3/sha256-regression/flock-inc-n4096-cut0-r1/prover"
+  ],
+  "exit_code": 0,
+  "wall_s": 2.7904,
+  "time_elapsed_s": 2.75,
+  "user_s": 4.7,
+  "sys_s": 1.22,
+  "cpu_s": 5.92,
+  "maxrss_mib": 923.7,
+  "minor_faults": 652994,
+  "major_faults": 0,
+  "ctx_voluntary": 6747,
+  "ctx_involuntary": 4498,
+  "instructions": 33754553733,
+  "cycles": 16891924209,
+  "rss_sampled_max_mib": 845.4,
+  "rss_samples": 2,
+  "killed": null,
+  "pinned": true,
+  "counters": true,
+  "start_utc": "2026-12-23T05:25:10Z",
+  "end_utc": "2026-12-23T05:25:13Z"
+ },
+ "prover_summary": {
+  "abandoned_pending": [
+   {
+    "deadline": 48,
+    "hashes": 3200,
+    "pub_end": 32,
+    "pub_start": 0
+   },
+   {
+    "deadline": 44,
+    "hashes": 800,
+    "pub_end": 40,
+    "pub_start": 32
+   }
+  ],
+  "abandoned_running": {
+   "deadline": 42,
+   "pub_end": 40,
+   "pub_start": 36
+  },
+  "block_r1cs_ms": 843.59892,
+  "build": {
+   "debug_assertions": false,
+   "domain": "flock-sha256-chain-v1",
+   "env_PCS_TRACE": null,
+   "env_RAYON_NUM_THREADS": "4",
+   "hash": "sha256",
+   "rayon_threads": 4,
+   "target_features": {
+    "avx2": true,
+    "avx512f": true,
+    "gfni": true,
+    "neon": false,
+    "pclmulqdq": true,
+    "sha": true,
+    "vpclmulqdq": true
+   }
+  },
+  "every": 100,
+  "h_final": "f34fce81c22cd52be6ede2808cda3a2f269bb810d9b14bed56e3acaf9d6d1c35",
+  "intervals_done": 35,
+  "latency_max_ms": 158.070963,
+  "latency_median_ms": 37.825306000000005,
+  "latency_p99_ms": 158.070963,
+  "max_hashes": 0,
+  "mem_end": {
+   "process_peak_mib": 923.66015625,
+   "vmhwm_mib": 923.66015625,
+   "vmrss_mib": 749.66796875
+  },
+  "min_hashes": 0,
+  "mode": "incremental",
+  "n": 4096,
+  "opt": false,
+  "prefix": {
+   "between_releases_ms": {
+    "max": 158.255081,
+    "median": 39.005575,
+    "n": 40,
+    "p95": 140.97194800000003,
+    "p99": 158.255081
+   },
+   "cumulative_follower_bytes": 10483652,
+   "cumulative_prefix_bytes": 40098140,
+   "final": {
+    "hashes": 4096,
+    "n_proofs": 5,
+    "prefix_bytes": 1579308,
+    "prefix_sha256": "479d82a918d37e1da0d036e2975670f79b0ece92d40879694f0effec5183d4a2",
+    "proof_bytes": 1578872,
+    "publication": 41,
+    "replay_hashes": 96,
+    "state_bytes": 160
+   },
+   "max_prefix_bytes": 1612996,
+   "params": {
+    "every": 100,
+    "format_version": 1,
+    "h0": "0000000000000000000000000000000000000000000000000000000000000000",
+    "max_hashes": 0,
+    "min_hashes": 0,
+    "opt": false,
+    "param_id": "da852479cb85111755f7ce495e80442d618a3b28bb2e5b26caae028f7ef95d22",
+    "param_string": "flock-chain-prefix;version=1;domain=flock-sha256-chain-v1;flock=d5050a6baaccec3270c0609dd74c9f8d75dd5f24;pcs=ligerito-fast;statement=sha256-iterated-on-32-raw-bytes;schedule=dyadic-publications-ready-half-v1;every=100;min_hashes=0;max_hashes=0;opt=0;h0=0000000000000000000000000000000000000000000000000000000000000000",
+    "schedule": "dyadic-publications-ready-half-v1"
+   },
+   "proof_store_peak_bytes": 1966064,
+   "release_latency_ms": {
+    "max": 158.231144,
+    "median": 38.017866,
+    "n": 41,
+    "p95": 140.08333000000002,
+    "p99": 158.231144
+   },
+   "wait_ms": {
+    "max": 158.070963,
+    "median": 37.825306000000005,
+    "n": 41,
+    "p95": 139.95515,
+    "p99": 158.070963
+   },
+   "write": "all"
+  },
+  "process_ms_to_here": 2702.282041,
+  "publications": 41,
+  "publications_released_within_1ms": 6,
+  "released_last_ms": 2702.1433930000003,
+  "setup_log": [
+   {
+    "build_block_r1cs_ms": 543.213418,
+    "csc_lincheck_circuit_ms": 300.21873700000003,
+    "mem_after": {
+     "process_peak_mib": 583.84765625,
+     "vmhwm_mib": 583.84765625,
+     "vmrss_mib": 583.84765625
+    },
+    "mem_before": {
+     "process_peak_mib": 3.6796875,
+     "vmhwm_mib": 3.6796875,
+     "vmrss_mib": 3.62109375
+    },
+    "nu0": 8,
+    "what": "block_r1cs"
+   }
+  ]
+ },
+ "verify_steady": {
+  "role": "verify-steady",
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "perf",
+   "stat",
+   "-x",
+   ",",
+   "-e",
+   "instructions:u,cycles:u",
+   "-o",
+   "/home/ubuntu/results/ivc-followup-20261222/e10-flock-blake3/sha256-regression/flock-inc-n4096-cut0-r1/verify-steady.perf.csv",
+   "--",
+   "/usr/bin/time",
+   "-v",
+   "-o",
+   "/home/ubuntu/results/ivc-followup-20261222/e10-flock-blake3/sha256-regression/flock-inc-n4096-cut0-r1/verify-steady.time.txt",
+   "env",
+   "RAYON_NUM_THREADS=4",
+   "/home/ubuntu/art3/ivc-rom-artifact/baselines/flock/compiler/target-native/release/flock-chain",
+   "verify-prefixes",
+   "--dir",
+   "/home/ubuntu/results/ivc-followup-20261222/e10-flock-blake3/sha256-regression/flock-inc-n4096-cut0-r1/prover/prefixes",
+   "--every",
+   "100",
+   "--min-hashes",
+   "0",
+   "--max-hashes",
+   "0",
+   "--reps",
+   "3",
+   "--out",
+   "/home/ubuntu/results/ivc-followup-20261222/e10-flock-blake3/sha256-regression/flock-inc-n4096-cut0-r1/verify-steady.jsonl"
+  ],
+  "exit_code": 0,
+  "wall_s": 6.4711,
+  "time_elapsed_s": 6.44,
+  "user_s": 13.82,
+  "sys_s": 1.1,
+  "cpu_s": 14.92,
+  "maxrss_mib": 808.0,
+  "minor_faults": 552777,
+  "major_faults": 0,
+  "ctx_voluntary": 5134,
+  "ctx_involuntary": 525,
+  "instructions": 73238216261,
+  "cycles": 50286458390,
+  "rss_sampled_max_mib": 590.0,
+  "rss_samples": 6,
+  "killed": null,
+  "pinned": true,
+  "counters": true,
+  "start_utc": "2026-12-23T05:25:13Z",
+  "end_utc": "2026-12-23T05:25:20Z"
+ },
+ "verify_follow": {
+  "role": "verify-follow",
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "perf",
+   "stat",
+   "-x",
+   ",",
+   "-e",
+   "instructions:u,cycles:u",
+   "-o",
+   "/home/ubuntu/results/ivc-followup-20261222/e10-flock-blake3/sha256-regression/flock-inc-n4096-cut0-r1/verify-follow.perf.csv",
+   "--",
+   "/usr/bin/time",
+   "-v",
+   "-o",
+   "/home/ubuntu/results/ivc-followup-20261222/e10-flock-blake3/sha256-regression/flock-inc-n4096-cut0-r1/verify-follow.time.txt",
+   "env",
+   "RAYON_NUM_THREADS=4",
+   "/home/ubuntu/art3/ivc-rom-artifact/baselines/flock/compiler/target-native/release/flock-chain",
+   "verify-prefixes",
+   "--dir",
+   "/home/ubuntu/results/ivc-followup-20261222/e10-flock-blake3/sha256-regression/flock-inc-n4096-cut0-r1/prover/prefixes",
+   "--every",
+   "100",
+   "--min-hashes",
+   "0",
+   "--max-hashes",
+   "0",
+   "--follow",
+   "--out",
+   "/home/ubuntu/results/ivc-followup-20261222/e10-flock-blake3/sha256-regression/flock-inc-n4096-cut0-r1/verify-follow.jsonl"
+  ],
+  "exit_code": 0,
+  "wall_s": 1.826,
+  "time_elapsed_s": 1.79,
+  "user_s": 2.31,
+  "sys_s": 0.91,
+  "cpu_s": 3.22,
+  "maxrss_mib": 807.7,
+  "minor_faults": 536725,
+  "major_faults": 0,
+  "ctx_voluntary": 991,
+  "ctx_involuntary": 217,
+  "instructions": 11007585559,
+  "cycles": 8678048566,
+  "rss_sampled_max_mib": 587.3,
+  "rss_samples": 1,
+  "killed": null,
+  "pinned": true,
+  "counters": true,
+  "start_utc": "2026-12-23T05:25:20Z",
+  "end_utc": "2026-12-23T05:25:21Z"
+ },
+ "verify_steady_summary": {
+  "accepted": 41,
+  "build": {
+   "debug_assertions": false,
+   "domain": "flock-sha256-chain-v1",
+   "env_PCS_TRACE": null,
+   "env_RAYON_NUM_THREADS": "4",
+   "hash": "sha256",
+   "rayon_threads": 4,
+   "target_features": {
+    "avx2": true,
+    "avx512f": true,
+    "gfni": true,
+    "neon": false,
+    "pclmulqdq": true,
+    "sha": true,
+    "vpclmulqdq": true
+   }
+  },
+  "bytes_total": 40098140,
+  "check_ms_total_first_rep": 1729.13837,
+  "components_cached": 0,
+  "dir": "/home/ubuntu/results/ivc-followup-20261222/e10-flock-blake3/sha256-regression/flock-inc-n4096-cut0-r1/prover/prefixes",
+  "files": 41,
+  "follow": false,
+  "mem_end": {
+   "process_peak_mib": 807.99609375,
+   "vmhwm_mib": 807.99609375,
+   "vmrss_mib": 586.609375
+  },
+  "mode": "verify-prefixes",
+  "params": {
+   "every": 100,
+   "format_version": 1,
+   "h0": "0000000000000000000000000000000000000000000000000000000000000000",
+   "max_hashes": 0,
+   "min_hashes": 0,
+   "opt": false,
+   "param_id": "da852479cb85111755f7ce495e80442d618a3b28bb2e5b26caae028f7ef95d22",
+   "param_string": "flock-chain-prefix;version=1;domain=flock-sha256-chain-v1;flock=d5050a6baaccec3270c0609dd74c9f8d75dd5f24;pcs=ligerito-fast;statement=sha256-iterated-on-32-raw-bytes;schedule=dyadic-publications-ready-half-v1;every=100;min_hashes=0;max_hashes=0;opt=0;h0=0000000000000000000000000000000000000000000000000000000000000000",
+   "schedule": "dyadic-publications-ready-half-v1"
+  },
+  "process_ms_to_here": 6389.756912,
+  "read_ms_total": 15.670497999999998,
+  "rejected": [],
+  "replay_ms_total_first_rep": 0.32976200000000006,
+  "reps": 3,
+  "setup_log": [
+   {
+    "build_block_r1cs_ms": 552.008644,
+    "csc_lincheck_circuit_ms": 301.58450799999997,
+    "mem_after": {
+     "process_peak_mib": 584.046875,
+     "vmhwm_mib": 584.046875,
+     "vmrss_mib": 584.046875
+    },
+    "mem_before": {
+     "process_peak_mib": 4.18359375,
+     "vmhwm_mib": 4.18359375,
+     "vmrss_mib": 4.18359375
+    },
+    "nu0": 8,
+    "what": "block_r1cs"
+   },
+   {
+    "digest_ms": 93.69589500000001,
+    "mem_after": {
+     "process_peak_mib": 805.41015625,
+     "vmhwm_mib": 805.41015625,
+     "vmrss_mib": 585.08203125
+    },
+    "new_ms": 0.018814,
+    "nu": 8,
+    "what": "registry"
+   },
+   {
+    "digest_ms": 86.190254,
+    "mem_after": {
+     "process_peak_mib": 807.44140625,
+     "vmhwm_mib": 807.44140625,
+     "vmrss_mib": 587.09375
+    },
+    "new_ms": 0.002173,
+    "nu": 9,
+    "what": "registry"
+   },
+   {
+    "digest_ms": 85.771229,
+    "mem_after": {
+     "process_peak_mib": 807.83203125,
+     "vmhwm_mib": 807.83203125,
+     "vmrss_mib": 588.30078125
+    },
+    "new_ms": 0.0025629999999999997,
+    "nu": 10,
+    "what": "registry"
+   },
+   {
+    "digest_ms": 86.500261,
+    "mem_after": {
+     "process_peak_mib": 807.99609375,
+     "vmhwm_mib": 807.99609375,
+     "vmrss_mib": 588.625
+    },
+    "new_ms": 0.002364,
+    "nu": 11,
+    "what": "registry"
+   }
+  ],
+  "setup_ms_total": 1206.6593419999997,
+  "steady_ms_total_first_rep": 1731.9963810000002
+ },
+ "verify_follow_summary": {
+  "accepted": 41,
+  "build": {
+   "debug_assertions": false,
+   "domain": "flock-sha256-chain-v1",
+   "env_PCS_TRACE": null,
+   "env_RAYON_NUM_THREADS": "4",
+   "hash": "sha256",
+   "rayon_threads": 4,
+   "target_features": {
+    "avx2": true,
+    "avx512f": true,
+    "gfni": true,
+    "neon": false,
+    "pclmulqdq": true,
+    "sha": true,
+    "vpclmulqdq": true
+   }
+  },
+  "bytes_total": 40098140,
+  "check_ms_total_first_rep": 498.63734999999997,
+  "components_cached": 35,
+  "dir": "/home/ubuntu/results/ivc-followup-20261222/e10-flock-blake3/sha256-regression/flock-inc-n4096-cut0-r1/prover/prefixes",
+  "files": 41,
+  "follow": true,
+  "mem_end": {
+   "process_peak_mib": 807.7109375,
+   "vmhwm_mib": 807.7109375,
+   "vmrss_mib": 587.578125
+  },
+  "mode": "verify-prefixes",
+  "params": {
+   "every": 100,
+   "format_version": 1,
+   "h0": "0000000000000000000000000000000000000000000000000000000000000000",
+   "max_hashes": 0,
+   "min_hashes": 0,
+   "opt": false,
+   "param_id": "da852479cb85111755f7ce495e80442d618a3b28bb2e5b26caae028f7ef95d22",
+   "param_string": "flock-chain-prefix;version=1;domain=flock-sha256-chain-v1;flock=d5050a6baaccec3270c0609dd74c9f8d75dd5f24;pcs=ligerito-fast;statement=sha256-iterated-on-32-raw-bytes;schedule=dyadic-publications-ready-half-v1;every=100;min_hashes=0;max_hashes=0;opt=0;h0=0000000000000000000000000000000000000000000000000000000000000000",
+   "schedule": "dyadic-publications-ready-half-v1"
+  },
+  "process_ms_to_here": 1748.910399,
+  "read_ms_total": 13.719963,
+  "rejected": [],
+  "replay_ms_total_first_rep": 0.3261969999999999,
+  "reps": 1,
+  "setup_log": [
+   {
+    "build_block_r1cs_ms": 548.457464,
+    "csc_lincheck_circuit_ms": 304.187859,
+    "mem_after": {
+     "process_peak_mib": 583.78125,
+     "vmhwm_mib": 583.78125,
+     "vmrss_mib": 583.78125
+    },
+    "mem_before": {
+     "process_peak_mib": 4.09765625,
+     "vmhwm_mib": 4.09765625,
+     "vmrss_mib": 4.09765625
+    },
+    "nu0": 8,
+    "what": "block_r1cs"
+   },
+   {
+    "digest_ms": 86.475287,
+    "mem_after": {
+     "process_peak_mib": 805.046875,
+     "vmhwm_mib": 805.046875,
+     "vmrss_mib": 584.78515625
+    },
+    "new_ms": 0.014355000000000001,
+    "nu": 8,
+    "what": "registry"
+   },
+   {
+    "digest_ms": 87.191959,
+    "mem_after": {
+     "process_peak_mib": 806.98046875,
+     "vmhwm_mib": 806.98046875,
+     "vmrss_mib": 586.73828125
+    },
+    "new_ms": 0.002592,
+    "nu": 9,
+    "what": "registry"
+   },
+   {
+    "digest_ms": 87.29007,
+    "mem_after": {
+     "process_peak_mib": 807.44140625,
+     "vmhwm_mib": 807.44140625,
+     "vmrss_mib": 587.91796875
+    },
+    "new_ms": 0.002723,
+    "nu": 10,
+    "what": "registry"
+   },
+   {
+    "digest_ms": 87.749717,
+    "mem_after": {
+     "process_peak_mib": 807.7109375,
+     "vmhwm_mib": 807.7109375,
+     "vmrss_mib": 588.2265625
+    },
+    "new_ms": 0.002294,
+    "nu": 11,
+    "what": "registry"
+   }
+  ],
+  "setup_ms_total": 1201.9185939999998,
+  "steady_ms_total_first_rep": 500.10207099999997
+ },
+ "verify_fresh": [],
+ "replay_process": {
+  "role": "replay",
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "perf",
+   "stat",
+   "-x",
+   ",",
+   "-e",
+   "instructions:u,cycles:u",
+   "-o",
+   "/home/ubuntu/results/ivc-followup-20261222/e10-flock-blake3/sha256-regression/flock-inc-n4096-cut0-r1/replay.perf.csv",
+   "--",
+   "/usr/bin/time",
+   "-v",
+   "-o",
+   "/home/ubuntu/results/ivc-followup-20261222/e10-flock-blake3/sha256-regression/flock-inc-n4096-cut0-r1/replay.time.txt",
+   "env",
+   "/home/ubuntu/art3/ivc-rom-artifact/baselines/flock/compiler/target-native/release/flock-chain",
+   "replay",
+   "--n",
+   "4096",
+   "--every",
+   "100",
+   "--reps",
+   "7"
+  ],
+  "exit_code": 0,
+  "wall_s": 0.061,
+  "time_elapsed_s": 0.03,
+  "user_s": 0.03,
+  "sys_s": 0.0,
+  "cpu_s": 0.03,
+  "maxrss_mib": 4.0,
+  "minor_faults": 270,
+  "major_faults": 0,
+  "ctx_voluntary": 7,
+  "ctx_involuntary": 18,
+  "instructions": 120226498,
+  "cycles": 119109128,
+  "rss_sampled_max_mib": null,
+  "rss_samples": 0,
+  "killed": null,
+  "pinned": true,
+  "counters": true,
+  "start_utc": "2026-12-23T05:25:21Z",
+  "end_utc": "2026-12-23T05:25:21Z"
+ },
+ "tamper_process": {
+  "role": "tamper",
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "/usr/bin/time",
+   "-v",
+   "-o",
+   "/home/ubuntu/results/ivc-followup-20261222/e10-flock-blake3/sha256-regression/flock-inc-n4096-cut0-r1/tamper.time.txt",
+   "env",
+   "RAYON_NUM_THREADS=4",
+   "/home/ubuntu/art3/ivc-rom-artifact/baselines/flock/compiler/target-native/release/flock-chain",
+   "prefix-tamper",
+   "--file",
+   "/home/ubuntu/results/ivc-followup-20261222/e10-flock-blake3/sha256-regression/flock-inc-n4096-cut0-r1/prover/prefixes/pfx-0041.bin",
+   "--every",
+   "100",
+   "--min-hashes",
+   "0",
+   "--max-hashes",
+   "0"
+  ],
+  "exit_code": 0,
+  "wall_s": 1.5169,
+  "time_elapsed_s": 1.51,
+  "user_s": 1.87,
+  "sys_s": 0.67,
+  "cpu_s": 2.54,
+  "maxrss_mib": 808.8,
+  "minor_faults": 436361,
+  "major_faults": 0,
+  "ctx_voluntary": 651,
+  "ctx_involuntary": 150,
+  "instructions": null,
+  "cycles": null,
+  "rss_sampled_max_mib": 785.0,
+  "rss_samples": 1,
+  "killed": null,
+  "pinned": true,
+  "counters": false,
+  "start_utc": "2026-12-23T05:25:21Z",
+  "end_utc": "2026-12-23T05:25:23Z"
+ },
+ "tamper": {
+  "all_as_expected": true,
+  "n_intervals": 5,
+  "skipped_not_applicable": [],
+  "cases": {
+   "bad_magic": {
+    "accepted": false,
+    "stage": "parse",
+    "as_expected": true
+   },
+   "bitflip_in_proof": {
+    "accepted": false,
+    "stage": "proof",
+    "as_expected": true
+   },
+   "extra_interval": {
+    "accepted": false,
+    "stage": "schedule",
+    "as_expected": true
+   },
+   "misaligned_interval_end": {
+    "accepted": false,
+    "stage": "schedule",
+    "as_expected": true
+   },
+   "missing_all_intervals": {
+    "accepted": false,
+    "stage": "schedule",
+    "as_expected": true
+   },
+   "missing_first_interval": {
+    "accepted": false,
+    "stage": "schedule",
+    "as_expected": true
+   },
+   "missing_last_interval": {
+    "accepted": false,
+    "stage": "schedule",
+    "as_expected": true
+   },
+   "other_parameters_consistent_id": {
+    "accepted": false,
+    "stage": "params",
+    "as_expected": true
+   },
+   "reordered_intervals": {
+    "accepted": false,
+    "stage": "schedule",
+    "as_expected": true
+   },
+   "swapped_component_proofs": {
+    "accepted": false,
+    "stage": "proof",
+    "as_expected": true
+   },
+   "trailing_byte_in_component": {
+    "accepted": false,
+    "stage": "proof",
+    "as_expected": true
+   },
+   "trailing_byte_in_file": {
+    "accepted": false,
+    "stage": "parse",
+    "as_expected": true
+   },
+   "truncated_component": {
+    "accepted": false,
+    "stage": "proof",
+    "as_expected": true
+   },
+   "truncated_file_before_interval_list": {
+    "accepted": false,
+    "stage": "parse",
+    "as_expected": true
+   },
+   "truncated_file_first_proof": {
+    "accepted": false,
+    "stage": "parse",
+    "as_expected": true
+   },
+   "truncated_file_header": {
+    "accepted": false,
+    "stage": "parse",
+    "as_expected": true
+   },
+   "truncated_file_interval_list": {
+    "accepted": false,
+    "stage": "parse",
+    "as_expected": true
+   },
+   "truncated_file_last_byte": {
+    "accepted": false,
+    "stage": "parse",
+    "as_expected": true
+   },
+   "unknown_flag": {
+    "accepted": false,
+    "stage": "params",
+    "as_expected": true
+   },
+   "unsupported_version": {
+    "accepted": false,
+    "stage": "parse",
+    "as_expected": true
+   },
+   "untampered": {
+    "accepted": true,
+    "stage": "done",
+    "as_expected": true
+   },
+   "untampered_after": {
+    "accepted": true,
+    "stage": "done",
+    "as_expected": true
+   },
+   "verifier_other_every": {
+    "accepted": false,
+    "stage": "params",
+    "as_expected": true
+   },
+   "verifier_other_h0": {
+    "accepted": false,
+    "stage": "params",
+    "as_expected": true
+   },
+   "verifier_other_max_hashes": {
+    "accepted": false,
+    "stage": "params",
+    "as_expected": true
+   },
+   "verifier_other_min_hashes": {
+    "accepted": false,
+    "stage": "params",
+    "as_expected": true
+   },
+   "verifier_other_opt": {
+    "accepted": false,
+    "stage": "params",
+    "as_expected": true
+   },
+   "wrong_boundary_state": {
+    "accepted": false,
+    "stage": "proof",
+    "as_expected": true
+   },
+   "wrong_count_minus_one": {
+    "accepted": false,
+    "stage": "endpoint",
+    "as_expected": true
+   },
+   "wrong_count_next_release": {
+    "accepted": false,
+    "stage": "schedule",
+    "as_expected": true
+   },
+   "wrong_count_plus_one": {
+    "accepted": false,
+    "stage": "endpoint",
+    "as_expected": true
+   },
+   "wrong_endpoint": {
+    "accepted": false,
+    "stage": "endpoint",
+    "as_expected": true
+   },
+   "wrong_initial_state": {
+    "accepted": false,
+    "stage": "params",
+    "as_expected": true
+   },
+   "wrong_param_id": {
+    "accepted": false,
+    "stage": "params",
+    "as_expected": true
+   },
+   "wrong_release_number": {
+    "accepted": false,
+    "stage": "schedule",
+    "as_expected": true
+   }
+  }
+ },
+ "disk_prefix_bytes": 40098140,
+ "disk_interval_bytes": 10479330,
+ "retention": {
+  "keep": "sample",
+  "prefixes_kept": [
+   1,
+   2,
+   3,
+   10,
+   20,
+   30,
+   39,
+   40,
+   41
+  ],
+  "prefixes_removed": 32,
+  "interval_proofs_removed": true
+ },
+ "checks": {
+  "all_releases_logged": true,
+  "steady_verifier_accepted_every_release": true,
+  "follow_verifier_accepted_every_release": true,
+  "fresh_verifier_accepted_sample": true,
+  "tamper_all_as_expected": true,
+  "python_independent_checks": true,
+  "prover_cover_equals_python_schedule": true,
+  "fresh_claims_equal_hashlib": true,
+  "replay_digest_equals_hashlib": true
+ },
+ "checks_failed": [],
+ "end_utc": "2026-12-23T05:25:23Z"
+}

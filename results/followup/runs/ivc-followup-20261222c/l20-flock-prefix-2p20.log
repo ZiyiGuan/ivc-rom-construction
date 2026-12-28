@@ -1,0 +1,5 @@
+[1/2] n=1048576 cutoff=quarter rep=1
+   done checks_ok=False prover 138.14s final 3677300 B
+[2/2] n=1048576 cutoff=65536 rep=1
+   done checks_ok=False prover 52.22s final 1612148 B
+{"out": "/home/ubuntu/results/ivc-followup-20261222c/l20-flock-prefix-2p20/prefix", "runs": 2, "all_ok": false}

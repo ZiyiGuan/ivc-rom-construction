@@ -1,0 +1,715 @@
+diff -ruN a/crates/flock-core/src/zerocheck/multilinear.rs b/crates/flock-core/src/zerocheck/multilinear.rs
+--- a/crates/flock-core/src/zerocheck/multilinear.rs	2026-11-25 15:52:55
++++ b/crates/flock-core/src/zerocheck/multilinear.rs	2026-12-23 03:15:37
+@@ -1799,6 +1799,446 @@
+     (r_next[0] * sum1, sum_inf, store_out)
+ }
+ 
++// LEAN PATCH (flock/lean/patches/optional/zerocheck-nomat-round4.patch): the sparse
++// route's round 2 without its two folded tables, and the first tail round reading the
++// round-2 values straight from the packed rows. Prover-only and value-identical: the
++// round-2 table entry of a live position `y` is `fold(row y)` (`fold_pair_run` stores
++// exactly that, with its NEON/AVX-512 row folds bit-identical to
++// `UniSkipFoldTable::fold_one_row`), dead positions read as ZERO in both versions, and
++// the sums are regrouped XORs of the same terms.
++
++/// [`uni_skip_fold_and_round_pair_runs_sparse`] without the folded tables: the same
++/// live-pair tasks and kernel, each task folding into worker-local scratch that is
++/// discarded. Returns `(mlv_challenges[0] · G(1), G(∞), store)`, with `store` the
++/// layout the stored version would have returned.
++pub fn uni_skip_round_pair_runs_sparse_nomat(
++    a_packed: &[u8],
++    b_packed: &[u8],
++    m: usize,
++    k_skip: usize,
++    table: &UniSkipFoldTable,
++    mlv_challenges: &[F128],
++    padding: &PaddingSpec,
++) -> (F128, F128, LiveLayout) {
++    assert!(
++        padding.as_single_run().is_none(),
++        "the sparse round-2 variant is for multi-run specs only"
++    );
++    assert_eq!(k_skip, 6, "optimized fold-and-round_pair variant is k_skip=6 only");
++    assert_eq!(table.n_chunks, 8);
++    let n_chunks = table.n_chunks;
++    let n_out = 1usize << (m - k_skip);
++    assert_eq!(a_packed.len(), n_out * n_chunks);
++    assert_eq!(b_packed.len(), n_out * n_chunks);
++    assert_eq!(mlv_challenges.len(), m - k_skip);
++    let pair_intervals = padding.useful_block_intervals(k_skip + 1);
++    let store = LiveLayout::new(
++        pair_intervals
++            .iter()
++            .map(|&(s, e)| (2 * s, 2 * e))
++            .collect(),
++    );
++
++    let eq = SplitEqGhash::new(&mlv_challenges[1..]);
++    let lo_size = 1usize << eq.n_lo;
++    let hi_size = 1usize << eq.n_hi;
++    assert_eq!(lo_size * hi_size * 2, n_out);
++    let eq_hi = &eq.hi;
++    let eq_lo = &eq.lo;
++    let is_dead = |_: usize| false;
++
++    // Same task cut as `fold_and_round_pair_kernel`'s live-pair dispatch.
++    const LIVE_PAIRS_PER_TASK: usize = 1 << 16;
++    let iv = &pair_intervals;
++    let live_total: usize = iv.iter().map(|&(s, e)| e - s).sum();
++    let threads = current_num_threads().max(1);
++    let target = (live_total / (4 * threads)).clamp(1 << 10, LIVE_PAIRS_PER_TASK);
++    let (pieces, tasks) = balanced_interval_tasks(iv, target);
++
++    let (sum1, sum_inf) = tasks
++        .into_par_iter()
++        .map_init(
++            || (Vec::<F128>::new(), Vec::<F128>::new()),
++            |(a_buf, b_buf), task| {
++                let task_pieces = &pieces[task];
++                let span: usize = task_pieces.iter().map(|&(s, e)| 2 * (e - s)).sum();
++                if a_buf.len() < span {
++                    a_buf.resize(span, F128::ZERO);
++                    b_buf.resize(span, F128::ZERO);
++                }
++                let (a_task, b_task) = (&mut a_buf[..span], &mut b_buf[..span]);
++                let (mut s1, mut s_inf) = (F128::ZERO, F128::ZERO);
++                let mut local = 0usize;
++                for &(ps, pe) in task_pieces {
++                    let out_base = ps - local / 2;
++                    let mut t = ps;
++                    while t < pe {
++                        let run_end = (((t >> eq.n_lo) + 1) << eq.n_lo).min(pe);
++                        let (p1, pinf) = fold_pair_run(
++                            a_packed, b_packed, table, eq_lo, lo_size, &is_dead, false, t,
++                            run_end, out_base, a_task, b_task,
++                        );
++                        let eq_h = eq_hi[t >> eq.n_lo];
++                        s1 += eq_h * p1.reduce();
++                        s_inf += eq_h * pinf.reduce();
++                        t = run_end;
++                    }
++                    local += 2 * (pe - ps);
++                }
++                (s1, s_inf)
++            },
++        )
++        .reduce(
++            || (F128::ZERO, F128::ZERO),
++            |(s1, sinf), (c1, cinf)| (s1 + c1, sinf + cinf),
++        );
++
++    (mlv_challenges[0] * sum1, sum_inf, store)
++}
++
++/// [`fold_and_round_pair_sparse_into`] for the FIRST tail round after
++/// [`uni_skip_round_pair_runs_sparse_nomat`]: the input table entry of a live
++/// position `y` is recomputed as `table.fold_one_row(row y)` of the packed rows
++/// instead of read from a stored round-2 table. Same tasks, same order of writes,
++/// same layout; the output and the message are the stored version's.
++#[allow(clippy::too_many_arguments)]
++pub fn fold_and_round_pair_sparse_from_packed_into(
++    a_packed: &[u8],
++    b_packed: &[u8],
++    table: &UniSkipFoldTable,
++    a_out: &mut [F128],
++    b_out: &mut [F128],
++    r_fold: F128,
++    r_next: &[F128],
++    store_in: &LiveLayout,
++    domain: usize,
++) -> (F128, F128, LiveLayout) {
++    assert!(domain.is_power_of_two() && domain >= 8);
++    let nc = table.n_chunks;
++    assert_eq!(nc, 8);
++    assert_eq!(a_packed.len(), domain * nc);
++    assert_eq!(b_packed.len(), domain * nc);
++    let n = domain;
++    let log_n = n.trailing_zeros() as usize;
++    assert_eq!(r_next.len(), log_n - 1);
++    let live_in = store_in.intervals();
++    debug_assert!(live_in.last().is_none_or(|&(_, e)| e <= n));
++    let row_a = |y: usize| table.fold_one_row(&a_packed[y * nc..(y + 1) * nc]);
++    let row_b = |y: usize| table.fold_one_row(&b_packed[y * nc..(y + 1) * nc]);
++
++    let eq = SplitEqGhash::new(&r_next[1..]);
++    let lo_mask = (1usize << eq.n_lo) - 1;
++
++    let live_out = shrink_intervals(live_in);
++    let pair_cover = shrink_intervals(&live_out);
++    let store_out = LiveLayout::new(pair_cover.iter().map(|&(s, e)| (2 * s, 2 * e)).collect());
++    assert!(a_out.len() >= store_out.len() && b_out.len() >= store_out.len());
++
++    const CHUNK: usize = 1 << 12;
++    let live_total: usize = pair_cover.iter().map(|&(s, e)| e - s).sum();
++    let threads = current_num_threads().max(1);
++    let target = (live_total / (4 * threads)).clamp(1 << 8, CHUNK);
++    let (pieces, tasks) = balanced_interval_tasks(&pair_cover, target);
++    let mut work: Vec<(&[(usize, usize)], &mut [F128], &mut [F128])> =
++        Vec::with_capacity(tasks.len());
++    {
++        let mut a_rem: &mut [F128] = &mut a_out[..store_out.len()];
++        let mut b_rem: &mut [F128] = &mut b_out[..store_out.len()];
++        for t in &tasks {
++            let span: usize = pieces[t.clone()].iter().map(|&(s, e)| 2 * (e - s)).sum();
++            let (a_task, rest) = take(&mut a_rem).split_at_mut(span);
++            a_rem = rest;
++            let (b_task, rest) = take(&mut b_rem).split_at_mut(span);
++            b_rem = rest;
++            work.push((&pieces[t.clone()], a_task, b_task));
++        }
++    }
++
++    let (sum1, sum_inf) = work
++        .into_par_iter()
++        .map(|(task_pieces, a_task, b_task)| {
++            let ps = task_pieces[0].0;
++            let mut cur = store_in.seek(4 * ps);
++            let read2 = |cur: &mut usize, y: usize| -> (F128, F128) {
++                match store_in.rank(cur, y) {
++                    Some(_) => (row_a(y), row_b(y)),
++                    None => (F128::ZERO, F128::ZERO),
++                }
++            };
++            let mut s1 = F128::ZERO;
++            let mut s_inf = F128::ZERO;
++            let mut local = 0usize;
++            for &(piece_s, piece_e) in task_pieces {
++                let piece_base = local;
++                let mut t = piece_s;
++                while t < piece_e {
++                    let run_end = (((t >> eq.n_lo) + 1) << eq.n_lo).min(piece_e);
++                    let mut p1 = F256Unreduced::ZERO;
++                    let mut p_inf = F256Unreduced::ZERO;
++                    let (y0, y1) = (4 * t, 4 * run_end);
++                    while cur < store_in.intervals().len() && store_in.intervals()[cur].1 <= y0 {
++                        cur += 1;
++                    }
++                    let contig = store_in
++                        .intervals()
++                        .get(cur)
++                        .is_some_and(|&(s, e)| s <= y0 && y1 <= e);
++                    for tt in t..run_end {
++                        let y = 4 * tt;
++                        let ((a00, b00), (a01, b01), (a10, b10), (a11, b11)) = if contig {
++                            (
++                                (row_a(y), row_b(y)),
++                                (row_a(y + 1), row_b(y + 1)),
++                                (row_a(y + 2), row_b(y + 2)),
++                                (row_a(y + 3), row_b(y + 3)),
++                            )
++                        } else {
++                            (
++                                read2(&mut cur, y),
++                                read2(&mut cur, y + 1),
++                                read2(&mut cur, y + 2),
++                                read2(&mut cur, y + 3),
++                            )
++                        };
++                        let a0 = a00 + r_fold * (a01 + a00);
++                        let a1 = a10 + r_fold * (a11 + a10);
++                        let b0 = b00 + r_fold * (b01 + b00);
++                        let b1 = b10 + r_fold * (b11 + b10);
++                        let o = piece_base + 2 * (tt - piece_s);
++                        a_task[o] = a0;
++                        a_task[o + 1] = a1;
++                        b_task[o] = b0;
++                        b_task[o + 1] = b1;
++                        let eq_l = eq.lo[tt & lo_mask];
++                        p1 ^= eq_l.mul_unreduced(a1 * b1);
++                        p_inf ^= eq_l.mul_unreduced((a0 + a1) * (b0 + b1));
++                    }
++                    let eq_h = eq.hi[t >> eq.n_lo];
++                    s1 += eq_h * p1.reduce();
++                    s_inf += eq_h * p_inf.reduce();
++                    t = run_end;
++                }
++                local += 2 * (piece_e - piece_s);
++            }
++            (s1, s_inf)
++        })
++        .reduce(
++            || (F128::ZERO, F128::ZERO),
++            |(x1, xi), (y1, yi)| (x1 + y1, xi + yi),
++        );
++    (r_next[0] * sum1, sum_inf, store_out)
++}
++
++/// The round-3 message of the sparse route straight from the packed rows, storing
++/// nothing: the folded values of [`fold_and_round_pair_sparse_from_packed_into`] are
++/// formed in registers and only the message terms are accumulated. Returns
++/// `(r_next[0] · G(1), G(∞), store_out)` with `store_out` the layout the stored
++/// version would have written. Same tasks, terms and reduction order.
++#[allow(clippy::too_many_arguments)]
++pub fn round_pair_sparse_from_packed_message(
++    a_packed: &[u8],
++    b_packed: &[u8],
++    table: &UniSkipFoldTable,
++    r_fold: F128,
++    r_next: &[F128],
++    store_in: &LiveLayout,
++    domain: usize,
++) -> (F128, F128, LiveLayout) {
++    assert!(domain.is_power_of_two() && domain >= 8);
++    let nc = table.n_chunks;
++    assert_eq!(nc, 8);
++    assert_eq!(a_packed.len(), domain * nc);
++    assert_eq!(b_packed.len(), domain * nc);
++    let log_n = domain.trailing_zeros() as usize;
++    assert_eq!(r_next.len(), log_n - 1);
++    let live_in = store_in.intervals();
++    let row_a = |y: usize| table.fold_one_row(&a_packed[y * nc..(y + 1) * nc]);
++    let row_b = |y: usize| table.fold_one_row(&b_packed[y * nc..(y + 1) * nc]);
++    let eq = SplitEqGhash::new(&r_next[1..]);
++    let lo_mask = (1usize << eq.n_lo) - 1;
++    let live_out = shrink_intervals(live_in);
++    let pair_cover = shrink_intervals(&live_out);
++    let store_out = LiveLayout::new(pair_cover.iter().map(|&(s, e)| (2 * s, 2 * e)).collect());
++    const CHUNK: usize = 1 << 12;
++    let live_total: usize = pair_cover.iter().map(|&(s, e)| e - s).sum();
++    let threads = current_num_threads().max(1);
++    let target = (live_total / (4 * threads)).clamp(1 << 8, CHUNK);
++    let (pieces, tasks) = balanced_interval_tasks(&pair_cover, target);
++    let (sum1, sum_inf) = tasks
++        .into_par_iter()
++        .map(|task| {
++            let task_pieces = &pieces[task];
++            let ps = task_pieces[0].0;
++            let mut cur = store_in.seek(4 * ps);
++            let read2 = |cur: &mut usize, y: usize| -> (F128, F128) {
++                match store_in.rank(cur, y) {
++                    Some(_) => (row_a(y), row_b(y)),
++                    None => (F128::ZERO, F128::ZERO),
++                }
++            };
++            let mut s1 = F128::ZERO;
++            let mut s_inf = F128::ZERO;
++            for &(piece_s, piece_e) in task_pieces {
++                let mut t = piece_s;
++                while t < piece_e {
++                    let run_end = (((t >> eq.n_lo) + 1) << eq.n_lo).min(piece_e);
++                    let mut p1 = F256Unreduced::ZERO;
++                    let mut p_inf = F256Unreduced::ZERO;
++                    for tt in t..run_end {
++                        let y = 4 * tt;
++                        let (a00, b00) = read2(&mut cur, y);
++                        let (a01, b01) = read2(&mut cur, y + 1);
++                        let (a10, b10) = read2(&mut cur, y + 2);
++                        let (a11, b11) = read2(&mut cur, y + 3);
++                        let a0 = a00 + r_fold * (a01 + a00);
++                        let a1 = a10 + r_fold * (a11 + a10);
++                        let b0 = b00 + r_fold * (b01 + b00);
++                        let b1 = b10 + r_fold * (b11 + b10);
++                        let eq_l = eq.lo[tt & lo_mask];
++                        p1 ^= eq_l.mul_unreduced(a1 * b1);
++                        p_inf ^= eq_l.mul_unreduced((a0 + a1) * (b0 + b1));
++                    }
++                    let eq_h = eq.hi[t >> eq.n_lo];
++                    s1 += eq_h * p1.reduce();
++                    s_inf += eq_h * p_inf.reduce();
++                    t = run_end;
++                }
++            }
++            (s1, s_inf)
++        })
++        .reduce(
++            || (F128::ZERO, F128::ZERO),
++            |(x1, xi), (y1, yi)| (x1 + y1, xi + yi),
++        );
++    (r_next[0] * sum1, sum_inf, store_out)
++}
++
++/// The round-4 step of the sparse route ([`fold_and_round_pair_sparse_into`] on the
++/// round-3 tables) with the round-3 values re-derived from the packed rows: for a
++/// position `y` of `store3`, `a3(y) = a2(2y) + rho_a·(a2(2y+1) + a2(2y))` with
++/// `a2(z) = fold(row z)` on `store2` and ZERO off it — exactly what the round-3
++/// kernel stores. Writes the round-4 tables (layout returned) and returns the
++/// round-4 message. Same tasks, writes and reduction order as the stored version.
++#[allow(clippy::too_many_arguments)]
++pub fn fold2_and_round_pair_sparse_from_packed_into(
++    a_packed: &[u8],
++    b_packed: &[u8],
++    table: &UniSkipFoldTable,
++    a_out: &mut [F128],
++    b_out: &mut [F128],
++    rho_a: F128,
++    r_fold: F128,
++    r_next: &[F128],
++    store2: &LiveLayout,
++    store3: &LiveLayout,
++    domain: usize,
++) -> (F128, F128, LiveLayout) {
++    assert!(domain.is_power_of_two() && domain >= 8);
++    let nc = table.n_chunks;
++    assert_eq!(nc, 8);
++    assert_eq!(a_packed.len(), 2 * domain * nc);
++    assert_eq!(b_packed.len(), 2 * domain * nc);
++    let log_n = domain.trailing_zeros() as usize;
++    assert_eq!(r_next.len(), log_n - 1);
++    let live_in = store3.intervals();
++    debug_assert!(live_in.last().is_none_or(|&(_, e)| e <= domain));
++    let row_a = |z: usize| table.fold_one_row(&a_packed[z * nc..(z + 1) * nc]);
++    let row_b = |z: usize| table.fold_one_row(&b_packed[z * nc..(z + 1) * nc]);
++
++    let eq = SplitEqGhash::new(&r_next[1..]);
++    let lo_mask = (1usize << eq.n_lo) - 1;
++    let live_out = shrink_intervals(live_in);
++    let pair_cover = shrink_intervals(&live_out);
++    let store_out = LiveLayout::new(pair_cover.iter().map(|&(s, e)| (2 * s, 2 * e)).collect());
++    assert!(a_out.len() >= store_out.len() && b_out.len() >= store_out.len());
++
++    const CHUNK: usize = 1 << 12;
++    let live_total: usize = pair_cover.iter().map(|&(s, e)| e - s).sum();
++    let threads = current_num_threads().max(1);
++    let target = (live_total / (4 * threads)).clamp(1 << 8, CHUNK);
++    let (pieces, tasks) = balanced_interval_tasks(&pair_cover, target);
++    let mut work: Vec<(&[(usize, usize)], &mut [F128], &mut [F128])> =
++        Vec::with_capacity(tasks.len());
++    {
++        let mut a_rem: &mut [F128] = &mut a_out[..store_out.len()];
++        let mut b_rem: &mut [F128] = &mut b_out[..store_out.len()];
++        for t in &tasks {
++            let span: usize = pieces[t.clone()].iter().map(|&(s, e)| 2 * (e - s)).sum();
++            let (a_task, rest) = take(&mut a_rem).split_at_mut(span);
++            a_rem = rest;
++            let (b_task, rest) = take(&mut b_rem).split_at_mut(span);
++            b_rem = rest;
++            work.push((&pieces[t.clone()], a_task, b_task));
++        }
++    }
++
++    let (sum1, sum_inf) = work
++        .into_par_iter()
++        .map(|(task_pieces, a_task, b_task)| {
++            let ps = task_pieces[0].0;
++            let mut cur = store3.seek(4 * ps);
++            let mut cur2 = store2.seek(8 * ps);
++            let a2 = |cur2: &mut usize, z: usize| -> (F128, F128) {
++                match store2.rank(cur2, z) {
++                    Some(_) => (row_a(z), row_b(z)),
++                    None => (F128::ZERO, F128::ZERO),
++                }
++            };
++            let read3 = |cur: &mut usize, cur2: &mut usize, y: usize| -> (F128, F128) {
++                match store3.rank(cur, y) {
++                    Some(_) => {
++                        let (al, bl) = a2(cur2, 2 * y);
++                        let (ah, bh) = a2(cur2, 2 * y + 1);
++                        (al + rho_a * (ah + al), bl + rho_a * (bh + bl))
++                    }
++                    None => (F128::ZERO, F128::ZERO),
++                }
++            };
++            let mut s1 = F128::ZERO;
++            let mut s_inf = F128::ZERO;
++            let mut local = 0usize;
++            for &(piece_s, piece_e) in task_pieces {
++                let piece_base = local;
++                let mut t = piece_s;
++                while t < piece_e {
++                    let run_end = (((t >> eq.n_lo) + 1) << eq.n_lo).min(piece_e);
++                    let mut p1 = F256Unreduced::ZERO;
++                    let mut p_inf = F256Unreduced::ZERO;
++                    for tt in t..run_end {
++                        let y = 4 * tt;
++                        let (a00, b00) = read3(&mut cur, &mut cur2, y);
++                        let (a01, b01) = read3(&mut cur, &mut cur2, y + 1);
++                        let (a10, b10) = read3(&mut cur, &mut cur2, y + 2);
++                        let (a11, b11) = read3(&mut cur, &mut cur2, y + 3);
++                        let a0 = a00 + r_fold * (a01 + a00);
++                        let a1 = a10 + r_fold * (a11 + a10);
++                        let b0 = b00 + r_fold * (b01 + b00);
++                        let b1 = b10 + r_fold * (b11 + b10);
++                        let o = piece_base + 2 * (tt - piece_s);
++                        a_task[o] = a0;
++                        a_task[o + 1] = a1;
++                        b_task[o] = b0;
++                        b_task[o + 1] = b1;
++                        let eq_l = eq.lo[tt & lo_mask];
++                        p1 ^= eq_l.mul_unreduced(a1 * b1);
++                        p_inf ^= eq_l.mul_unreduced((a0 + a1) * (b0 + b1));
++                    }
++                    let eq_h = eq.hi[t >> eq.n_lo];
++                    s1 += eq_h * p1.reduce();
++                    s_inf += eq_h * p_inf.reduce();
++                    t = run_end;
++                }
++                local += 2 * (piece_e - piece_s);
++            }
++            (s1, s_inf)
++        })
++        .reduce(
++            || (F128::ZERO, F128::ZERO),
++            |(x1, xi), (y1, yi)| (x1 + y1, xi + yi),
++        );
++    (r_next[0] * sum1, sum_inf, store_out)
++}
++
+ /// Scatter a live-span buffer back to the full padded domain, zeroing the
+ /// dead positions — the bridge back to the dense kernels, which index by
+ /// global position. Needed only when the tail leaves the sparse path
+diff -ruN a/crates/flock-core/src/zerocheck.rs b/crates/flock-core/src/zerocheck.rs
+--- a/crates/flock-core/src/zerocheck.rs	2026-11-25 15:52:55
++++ b/crates/flock-core/src/zerocheck.rs	2026-12-23 03:15:56
+@@ -690,7 +690,56 @@
+     )
+ }
+ 
++/// LEAN PATCH (flock/lean/patches/optional/zerocheck-nomat-round4.patch): the packed `a`/`b`
++/// constraint vectors, borrowed (every existing entry point) or owned
++/// ([`prove_packed_padded_capture_s_hat_v_c_with_grinding_owned`]). Owned ones are
++/// freed as soon as the prover has read them for the last time: after the first
++/// tail round on the sparse route (which re-derives the round-2 values from them),
++/// after round 2 on every other route.
++enum AbBufs<'a> {
++    Borrowed(&'a [u8], &'a [u8]),
++    Owned(Vec<F128>, Vec<F128>, usize),
++}
++
++/// The first `n` bytes of an `F128` buffer (the caller's `view`, with the borrow's
++/// lifetime, so the buffer cannot be freed while the view is in use).
++fn f128_bytes(v: &[F128], n: usize) -> &[u8] {
++    assert!(n <= v.len() * core::mem::size_of::<F128>());
++    // SAFETY: `F128` is plain old data; `n` bytes lie inside `v`.
++    unsafe { core::slice::from_raw_parts(v.as_ptr().cast::<u8>(), n) }
++}
++
++/// LEAN PATCH: [`prove_packed_padded_capture_s_hat_v_c_with_grinding`] taking
++/// ownership of `a` and `b` (whose first `n_bytes` bytes are the packed vectors)
++/// and freeing them once read for the last time. Same proof, claim and capture.
+ #[allow(clippy::too_many_arguments)]
++pub fn prove_packed_padded_capture_s_hat_v_c_with_grinding_owned<C: Challenger>(
++    a: Vec<F128>,
++    b: Vec<F128>,
++    n_bytes: usize,
++    c_packed: &[u8],
++    m: usize,
++    padding: &PaddingSpec,
++    grinding: ZerocheckGrinding,
++    challenger: &mut C,
++) -> (ZerocheckProof, ZerocheckClaim, Vec<F128>) {
++    let (proof, claim, captured) = prove_packed_padded_inner_ab(
++        AbBufs::Owned(a, b, n_bytes),
++        c_packed,
++        m,
++        padding,
++        grinding,
++        true,
++        challenger,
++    );
++    (
++        proof,
++        claim,
++        captured.expect("capture=true must produce s_hat_v_c"),
++    )
++}
++
++#[allow(clippy::too_many_arguments)]
+ fn prove_packed_padded_inner<C: Challenger>(
+     a_packed: &[u8],
+     b_packed: &[u8],
+@@ -701,6 +750,32 @@
+     capture_s_hat_v_c: bool,
+     challenger: &mut C,
+ ) -> (ZerocheckProof, ZerocheckClaim, Option<Vec<F128>>) {
++    prove_packed_padded_inner_ab(
++        AbBufs::Borrowed(a_packed, b_packed),
++        c_packed,
++        m,
++        padding,
++        grinding,
++        capture_s_hat_v_c,
++        challenger,
++    )
++}
++
++#[allow(clippy::too_many_arguments)]
++fn prove_packed_padded_inner_ab<C: Challenger>(
++    ab: AbBufs<'_>,
++    c_packed: &[u8],
++    m: usize,
++    padding: &PaddingSpec,
++    grinding: ZerocheckGrinding,
++    capture_s_hat_v_c: bool,
++    challenger: &mut C,
++) -> (ZerocheckProof, ZerocheckClaim, Option<Vec<F128>>) {
++    let ab_hold = ab;
++    let (a_packed, b_packed): (&[u8], &[u8]) = match &ab_hold {
++        AbBufs::Borrowed(a, b) => (*a, *b),
++        AbBufs::Owned(a, b, n) => (f128_bytes(a, *n), f128_bytes(b, *n)),
++    };
+     let k_skip = K_SKIP;
+     const N_INNER: usize = 7; // 3 small + 4 medium fixed-constant eq dims
+     assert!(
+@@ -904,7 +979,81 @@
+     // `store` is None. `i` counts tail-loop rounds already consumed.
+     let mut domain = 1usize << n_mlv;
+     let (mut a_mlv, mut b_mlv, mut store, mut rho_prev, mut pending2, mut i);
+-    if sparse_from_round2 {
++    // LEAN PATCH (flock/lean/patches/optional/zerocheck-nomat-round4.patch): on the sparse route, rounds
++    // 2 and 3 store no folded tables. Round 3's message and round 4's tables are computed
++    // from the packed rows (`round_pair_sparse_from_packed_message`,
++    // `fold2_and_round_pair_sparse_from_packed_into`), so the first stored tables are
++    // round 4's, a quarter of round 2's. Same messages, same transcript. Needs the first
++    // two tail rounds to take the sparse kernel, i.e. fused-size domains.
++    let mut zc_from_packed = false;
++    if sparse_from_round2 && n_mlv >= 11 {
++        let (m1, mi, st) = multilinear::uni_skip_round_pair_runs_sparse_nomat(
++            a_packed,
++            b_packed,
++            m,
++            k_skip,
++            &fold_table,
++            &mlv_arg,
++            padding,
++        );
++        multilinear_msgs.push((m1, mi));
++        challenger.observe_f128(m1);
++        challenger.observe_f128(mi);
++        let rho = sample_rho!();
++        mlv_rhos.push(rho);
++        // The first two tail rounds (i = 0, 1), exactly as the tail loop's sparse arm
++        // runs them, with the round-2 values re-derived from the packed rows. Peeled out
++        // of the loop so that the packed vectors are last read here.
++        assert!(domain >= 2048 && st.len() * SPARSE_TAIL_GATE <= domain);
++        // i = 0: round 3's message only (its tables are never stored).
++        let mut r_next = vec![F128::ONE; n_mlv - 1];
++        r_next[1..].copy_from_slice(&r[k_skip + 2..]);
++        let (m1, mi, st3) = multilinear::round_pair_sparse_from_packed_message(
++            a_packed,
++            b_packed,
++            &fold_table,
++            rho,
++            &r_next,
++            &st,
++            domain,
++        );
++        domain /= 2;
++        multilinear_msgs.push((m1, mi));
++        challenger.observe_f128(m1);
++        challenger.observe_f128(mi);
++        let rho1 = sample_rho!();
++        mlv_rhos.push(rho1);
++        // i = 1: round 4's tables (stored) and message, re-deriving round 3's values.
++        assert!(st3.len() * SPARSE_TAIL_GATE <= domain);
++        let mut r_next = vec![F128::ONE; n_mlv - 2];
++        r_next[1..].copy_from_slice(&r[k_skip + 3..]);
++        let cap = st3.len() + 2 * st3.intervals().len() + 2;
++        let mut a0 = take_f128(cap);
++        let mut b0 = take_f128(cap);
++        let (m1, mi, store_out) = multilinear::fold2_and_round_pair_sparse_from_packed_into(
++            a_packed,
++            b_packed,
++            &fold_table,
++            &mut a0[..cap],
++            &mut b0[..cap],
++            rho,
++            rho1,
++            &r_next,
++            &st,
++            &st3,
++            domain,
++        );
++        a0.truncate(store_out.len());
++        b0.truncate(store_out.len());
++        domain /= 2;
++        multilinear_msgs.push((m1, mi));
++        challenger.observe_f128(m1);
++        challenger.observe_f128(mi);
++        let rho2 = sample_rho!();
++        mlv_rhos.push(rho2);
++        zc_from_packed = true;
++        (a_mlv, b_mlv, store, rho_prev, pending2, i) = (a0, b0, Some(store_out), rho2, None, 2);
++    } else if sparse_from_round2 {
+         let (a, b, m1, mi, st) = multilinear::uni_skip_fold_and_round_pair_runs_sparse(
+             a_packed,
+             b_packed,
+@@ -1031,6 +1180,11 @@
+         mlv_rhos.push(rho);
+         (a_mlv, b_mlv, store, rho_prev, pending2, i) = (a, b, None, rho, None, 0);
+     }
++
++    // LEAN PATCH: the packed `a`/`b` vectors are not read past this point; owned
++    // ones are freed here (a no-op for borrowed ones).
++    let _ = zc_from_packed;
++    drop(ab_hold);
+ 
+     if zc_timing && !use_compact_k {
+         eprintln!(
+diff -ruN a/crates/flock-prover/src/prover.rs b/crates/flock-prover/src/prover.rs
+--- a/crates/flock-prover/src/prover.rs	2026-11-25 15:52:55
++++ b/crates/flock-prover/src/prover.rs	2026-12-23 03:15:37
+@@ -66,6 +66,8 @@
+     join,
+ };
+ use zerocheck::{PaddingSpec, ZerocheckProof, prove_packed_padded_capture_s_hat_v_c_with_grinding};
++// LEAN PATCH (flock/lean/patches/optional/zerocheck-nomat-round4.patch).
++use zerocheck::prove_packed_padded_capture_s_hat_v_c_with_grinding_owned;
+ #[cfg(target_arch = "aarch64")]
+ use {
+     flock_core::proof::BooleanPiopProofAg, flock_core::proof::R1csProofCircuitMergedAg,
+@@ -1093,6 +1095,10 @@
+     let par_transcript =
+         matches!(&binding, UnionProveBinding::Circuit(_)) && union.num_boolean() > 0;
+     let t_bool = Instant::now();
++    // LEAN PATCH: the RS zerocheck takes the packed a/b buffers by value and frees
++    // them after its last read of them (`..._with_grinding_owned`); nothing past the
++    // boolean PIOP reads them (the element region's copies were taken above).
++    let ab_owned = std::sync::Mutex::new(Some((a_packed_f128, b_packed_f128)));
+     let run_boolean = |challenger: &mut Ch| {
+         (union.num_boolean() > 0).then(|| {
+             let (zc_proof, z_skip, mlv_challenges, zc_r_rest, zc_c_eval, s_hat_v_c) = {
+@@ -1102,14 +1108,15 @@
+                         from_raw_parts(v.as_ptr() as *const u8, bool_words * size_of::<F128>())
+                     }
+                 };
+-                let a_packed = view(&a_packed_f128);
+-                let b_packed = view(&b_packed_f128);
+                 let c_packed = view(&z_packed);
+                 match bool_zc {
+                     BooleanZcKind::Rs => {
+-                        let (p, cl, sv) = prove_packed_padded_capture_s_hat_v_c_with_grinding(
+-                            a_packed,
+-                            b_packed,
++                        let (a_vec, b_vec) =
++                            ab_owned.lock().unwrap().take().expect("LEAN PATCH: a/b buffers");
++                        let (p, cl, sv) = prove_packed_padded_capture_s_hat_v_c_with_grinding_owned(
++                            a_vec,
++                            b_vec,
++                            bool_words * size_of::<F128>(),
+                             c_packed,
+                             m_bool,
+                             &bool_padding,
+@@ -1127,6 +1134,10 @@
+                     }
+                     #[cfg(target_arch = "aarch64")]
+                     BooleanZcKind::Ag => {
++                        let guard = ab_owned.lock().unwrap();
++                        let (a_vec, b_vec) = guard.as_ref().expect("LEAN PATCH: a/b buffers");
++                        let a_packed = view(a_vec.as_slice());
++                        let b_packed = view(b_vec.as_slice());
+                         // Run-list-gated like the RS twin: round 1 and the
+                         // fold skip Dead code blocks and cleanse Partial
+                         // ones, reading no declared-dead bit — PooledDirty
+@@ -1322,12 +1333,15 @@
+     // areas re-zeroed rather than being dropped — unmapping multi-GiB per
+     // prove is what turned late-process `alloc_zeroed` into a real memset
+     // (level-2 witgen 35 → 590 ms before this).
+-    if give_back {
+-        give_f128(a_packed_f128);
+-        give_f128(b_packed_f128);
+-    } else {
+-        union.give_back_witness_buffer(a_packed_f128);
+-        union.give_back_witness_buffer(b_packed_f128);
++    // LEAN PATCH: only buffers the zerocheck did not take (and free) come back here.
++    if let Some((a_packed_f128, b_packed_f128)) = ab_owned.into_inner().unwrap() {
++        if give_back {
++            give_f128(a_packed_f128);
++            give_f128(b_packed_f128);
++        } else {
++            union.give_back_witness_buffer(a_packed_f128);
++            union.give_back_witness_buffer(b_packed_f128);
++        }
+     }
+     // Recycle the stripes (as large as the witness itself) rather than
+     // unmapping them — the drivers take them from the same pool. Mode-

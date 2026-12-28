@@ -1,0 +1,7 @@
+results/followup/ours_ivc.py: OK
+[1/2] n=262144 cached rep=1
+   done checks_ok=True prover_s 913.107 maxrss 5052.3 MiB verify 462.56 ms 
+[2/2] n=262144 cached rep=2
+   done checks_ok=True prover_s 917.3904 maxrss 4917.3 MiB verify 461.03 ms 
+n=262144 cached     runs=2 prover_s median 915.25 maxrss median 4984.8 MiB verify median 461.79 ms
+{"out": "/home/ubuntu/results/ivc-followup-20261222/s5-ours-ivc-2p18-reps/ivc", "runs": 2, "all_ok": true, "same_bytes": {"262144": {"runs": 2, "distinct": 1, "ok": true, "provers": ["cached"]}}}

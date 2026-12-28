@@ -1,0 +1,26 @@
+{
+ "run_id": "flock-b3-inc-n1024-cut0-r2",
+ "ok": true,
+ "status": "done",
+ "checks": {
+  "all_releases_logged": true,
+  "steady_verifier_accepted_every_release": true,
+  "follow_verifier_accepted_every_release": true,
+  "fresh_verifier_accepted_sample": true,
+  "python_independent_checks": true,
+  "prover_cover_equals_python_schedule": true,
+  "fresh_claims_equal_hashlib": true,
+  "replay_digest_equals_hashlib": true
+ },
+ "failed": [],
+ "regression": null,
+ "tamper": null,
+ "abandoned": {
+  "pending": [],
+  "running": {
+   "deadline": 12,
+   "pub_end": 8,
+   "pub_start": 0
+  }
+ }
+}

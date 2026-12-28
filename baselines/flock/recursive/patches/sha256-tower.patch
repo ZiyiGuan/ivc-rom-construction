@@ -1,0 +1,769 @@
+SHA-256 port of the recursion tower for baselines/flock/recursive/run_sha_tower.py;
+against Flock d5050a6baaccec3270c0609dd74c9f8d75dd5f24. Apply to an exported copy (patch -p1), never to baselines/flock/upstream.
+Adds TowerConfig::Sha256Chain128 (tower/sha256_leaf.rs, a Sha256Span first-level arm, the leaf R1CS by config, and the binding-tag check); the BLAKE3 tower is unchanged.
+
+diff --git a/crates/flock-prover/src/tower/chain.rs b/crates/flock-prover/src/tower/chain.rs
+index 5bfc09a..06c9c71 100644
+--- a/crates/flock-prover/src/tower/chain.rs
++++ b/crates/flock-prover/src/tower/chain.rs
+@@ -39,11 +39,15 @@ use {
+ use crate::prover::prove_fast_ligerito_union_circuit_ag;
+ use crate::{
+     prover::prove_fast_ligerito_union_circuit,
+-    r1cs_hashes::blake3::generate_witness_batch_major_partial,
++    r1cs_hashes::{blake3::generate_witness_batch_major_partial, sha2},
+     tower::{
+         Blake3Gate, CHUNK_END, CHUNK_START, DOMAIN, F128, FsChallenger, HashKind, IV, Online,
+         PcsParams, ROOT, SelfCheck, ShapeBuilder, TowerConfig, UnionInstance, UnionSlotProverInput,
+         Wire, chain_blake_r1cs, leaf_zerocheck_ag, pack_params, pack4, pack8, pcs_batch_for,
++        sha256_leaf::{
++            Sha256Gate, build_sha256_chain_shape, native_sha_chain, sha256_block_r1cs,
++            sha256_chain_vals,
++        },
+         steady_reps,
+     },
+     verifier::{
+@@ -327,6 +331,38 @@ pub(super) struct ChainShape {
+     pub(super) shape: CircuitShape,
+     pub(super) hash: SlotId,
+     pub(super) nu: usize,
++    /// SHA-256 PORT: the slot is a `Sha256Gate` (`tower/sha256_leaf.rs`),
++    /// not a `Blake3Gate`.
++    pub(super) sha256: bool,
++}
++
++impl ChainShape {
++    /// SHA-256 PORT: the statement inputs for this leaf kind.
++    pub(super) fn vals(&self, h_start: &[u32; 16]) -> Vec<F128> {
++        if self.sha256 {
++            sha256_chain_vals(h_start)
++        } else {
++            chain_vals(h_start)
++        }
++    }
++    /// SHA-256 PORT: the native chain for this leaf kind.
++    pub(super) fn native(&self, h_start: &[u32; 16], n_blocks: usize) -> [u32; 16] {
++        if self.sha256 {
++            native_sha_chain(h_start, n_blocks)
++        } else {
++            native_chain(h_start, n_blocks)
++        }
++    }
++}
++
++/// SHA-256 PORT: the leaf block R1CS for `cfg`'s chain leaf — the SHA-256
++/// block under [`TowerConfig::Sha256Chain128`], the BLAKE3 block otherwise.
++pub(super) fn chain_leaf_r1cs(cfg: TowerConfig, nu: usize) -> Arc<flock_core::r1cs::BlockR1cs> {
++    if cfg.sha256_leaf() {
++        sha256_block_r1cs(nu)
++    } else {
++        chain_blake_r1cs(nu)
++    }
+ }
+ 
+ /// The chain SHAPE per n_blocks, cached process-wide: the emission+finish
+@@ -336,16 +372,21 @@ pub(super) struct ChainShape {
+ /// registry share their storage (`SparseBinaryMatrix` rows are `Arc`), so
+ /// only the circuit and the slot bookkeeping are copied.
+ /// `build_chain_proof`'s setup_ms honestly reflects whichever it paid.
+-pub(super) fn chain_shape_cached(n_blocks: usize) -> Arc<ChainShape> {
+-    type Cache = Mutex<Vec<(usize, Arc<ChainShape>)>>;
++pub(super) fn chain_shape_cached(cfg: TowerConfig, n_blocks: usize) -> Arc<ChainShape> {
++    type Cache = Mutex<Vec<((bool, usize), Arc<ChainShape>)>>;
+     static CACHE: OnceLock<Cache> = OnceLock::new();
+     let cache = CACHE.get_or_init(|| Mutex::new(Vec::new()));
+     let mut g = cache.lock().unwrap();
+-    if let Some((_, s)) = g.iter().find(|(k, _)| *k == n_blocks) {
++    let key = (cfg.sha256_leaf(), n_blocks);
++    if let Some((_, s)) = g.iter().find(|(k, _)| *k == key) {
+         return s.clone();
+     }
+-    let s = Arc::new(build_chain_shape(n_blocks));
+-    g.push((n_blocks, s.clone()));
++    let s = Arc::new(if cfg.sha256_leaf() {
++        build_sha256_chain_shape(n_blocks)
++    } else {
++        build_chain_shape(n_blocks)
++    });
++    g.push((key, s.clone()));
+     s
+ }
+ 
+@@ -372,6 +413,7 @@ pub(super) fn build_chain_shape(n_blocks: usize) -> ChainShape {
+         shape: sb.finish().expect("the chain circuit builds"),
+         hash,
+         nu,
++        sha256: false,
+     }
+ }
+ 
+@@ -456,7 +498,7 @@ impl ChainProof {
+ /// — the digest pin), the WALK is per-statement and is the chain compute
+ /// itself, so it is reported apart from the proving phases.
+ pub fn build_chain_proof(cfg: TowerConfig, h_start: [u32; 16], n_blocks: usize) -> ChainProof {
+-    prove_chain_walk(cfg, SelfCheck::Full, walk_chain(h_start, n_blocks))
++    prove_chain_walk(cfg, SelfCheck::Full, walk_chain(cfg, h_start, n_blocks))
+ }
+ 
+ /// A walked chain segment: the circuit trace of `n_blocks` compressions from
+@@ -474,17 +516,40 @@ pub(super) struct ChainWalk {
+ }
+ 
+ /// Walk one chain segment (single-threaded: the chain is sequential).
+-pub(super) fn walk_chain(h_start: [u32; 16], n_blocks: usize) -> ChainWalk {
++pub(super) fn walk_chain(cfg: TowerConfig, h_start: [u32; 16], n_blocks: usize) -> ChainWalk {
+     let t_shape = Instant::now();
+-    let cs: ChainShape = chain_shape_cached(n_blocks).as_ref().clone();
++    let cs: ChainShape = chain_shape_cached(cfg, n_blocks).as_ref().clone();
+     let shape_ms = t_shape.elapsed().as_secs_f64() * 1e3;
+     let t0 = Instant::now();
+-    let witness = cs.shape.run(&chain_vals(&h_start), &[]);
++    let witness = cs.shape.run(&cs.vals(&h_start), &[]);
+     let walk_ms = t0.elapsed().as_secs_f64() * 1e3;
++    let h_end = cs.native(&h_start, n_blocks);
++    let public = &witness.public;
++    if cs.sha256 {
++        // SHA-256 PORT: the tower state's upper half is the binding tag, and
++        // the leaf's public segment is the native statement word for word.
++        assert_eq!(
++            h_start[8..],
++            crate::tower::sha256_leaf::sha256_tower_tag()[..],
++            "a SHA-256 tower state carries the binding tag in words 8..16"
++        );
++        assert_eq!(
++            public[..],
++            crate::tower::sha256_leaf::sha256_leaf_public(&h_start, &h_end)[..],
++            "the SHA-256 leaf's public segment is [IV, PAD, h_start, native h_end]"
++        );
++        return ChainWalk {
++            cs,
++            witness,
++            h_start,
++            h_end,
++            n_blocks,
++            shape_ms,
++            walk_ms,
++        };
++    }
+     // The statement is bound end to end: publics[3..7] are h_start, the
+     // published tail is h_end, and h_end equals the native chain.
+-    let h_end = native_chain(&h_start, n_blocks);
+-    let public = &witness.public;
+     for j in 0..4 {
+         assert_eq!(
+             public[3 + j],
+@@ -535,7 +600,7 @@ fn leaf_pcs_params(cfg: TowerConfig, cs: &ChainShape) -> (UnionInstance<'_>, Pcs
+ /// registered ladder at a `blocks_per_leaf` leaf (the affine profiles
+ /// register only certified shapes, `ligerito::affine::affine_ladder_for`).
+ pub(super) fn assert_leaf_supported(cfg: TowerConfig, blocks_per_leaf: usize) {
+-    let (_, pcs) = leaf_pcs_params(cfg, &chain_shape_cached(blocks_per_leaf));
++    let (_, pcs) = leaf_pcs_params(cfg, &chain_shape_cached(cfg, blocks_per_leaf));
+     if let Err(e) = pcs.ligerito_prover_config() {
+         panic!(
+             "no {:?} leaf at blocks_per_leaf = {blocks_per_leaf} (m = {}): {e}",
+@@ -559,8 +624,13 @@ pub(super) fn prove_chain_walk(cfg: TowerConfig, checks: SelfCheck, walk: ChainW
+         walk_ms: walked_ms,
+     } = walk;
+     let (nu, hash) = (cs.nu, cs.hash);
++    assert_eq!(
++        cs.sha256,
++        cfg.sha256_leaf(),
++        "the chain shape is the config's leaf"
++    );
+     let t_setup = Instant::now();
+-    let blake_r1cs = chain_blake_r1cs(nu);
++    let blake_r1cs = chain_leaf_r1cs(cfg, nu);
+     let blake_lc = blake_r1cs.csc_lincheck_circuit();
+     let setup_ms = shape_ms + t_setup.elapsed().as_secs_f64() * 1e3;
+ 
+@@ -578,13 +648,17 @@ pub(super) fn prove_chain_walk(cfg: TowerConfig, checks: SelfCheck, walk: ChainW
+         let (witness, walk_ms) = match walked.take() {
+             Some(w) => (w, walked_ms),
+             None => (
+-                cs.shape.run(&chain_vals(&h_start), &[]),
++                cs.shape.run(&cs.vals(&h_start), &[]),
+                 t0.elapsed().as_secs_f64() * 1e3,
+             ),
+         };
+         let (union, pcs_params) = leaf_pcs_params(cfg, &cs);
+         let t1 = Instant::now();
+-        let wit = generate_witness_batch_major_partial(witness.rows::<Blake3Gate>(hash), nu);
++        let wit = if cs.sha256 {
++            sha2::generate_witness_batch_major_partial(witness.rows::<Sha256Gate>(hash), nu)
++        } else {
++            generate_witness_batch_major_partial(witness.rows::<Blake3Gate>(hash), nu)
++        };
+         let witgen_ms = t1.elapsed().as_secs_f64() * 1e3;
+         let t2 = Instant::now();
+         let mut ch = FsChallenger::with_chained_blake3(DOMAIN);
+@@ -712,7 +786,7 @@ pub(super) fn chain_leaf_ag_roundtrip() {
+     let mut rng = Rng(0xC4A1_00A6);
+     let h_start: [u32; 16] = from_fn(|_| rng.next_u32());
+ 
+-    let cs: ChainShape = chain_shape_cached(n_blocks).as_ref().clone();
++    let cs: ChainShape = chain_shape_cached(cfg, n_blocks).as_ref().clone();
+     let (nu, hash) = (cs.nu, cs.hash);
+     let blake_r1cs = chain_blake_r1cs(nu);
+     let blake_lc = blake_r1cs.csc_lincheck_circuit();
+diff --git a/crates/flock-prover/src/tower/config.rs b/crates/flock-prover/src/tower/config.rs
+index cc2d929..e344d2e 100644
+--- a/crates/flock-prover/src/tower/config.rs
++++ b/crates/flock-prover/src/tower/config.rs
+@@ -31,19 +31,41 @@ pub(super) fn pcs_batch_for(union: &UnionInstance, profile: LigeritoProfile) ->
+ pub enum TowerConfig {
+     /// The 128-bit tower: FastAffine leaf, SlimAffine outers.
+     Chain128,
++    /// SHA-256 PORT (baselines/flock/recursive/patches/sha256-tower.patch, not
++    /// upstream): the same 128-bit tower — the same leaf and outer
++    /// profiles, the same envelope — over a SHA-256 hash chain
++    /// (`h_{i+1} = SHA-256(h_i)` on 32-byte values) instead of the BLAKE3
++    /// message chain. See `tower/sha256_leaf.rs`.
++    Sha256Chain128,
+ }
+ 
+ impl TowerConfig {
+     /// The chain leaf's WORKLOAD inner-proof profile (rate 1/2).
+     pub fn leaf_profile(self) -> LigeritoProfile {
+         match self {
+-            TowerConfig::Chain128 => LigeritoProfile::FastAffine,
++            TowerConfig::Chain128 | TowerConfig::Sha256Chain128 => LigeritoProfile::FastAffine,
+         }
+     }
+     /// The recursion-path OUTER profile (rate 1/4, envelope-ON).
+     pub fn outer_profile(self) -> LigeritoProfile {
+         match self {
+-            TowerConfig::Chain128 => LigeritoProfile::SlimAffine,
++            TowerConfig::Chain128 | TowerConfig::Sha256Chain128 => LigeritoProfile::SlimAffine,
++        }
++    }
++    /// SHA-256 PORT: whether the chain leaf is the SHA-256 leaf
++    /// (`tower/sha256_leaf.rs`) rather than the BLAKE3 message chain.
++    pub fn sha256_leaf(self) -> bool {
++        matches!(self, TowerConfig::Sha256Chain128)
++    }
++    /// SHA-256 PORT: the chain's zero state under this config — the
++    /// state the setup and VK reference towers start from. BLAKE3: 64 zero
++    /// bytes. SHA-256: 32 zero bytes, with the binding tag in the upper half
++    /// (`sha256_tower_state`).
++    pub fn zero_state(self) -> [u32; 16] {
++        if self.sha256_leaf() {
++            crate::tower::sha256_leaf::sha256_tower_state(&[0u32; 8])
++        } else {
++            [0u32; 16]
+         }
+     }
+ }
+diff --git a/crates/flock-prover/src/tower/driver.rs b/crates/flock-prover/src/tower/driver.rs
+index 34a2706..d0fc94f 100644
+--- a/crates/flock-prover/src/tower/driver.rs
++++ b/crates/flock-prover/src/tower/driver.rs
+@@ -29,9 +29,11 @@ use flock_core::{
+ use crate::proof_io::TowerRootBundle;
+ use crate::tower::{
+     F128,
+-    chain::{ChainProof, ChainWalk, assert_leaf_supported, prove_chain_walk, walk_chain},
++    chain::{
++        ChainProof, ChainWalk, assert_leaf_supported, chain_leaf_r1cs, prove_chain_walk, walk_chain,
++    },
+     config::{SelfCheck, TowerConfig},
+-    fl_node::{FlNode, build_first_level_node_k, chain_blake_r1cs, chain_jagged_params},
++    fl_node::{FlNode, build_first_level_node_k, chain_jagged_params},
+     gates_blake3::pack4,
+     node::{
+         ChainLane, LaneFamily, NodeOut, SpineIn, build_node_outer_with, digest_f128, entry_live,
+@@ -130,11 +132,13 @@ impl TowerProver {
+     /// `(cfg, blocks_per_leaf)`.
+     pub fn setup(cfg: TowerConfig, blocks_per_leaf: usize) -> TowerProver {
+         let shapes = TowerShapes::default();
++        // SHA-256 PORT: the config's zero state (a SHA-256 state carries the
++        // binding tag in its upper half).
+         Tower::prove_with(
+             cfg,
+             SelfCheck::Full,
+             &shapes,
+-            [0u32; 16],
++            cfg.zero_state(),
+             blocks_per_leaf,
+             6,
+         );
+@@ -225,11 +229,11 @@ impl Tower {
+             for i in 0..n_leaves {
+                 let walk = match ahead.take() {
+                     Some(t) => t.join().expect("the chain walk thread"),
+-                    None => walk_chain(h_start, blocks_per_leaf),
++                    None => walk_chain(cfg, h_start, blocks_per_leaf),
+                 };
+                 if i + 1 < n_leaves {
+                     let h_next = walk.h_end;
+-                    ahead = Some(s.spawn(move || walk_chain(h_next, blocks_per_leaf)));
++                    ahead = Some(s.spawn(move || walk_chain(cfg, h_next, blocks_per_leaf)));
+                 }
+                 let cp = prove_chain_walk(cfg, checks, walk);
+                 match even.take() {
+@@ -261,7 +265,7 @@ impl Tower {
+ 
+         let chain = chain.expect("leaf 0");
+         let registry = &chain.inner.built.shape.registry;
+-        let blake = chain_blake_r1cs(chain.inner.nu);
++        let blake = chain_leaf_r1cs(cfg, chain.inner.nu);
+         let blake_lc = blake.csc_lincheck_circuit();
+         let chain_mats = [(&blake.a_0, &blake.b_0)];
+         let chain_circs: Vec<&dyn LincheckCircuit> = vec![blake_lc];
+@@ -438,6 +442,18 @@ impl Tower {
+         expect_passenger: bool,
+     ) -> Result<(), RootDischargeFailure> {
+         use RootDischargeFailure::*;
++        // SHA-256 PORT: a SHA-256 statement's states carry the BINDING TAG
++        // (`sha256_leaf::sha256_tower_tag`) in words 8..16. A statement with
++        // any other upper half is refused here; the comparison below then
++        // holds the root's app words 2, 3, 6 and 7 — the tag the first-level
++        // nodes computed in-circuit from their leaves' IV and padding words
++        // and the nodes copied up — against it.
++        if self.cfg.sha256_leaf() {
++            let tag = crate::tower::sha256_leaf::sha256_tower_tag();
++            if statement.h_start[8..] != tag[..] || statement.h_end[8..] != tag[..] {
++                return Err(Statement);
++            }
++        }
+         // (1) the statement.
+         let words =
+             |h: &[u32; 16], j: usize| pack4(h[4 * j..4 * j + 4].try_into().expect("4 words"));
+@@ -460,7 +476,7 @@ impl Tower {
+             return Err(Statement);
+         }
+         // (2) the chain lane vs the chain tables (leaf 0's shape).
+-        let blake = chain_blake_r1cs(self.chain.inner.nu);
++        let blake = chain_leaf_r1cs(self.cfg, self.chain.inner.nu);
+         let chain_mats = [(&blake.a_0, &blake.b_0)];
+         let chain_circuit = &self.chain.inner.built.shape.circuit;
+         if !lane.discharge(&chain_mats) {
+diff --git a/crates/flock-prover/src/tower/fl_node.rs b/crates/flock-prover/src/tower/fl_node.rs
+index ee03e69..a883729 100644
+--- a/crates/flock-prover/src/tower/fl_node.rs
++++ b/crates/flock-prover/src/tower/fl_node.rs
+@@ -71,9 +71,9 @@ use crate::{
+         env_acc_chain_base, env_app_base, envelope_shape_with_lane, expected_child_tail_schedule,
+         flatten_ops, jagged_fold_region_ops, labeled_bytes_payloads, lane_block_words,
+         live_element_input_from_rows, locate_and_pin_folds, locate_and_pin_jagged_folds,
+-        merge_chain, native_chain, outer_lanes, outer_union, outer_zerocheck_ag, pack_params,
+-        pack4, pack8, pad_envelope_counts, pcs_batch_for, replay_fold_endpoints,
+-        replay_jagged_fold_endpoints, span_count_word, steady_reps, tower_fold_grinding,
++        merge_chain, outer_lanes, outer_union, outer_zerocheck_ag, pack_params, pack4, pack8,
++        pad_envelope_counts, pcs_batch_for, replay_fold_endpoints, replay_jagged_fold_endpoints,
++        span_count_word, steady_reps, tower_fold_grinding,
+     },
+     verifier::{verify_ligerito_union_circuit_ag_deferred, verify_ligerito_union_circuit_deferred},
+ };
+@@ -215,6 +215,19 @@ pub(super) enum FlApp {
+         h_end: [u32; 16],
+         per_leaf: usize,
+     },
++    /// SHA-256 PORT: adjacent SHA-256 chain segments. The leaf statement is
++    /// 8 words `[IV x2, PAD x2 | h_start x2 | h_end x2]`; adjacency is two
++    /// copy constraints per seam, every child's IV and padding words are
++    /// copy-constrained to child 0's, and the span publishes as the tower's
++    /// 64-byte states `[h x2 | tag x2]`, where the TAG is one in-circuit
++    /// BLAKE3 compression of child 0's `[IV x2, PAD x2]`
++    /// (`sha256_leaf::sha256_tower_tag`). The states carry the tag in
++    /// words 8..16 natively.
++    Sha256Span {
++        h_start: [u32; 16],
++        h_end: [u32; 16],
++        per_leaf: usize,
++    },
+     /// Signature batches: `D = hash_pair(D_0, D_1)` over the leaves'
+     /// publics digests in words 0..2 (2..8 zero); the counter counts
+     /// signatures.
+@@ -267,9 +280,10 @@ pub fn build_first_level_node_k(
+     assert_eq!(
+         cp0.inner.built.shape.registry.num_boolean(),
+         1,
+-        "one boolean type (blake3)"
++        "one boolean type (blake3, or sha-256 under the SHA-256 port)"
+     );
+-    let blake_r1cs = chain_blake_r1cs(cp0.inner.nu);
++    // SHA-256 PORT: the leaf family's block R1CS follows the config.
++    let blake_r1cs = crate::tower::chain::chain_leaf_r1cs(cfg, cp0.inner.nu);
+     let family = FlFamily {
+         domain: DOMAIN,
+         mats: vec![(&blake_r1cs.a_0, &blake_r1cs.b_0)],
+@@ -285,16 +299,25 @@ pub fn build_first_level_node_k(
+         FL_DOMAIN,
+         &inners,
+         &family,
+-        &FlApp::ChainSpan {
+-            h_start: cp0.h_start,
+-            h_end: cp_last.h_end,
+-            per_leaf,
++        &if cfg.sha256_leaf() {
++            FlApp::Sha256Span {
++                h_start: cp0.h_start,
++                h_end: cp_last.h_end,
++                per_leaf,
++            }
++        } else {
++            FlApp::ChainSpan {
++                h_start: cp0.h_start,
++                h_end: cp_last.h_end,
++                per_leaf,
++            }
+         },
+     );
+     if checks.on() {
+         assert_eq!(
+             cp_last.h_end,
+-            native_chain(
++            crate::tower::sha256_leaf::native_chain_for(
++                cfg,
+                 &cp0.h_start,
+                 cps.iter().map(|cp| cp.inner.built.shape.counts[0]).sum(),
+             ),
+@@ -353,6 +376,11 @@ pub(super) fn fl_app_words(app: &FlApp, inners: &[&MixedInner]) -> Vec<F128> {
+             h_start,
+             h_end,
+             per_leaf,
++        }
++        | FlApp::Sha256Span {
++            h_start,
++            h_end,
++            per_leaf,
+         } => {
+             let span: Vec<F128> = (0..4)
+                 .map(|j| pack4(h_start[4 * j..4 * j + 4].try_into().unwrap()))
+@@ -1361,6 +1389,54 @@ pub(super) fn build_first_level_core(
+                     .collect();
+                 (span, *per_leaf)
+             }
++            FlApp::Sha256Span { per_leaf, .. } => {
++                // SHA-256 PORT. The leaf statement is 8 words: [iv0, iv1,
++                // pad0, pad1 (fixed publics of the leaf) | h_start x2 |
++                // h_end x2 published last]. The children's publics are
++                // witness wires here, so:
++                //  * ADJACENCY: each h_end == the next h_start, two copy
++                //    constraints per seam;
++                //  * THE IV AND PADDING: every child's words 0..4 are
++                //    copy-constrained to child 0's, and child 0's four words
++                //    are hashed by ONE BLAKE3 compression (this outer's own
++                //    IV and a fixed params word) into the TAG. The tag fills
++                //    the upper half of both 64-byte span states, so the
++                //    node adjacency copies it level to level and the root's
++                //    native statement check compares it with
++                //    `sha256_tower_tag()`. A root over leaves whose IV or
++                //    padding words differ carries a different tag unless the
++                //    prover finds a second preimage of the tag under this
++                //    compression.
++                for rk in &regions {
++                    assert_eq!(rk.child_pub_w.len(), 8, "the SHA-256 statement is 8 words");
++                }
++                for pair in regions.windows(2) {
++                    for j in 0..2 {
++                        sb.connect(pair[0].child_pub_w[6 + j], pair[1].child_pub_w[4 + j]);
++                    }
++                }
++                for rk in &regions[1..] {
++                    for j in 0..4 {
++                        sb.connect(rk.child_pub_w[j], regions[0].child_pub_w[j]);
++                    }
++                }
++                let c0 = &regions[0].child_pub_w;
++                let params = cw(
++                    &mut sb,
++                    &mut vals,
++                    &mut consts,
++                    crate::tower::sha256_leaf::sha256_tag_params(),
++                );
++                let tag = sb.gate(
++                    cs.q.b3,
++                    &[iv2[0], iv2[1], c0[0], c0[1], c0[2], c0[3], params],
++                );
++                let last = &regions[k_ary - 1].child_pub_w;
++                let span = vec![
++                    c0[4], c0[5], tag[0], tag[1], last[6], last[7], tag[0], tag[1],
++                ];
++                (span, *per_leaf)
++            }
+             FlApp::Batches { per_leaf } => {
+                 // THE BATCH DIGEST: each child region re-derived its
+                 // publics digest in-circuit and bound it to its transcript;
+diff --git a/crates/flock-prover/src/tower/mod.rs b/crates/flock-prover/src/tower/mod.rs
+index ac77093..47f3d53 100644
+--- a/crates/flock-prover/src/tower/mod.rs
++++ b/crates/flock-prover/src/tower/mod.rs
+@@ -34,6 +34,9 @@ use flock_field::F128;
+ use flock_merkle::HashKind;
+ #[cfg(test)]
+ use {
++    // SHA-256 PORT: the first-level node now reaches the native chain
++    // through `sha256_leaf::native_chain_for`; the tests still import it here.
++    crate::tower::chain::native_chain,
+     crate::tower::config::{DEV_BLOCKS, test_config},
+     crate::tower::fl_node::chain_jagged_params,
+     crate::tower::node::node_jagged_params,
+@@ -50,6 +53,7 @@ pub use crate::tower::{
+     },
+     query::LeafOuter,
+     setup::{ShapeSlot, TowerShapes},
++    sha256_leaf::{SHA256_PAD32, sha256_step, sha256_tower_state, sha256_tower_tag},
+     verify::{
+         RootBundle, TowerVerifyError, TowerVk, TowerVkFingerprint, verify_root, verify_root_bytes,
+     },
+@@ -67,7 +71,7 @@ use crate::{
+     r1cs_hashes::merkle_r1cs::SLOT_WORDS,
+     schedule::TableType,
+     tower::{
+-        chain::{MixedInner, native_chain},
++        chain::MixedInner,
+         child_walker::{
+             ChildSlots, ChildTape, ZskipTapeRec, ZskipWires, check_child_region, emit_child_region,
+             expected_child_tail_schedule,
+@@ -158,6 +162,7 @@ mod online;
+ mod query;
+ mod real_walker;
+ mod setup;
++mod sha256_leaf;
+ mod tape;
+ mod verify;
+ mod walker_common;
+diff --git a/crates/flock-prover/src/tower/sha256_leaf.rs b/crates/flock-prover/src/tower/sha256_leaf.rs
+new file mode 100644
+index 0000000..dd5b58a
+--- /dev/null
++++ b/crates/flock-prover/src/tower/sha256_leaf.rs
+@@ -0,0 +1,223 @@
++//! **SHA-256 PORT** of the tower's chain leaf — NOT upstream code. Added by
++//! `baselines/flock/recursive/patches/sha256-tower.patch`
++//! (against d5050a6) and selected by [`TowerConfig::Sha256Chain128`].
++//!
++//! The chain is the IVC paper's: `h_0` = 32 zero bytes, `h_{i+1} =
++//! SHA-256(h_i)`, one SHA-256 compression per hash — the digest's
++//! big-endian words are the message words `M[0..8]`, the standard padding
++//! of a 32-byte message is `M[8..16]`, under the SHA-256 IV. The leaf
++//! circuit is the compiler driver's statement
++//! (`baselines/flock/compiler/chain/src/sha.rs`), rebuilt with
++//! [`ShapeBuilder`] because the first-level node consumes a built circuit:
++//! one `r1cs_hashes::sha2` slot, rows chained `H_out(i) → M[0..8](i + 1)`
++//! by copy constraints, and eight public words
++//! `[IV x2, PAD x2 (fixed publics) | h_start x2 (declared) | h_end x2
++//! (published)]`.
++//!
++//! The tower carries 64-byte (16-word) states. A SHA-256 state is the
++//! digest's eight big-endian words in words `0..8` and the BINDING TAG
++//! ([`sha256_tower_tag`]) in words `8..16`. The first-level node computes
++//! the tag in-circuit from its children's IV and padding words
++//! (`FlApp::Sha256Span` in `fl_node.rs`), every node copies it through the
++//! span adjacency, and the root's statement check compares it with the
++//! native value. That is how the root binds the leaves' IV and padding
++//! words, which are fixed publics of the leaf circuit.
++
++use std::sync::{Arc, Mutex, OnceLock};
++
++use flock_core::{
++    circuit::builder::{GateType, ShapeBuilder, SlotWitness},
++    r1cs::BlockR1cs,
++    schedule::{IoWord, TableType},
++};
++use flock_hash::blake3_compress;
++
++use crate::{
++    r1cs_hashes::sha2::{Compression, SHA256_IV, build_block_r1cs, sha256_compress},
++    tower::{
++        F128, IV, TowerConfig,
++        chain::{CHAIN_FLAGS, ChainShape},
++        gates_blake3::{pack_params, pack8, unpack4},
++    },
++};
++
++/// The standard SHA-256 padding of a 32-byte message: `M[8..16]`.
++pub const SHA256_PAD32: [u32; 8] = [0x8000_0000, 0, 0, 0, 0, 0, 0, 256];
++
++/// The binding tag's BLAKE3 parameter word: counter 0, a 64-byte block,
++/// `CHUNK_START | CHUNK_END | ROOT` — a standalone BLAKE3 hash of the
++/// 64-byte message `IV || PAD` (16 little-endian words).
++pub(super) fn sha256_tag_params() -> F128 {
++    pack_params(0, 64, CHAIN_FLAGS)
++}
++
++/// THE BINDING TAG: the first eight words of the BLAKE3 compression (BLAKE3
++/// IV, counter 0, 64-byte block, `CHUNK_START | CHUNK_END | ROOT`) of the
++/// message `SHA256_IV || SHA256_PAD32`. The first-level node computes the
++/// same compression in-circuit over its children's four fixed public words
++/// (`IV x2, PAD x2`), so a root whose state upper halves equal this value
++/// certifies a chain under exactly this IV and padding, unless the prover
++/// found a second preimage of this value under the compression.
++pub fn sha256_tower_tag() -> [u32; 8] {
++    let mut m = [0u32; 16];
++    m[..8].copy_from_slice(&SHA256_IV);
++    m[8..].copy_from_slice(&SHA256_PAD32);
++    let out = blake3_compress(&IV, &m, 0, 64, CHAIN_FLAGS);
++    out[..8].try_into().expect("eight words")
++}
++
++/// The tower state of a SHA-256 chain value `h` (its eight big-endian words):
++/// `h` in words `0..8`, the binding tag in words `8..16`.
++pub fn sha256_tower_state(h: &[u32; 8]) -> [u32; 16] {
++    let mut s = [0u32; 16];
++    s[..8].copy_from_slice(h);
++    s[8..].copy_from_slice(&sha256_tower_tag());
++    s
++}
++
++/// One chain step on the digest's eight big-endian words: one compression
++/// of `h || PAD` under the SHA-256 IV, i.e. SHA-256 of the 32-byte value.
++pub fn sha256_step(h: &[u32; 8]) -> [u32; 8] {
++    let mut m = [0u32; 16];
++    m[..8].copy_from_slice(h);
++    m[8..].copy_from_slice(&SHA256_PAD32);
++    sha256_compress(&SHA256_IV, &m)
++}
++
++/// The native reference: `n` hashes from the tower state `h_start` (its
++/// upper half, the tag, rides along unchanged).
++pub(super) fn native_sha_chain(h_start: &[u32; 16], n: usize) -> [u32; 16] {
++    let mut h: [u32; 8] = h_start[..8].try_into().expect("eight words");
++    for _ in 0..n {
++        h = sha256_step(&h);
++    }
++    let mut out = *h_start;
++    out[..8].copy_from_slice(&h);
++    out
++}
++
++/// The compiler driver's gate schema (`compiler/chain/src/sha.rs`): `H_in`
++/// (words 0, 1), `M` (words 4..8) in; `H_out` (words 2, 3) out.
++pub(super) fn sha256_io_schema() -> Vec<IoWord> {
++    vec![
++        IoWord::input(0),
++        IoWord::input(1),
++        IoWord::input(4),
++        IoWord::input(5),
++        IoWord::input(6),
++        IoWord::input(7),
++        IoWord::output(2),
++        IoWord::output(3),
++    ]
++}
++
++/// The SHA-256 block R1CS per nu, cached process-wide (the analogue of
++/// `chain_blake_r1cs`): the leaf's slot table, its prover and the FL's fold
++/// family all read one block.
++pub(super) fn sha256_block_r1cs(nu: usize) -> Arc<BlockR1cs> {
++    type Cache = Mutex<Vec<(usize, Arc<BlockR1cs>)>>;
++    static CACHE: OnceLock<Cache> = OnceLock::new();
++    let cache = CACHE.get_or_init(|| Mutex::new(Vec::new()));
++    let mut g = cache.lock().unwrap();
++    if let Some((_, r)) = g.iter().find(|(k, _)| *k == nu) {
++        return r.clone();
++    }
++    let r = Arc::new(build_block_r1cs(nu));
++    g.push((nu, r.clone()));
++    r
++}
++
++/// One SHA-256 compression: `[H_in x2, M x4]` in, `H_out x2` out.
++pub(super) struct Sha256Gate {
++    pub(super) nu: usize,
++}
++
++impl GateType for Sha256Gate {
++    type Row = Compression;
++    type Hint = ();
++
++    fn table(&self) -> TableType {
++        TableType::from_block_r1cs(&sha256_block_r1cs(self.nu)).with_io_schema(sha256_io_schema())
++    }
++
++    fn eval(&self, inputs: &[F128], _hint: &(), outputs: &mut Vec<F128>) -> Self::Row {
++        let (a, b) = (unpack4(inputs[0]), unpack4(inputs[1]));
++        let h_in = [a[0], a[1], a[2], a[3], b[0], b[1], b[2], b[3]];
++        let mut m = [0u32; 16];
++        for i in 0..4 {
++            m[4 * i..4 * i + 4].copy_from_slice(&unpack4(inputs[2 + i]));
++        }
++        outputs.extend_from_slice(&pack8(&sha256_compress(&h_in, &m)));
++        (h_in, m)
++    }
++
++    fn witness(&self, _rows: &[Self::Row], _nu: usize) -> SlotWitness {
++        SlotWitness::DeferredToRows
++    }
++}
++
++/// The SHA-256 chain leaf's SHAPE (statement-independent, so one digest
++/// for every segment of a chain): `n` gates in one slot of height `2^nu`
++/// (`n` a power of two, as the BLAKE3 leaf requires), the IV and padding
++/// fixed publics, `h_start` declared, `h_end` published.
++pub(super) fn build_sha256_chain_shape(n: usize) -> ChainShape {
++    let nu = n.trailing_zeros() as usize;
++    assert_eq!(1usize << nu, n, "hash count is a power of two");
++    let mut sb = ShapeBuilder::new(nu);
++    let hash = sb.slot(Sha256Gate { nu });
++    let (iv, pad) = (pack8(&SHA256_IV), pack8(&SHA256_PAD32));
++    let iv_w = [sb.fixed_public_input(iv[0]), sb.fixed_public_input(iv[1])];
++    let pad_w = [sb.fixed_public_input(pad[0]), sb.fixed_public_input(pad[1])];
++    let mut m = [sb.public_input(), sb.public_input()];
++    for _ in 0..n {
++        let out = sb.gate(hash, &[iv_w[0], iv_w[1], m[0], m[1], pad_w[0], pad_w[1]]);
++        m = [out[0], out[1]];
++    }
++    sb.publish(m[0]);
++    sb.publish(m[1]);
++    ChainShape {
++        shape: sb.finish().expect("the SHA-256 chain circuit builds"),
++        hash,
++        nu,
++        sha256: true,
++    }
++}
++
++/// The SHA-256 leaf's inputs in declaration order: the IV pair and the
++/// padding pair (fixed), then `h_start`'s two words. `h_end` is published.
++pub(super) fn sha256_chain_vals(h_start: &[u32; 16]) -> Vec<F128> {
++    let (iv, pad) = (pack8(&SHA256_IV), pack8(&SHA256_PAD32));
++    let h = pack8(&h_start[..8].try_into().expect("eight words"));
++    vec![iv[0], iv[1], pad[0], pad[1], h[0], h[1]]
++}
++
++/// The SHA-256 leaf's whole public segment for a segment `h_start → h_end`.
++pub(super) fn sha256_leaf_public(h_start: &[u32; 16], h_end: &[u32; 16]) -> Vec<F128> {
++    let mut v = sha256_chain_vals(h_start);
++    v.extend(pack8(&h_end[..8].try_into().expect("eight words")));
++    v
++}
++
++/// The config's chain shape cache key and `native_chain` dispatch.
++pub(super) fn native_chain_for(cfg: TowerConfig, h_start: &[u32; 16], n: usize) -> [u32; 16] {
++    if cfg.sha256_leaf() {
++        native_sha_chain(h_start, n)
++    } else {
++        crate::tower::chain::native_chain(h_start, n)
++    }
++}
++
++/// The binding tag's self-test: SHA-256("") and SHA-256 of 32 zero bytes
++/// through the compression the leaf proves, and the tag's two words.
++#[test]
++fn sha256_leaf_reference_vectors() {
++    // SHA-256 of 32 zero bytes (one step from h_0).
++    let h1 = sha256_step(&[0u32; 8]);
++    let hex: String = h1.iter().map(|w| format!("{w:08x}")).collect();
++    assert_eq!(
++        hex,
++        "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
++    );
++    let s = sha256_tower_state(&h1);
++    assert_eq!(&s[8..], &sha256_tower_tag());
++}
+diff --git a/crates/flock-prover/src/tower/verify.rs b/crates/flock-prover/src/tower/verify.rs
+index 4ae5a90..a97a5b0 100644
+--- a/crates/flock-prover/src/tower/verify.rs
++++ b/crates/flock-prover/src/tower/verify.rs
+@@ -152,7 +152,8 @@ impl TowerVk {
+     /// Six leaves is the smallest run that materializes all four shapes
+     /// (chain, FL, base, steady = the k = 3 root).
+     pub fn generate(cfg: TowerConfig, blocks_per_leaf: usize) -> TowerVk {
+-        let tower = Tower::prove(cfg, SelfCheck::Full, [0u32; 16], blocks_per_leaf, 6);
++        // SHA-256 PORT: the config's zero state (see `TowerConfig::zero_state`).
++        let tower = Tower::prove(cfg, SelfCheck::Full, cfg.zero_state(), blocks_per_leaf, 6);
+         let layout = AccLayout::from_tower(&tower);
+         TowerVk {
+             tower,

@@ -1,0 +1,13 @@
+[1/4] n=1024 cached rep=1
+   done checks_ok=True prover_s 1.5854 maxrss 441.3 MiB verify 28.5 ms 
+[2/4] n=1024 low-memory rep=1
+   done checks_ok=True prover_s 2.8826 maxrss 69.0 MiB verify 28.51 ms 
+[3/4] n=1284 cached rep=1
+   done checks_ok=True prover_s 7.1109 maxrss 877.2 MiB verify 55.66 ms 
+[4/4] n=1284 low-memory rep=1
+   done checks_ok=True prover_s 13.1366 maxrss 81.5 MiB verify 56.53 ms 
+n=1024 cached     runs=1 prover_s median 1.59 maxrss median 441.3 MiB verify median 28.50 ms
+n=1024 low-memory runs=1 prover_s median 2.88 maxrss median 69.0 MiB verify median 28.51 ms
+n=1284 cached     runs=1 prover_s median 7.11 maxrss median 877.2 MiB verify median 55.66 ms
+n=1284 low-memory runs=1 prover_s median 13.14 maxrss median 81.5 MiB verify median 56.53 ms
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/check-new-nat", "runs": 4, "all_ok": true, "same_bytes": {"1024": {"runs": 2, "distinct": 1, "ok": true, "provers": ["cached", "low-memory"]}, "1284": {"runs": 2, "distinct": 1, "ok": true, "provers": ["cached", "low-memory"]}}}

@@ -1,0 +1,362 @@
+[
+  {
+    "profile": "native-paired-bcgm-g20",
+    "n": 8192,
+    "prover": "cached",
+    "stripes": null,
+    "workers": 4,
+    "sha256_backend": "x86_64 SHA-NI",
+    "plan": {
+      "b": 16,
+      "bytes": 155116,
+      "l": 524288,
+      "n": 8192,
+      "switches": [
+        [
+          64,
+          16,
+          59
+        ],
+        [
+          512,
+          8,
+          40
+        ],
+        [
+          512,
+          8,
+          39
+        ]
+      ],
+      "u": 90
+    },
+    "wall_s": 18.0707206540028,
+    "setup_ms": 89.702692,
+    "native_ms": 0.434515,
+    "prove_ms": 17922.87625,
+    "prove_s_with_setup": 18.013013457,
+    "self_verify_ms": 14.369532000000001,
+    "polls": 2048,
+    "delay": 2048,
+    "certificate_bytes": 155116,
+    "proof_bytes": 155148,
+    "proof_sha256": "76aeaceb52b105254d63875feb0cba5f56cf743dd5497cbc126787ad0910a374",
+    "peak_heap_bytes": 4336186046,
+    "prove_heap_bytes": 4336186046,
+    "setup_heap_bytes": 38976894,
+    "peak_rss_bytes": 4385832960,
+    "process_peak_rss_bytes": 4385832960,
+    "prover_instructions": null,
+    "verify_ms": 14.297963000000001,
+    "verify_ms_all": [
+      14.297963000000001,
+      14.082654999999999,
+      14.359831
+    ],
+    "verify_setup_ms": 90.724393,
+    "verify_wall_s": 0.16012778799631633,
+    "verify_peak_rss_bytes": 71561216,
+    "negative_checks": 11,
+    "ivc_schedule": null
+  },
+  {
+    "profile": "native-paired-bcgm-g20",
+    "n": 8192,
+    "prover": "low-memory",
+    "stripes": 4,
+    "workers": 4,
+    "sha256_backend": "x86_64 SHA-NI",
+    "plan": {
+      "b": 16,
+      "bytes": 155116,
+      "l": 524288,
+      "n": 8192,
+      "switches": [
+        [
+          64,
+          16,
+          59
+        ],
+        [
+          512,
+          8,
+          40
+        ],
+        [
+          512,
+          8,
+          39
+        ]
+      ],
+      "u": 90
+    },
+    "wall_s": 30.4414217980011,
+    "setup_ms": 90.290637,
+    "native_ms": 0.41220900000000005,
+    "prove_ms": 30326.705706999997,
+    "prove_s_with_setup": 30.417408552999998,
+    "self_verify_ms": 14.322595,
+    "polls": 2048,
+    "delay": 2048,
+    "certificate_bytes": 155116,
+    "proof_bytes": 155148,
+    "proof_sha256": "76aeaceb52b105254d63875feb0cba5f56cf743dd5497cbc126787ad0910a374",
+    "peak_heap_bytes": 78621514,
+    "prove_heap_bytes": 78621514,
+    "setup_heap_bytes": 38976918,
+    "peak_rss_bytes": 145219584,
+    "process_peak_rss_bytes": 145219584,
+    "prover_instructions": null,
+    "verify_ms": 14.148166999999999,
+    "verify_ms_all": [
+      14.204347,
+      14.095663,
+      14.148166999999999
+    ],
+    "verify_setup_ms": 87.517256,
+    "verify_wall_s": 0.15626209900074173,
+    "verify_peak_rss_bytes": 71487488,
+    "negative_checks": 11,
+    "ivc_schedule": null
+  },
+  {
+    "profile": "native-paired-bcgm-g20",
+    "n": 32768,
+    "prover": "cached",
+    "stripes": null,
+    "workers": 4,
+    "sha256_backend": "x86_64 SHA-NI",
+    "plan": {
+      "b": 8,
+      "bytes": 212241,
+      "l": 1048576,
+      "n": 32768,
+      "switches": [
+        [
+          64,
+          8,
+          60
+        ],
+        [
+          256,
+          16,
+          45
+        ],
+        [
+          512,
+          16,
+          39
+        ]
+      ],
+      "u": 120
+    },
+    "wall_s": 66.67082767700049,
+    "setup_ms": 89.625617,
+    "native_ms": 1.607566,
+    "prove_ms": 66521.769441,
+    "prove_s_with_setup": 66.613002624,
+    "self_verify_ms": 15.432258000000001,
+    "polls": 8192,
+    "delay": 8192,
+    "certificate_bytes": 212241,
+    "proof_bytes": 212273,
+    "proof_sha256": "52f8292ed5aa0b2fa46b151829538feb27332bc0de9a2e3f53b900fb2b123245",
+    "peak_heap_bytes": 10407866316,
+    "prove_heap_bytes": 10407866316,
+    "setup_heap_bytes": 38976895,
+    "peak_rss_bytes": 10608480256,
+    "process_peak_rss_bytes": 10608480256,
+    "prover_instructions": null,
+    "verify_ms": 15.723371,
+    "verify_ms_all": [
+      15.723371,
+      15.899526,
+      15.387939999999999
+    ],
+    "verify_setup_ms": 93.610212,
+    "verify_wall_s": 0.17160457799764117,
+    "verify_peak_rss_bytes": 71524352,
+    "negative_checks": 11,
+    "ivc_schedule": null
+  },
+  {
+    "profile": "native-paired-bcgm-g20",
+    "n": 32768,
+    "prover": "low-memory",
+    "stripes": 4,
+    "workers": 4,
+    "sha256_backend": "x86_64 SHA-NI",
+    "plan": {
+      "b": 8,
+      "bytes": 212241,
+      "l": 1048576,
+      "n": 32768,
+      "switches": [
+        [
+          64,
+          8,
+          60
+        ],
+        [
+          256,
+          16,
+          45
+        ],
+        [
+          512,
+          16,
+          39
+        ]
+      ],
+      "u": 120
+    },
+    "wall_s": 99.14085082800011,
+    "setup_ms": 93.598773,
+    "native_ms": 1.5911810000000002,
+    "prove_ms": 99024.187773,
+    "prove_s_with_setup": 99.119377727,
+    "self_verify_ms": 15.45087,
+    "polls": 8192,
+    "delay": 8192,
+    "certificate_bytes": 212241,
+    "proof_bytes": 212273,
+    "proof_sha256": "52f8292ed5aa0b2fa46b151829538feb27332bc0de9a2e3f53b900fb2b123245",
+    "peak_heap_bytes": 185410328,
+    "prove_heap_bytes": 185410328,
+    "setup_heap_bytes": 38976919,
+    "peak_rss_bytes": 209293312,
+    "process_peak_rss_bytes": 209293312,
+    "prover_instructions": null,
+    "verify_ms": 15.464247,
+    "verify_ms_all": [
+      15.464247,
+      15.524735,
+      15.371582
+    ],
+    "verify_setup_ms": 91.449048,
+    "verify_wall_s": 0.16784178600209998,
+    "verify_peak_rss_bytes": 71516160,
+    "negative_checks": 11,
+    "ivc_schedule": null
+  },
+  {
+    "profile": "native-paired-bcgm-g20",
+    "n": 131072,
+    "prover": "cached",
+    "stripes": null,
+    "workers": 4,
+    "sha256_backend": "x86_64 SHA-NI",
+    "plan": {
+      "b": 4,
+      "bytes": 368031,
+      "l": 2097152,
+      "n": 131072,
+      "switches": [
+        [
+          64,
+          16,
+          60
+        ],
+        [
+          256,
+          16,
+          45
+        ],
+        [
+          512,
+          16,
+          39
+        ]
+      ],
+      "u": 183
+    },
+    "wall_s": 282.92182061999483,
+    "setup_ms": 91.99722200000001,
+    "native_ms": 6.482408,
+    "prove_ms": 282778.604258,
+    "prove_s_with_setup": 282.877083888,
+    "self_verify_ms": 16.920793,
+    "polls": 32768,
+    "delay": 32768,
+    "certificate_bytes": 368031,
+    "proof_bytes": 368063,
+    "proof_sha256": "5563e5bb5d213a311becab43a0a706339b0a62b2a21e716bcb253e026cea1998",
+    "peak_heap_bytes": 30661055291,
+    "prove_heap_bytes": 30661055291,
+    "setup_heap_bytes": 38976896,
+    "peak_rss_bytes": 30667071488,
+    "process_peak_rss_bytes": 30667071488,
+    "prover_instructions": null,
+    "verify_ms": 16.688213,
+    "verify_ms_all": [
+      16.779107,
+      16.688213,
+      16.48757
+    ],
+    "verify_setup_ms": 88.59118600000001,
+    "verify_wall_s": 0.18115201799810166,
+    "verify_peak_rss_bytes": 71544832,
+    "negative_checks": 11,
+    "ivc_schedule": null
+  },
+  {
+    "profile": "native-paired-bcgm-g20",
+    "n": 131072,
+    "prover": "low-memory",
+    "stripes": 4,
+    "workers": 4,
+    "sha256_backend": "x86_64 SHA-NI",
+    "plan": {
+      "b": 4,
+      "bytes": 368031,
+      "l": 2097152,
+      "n": 131072,
+      "switches": [
+        [
+          64,
+          16,
+          60
+        ],
+        [
+          256,
+          16,
+          45
+        ],
+        [
+          512,
+          16,
+          39
+        ]
+      ],
+      "u": 183
+    },
+    "wall_s": 343.3085853770026,
+    "setup_ms": 89.093308,
+    "native_ms": 6.473433,
+    "prove_ms": 343162.38053799997,
+    "prove_s_with_setup": 343.25794727899995,
+    "self_verify_ms": 16.624774,
+    "polls": 32768,
+    "delay": 32768,
+    "certificate_bytes": 368031,
+    "proof_bytes": 368063,
+    "proof_sha256": "5563e5bb5d213a311becab43a0a706339b0a62b2a21e716bcb253e026cea1998",
+    "peak_heap_bytes": 602147617,
+    "prove_heap_bytes": 602147617,
+    "setup_heap_bytes": 38976920,
+    "peak_rss_bytes": 641966080,
+    "process_peak_rss_bytes": 641966080,
+    "prover_instructions": null,
+    "verify_ms": 16.592744,
+    "verify_ms_all": [
+      16.607575999999998,
+      16.54898,
+      16.592744
+    ],
+    "verify_setup_ms": 88.065148,
+    "verify_wall_s": 0.18053034900367493,
+    "verify_peak_rss_bytes": 71528448,
+    "negative_checks": 11,
+    "ivc_schedule": null
+  }
+]

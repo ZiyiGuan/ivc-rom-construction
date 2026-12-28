@@ -1,0 +1,4 @@
+[1/1] n=16384 cached rep=1
+   done checks_ok=True prover_s 46.2509 maxrss 4741.7 MiB verify 32.31 ms 
+n=16384 cached     runs=1 prover_s median 46.25 maxrss median 4741.7 MiB verify median 32.31 ms
+{"out": "/home/ubuntu/results/ivc-followup-20261222f/avx-feature/default-cached-r1", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["cached"]}}}

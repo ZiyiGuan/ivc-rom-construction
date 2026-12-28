@@ -1,0 +1,182 @@
+{
+  "accepted": true,
+  "build": {
+    "debug_assertions": false,
+    "domain": "flock-blake3-chain-v1",
+    "env_PCS_TRACE": null,
+    "env_RAYON_NUM_THREADS": "4",
+    "hash": "blake3",
+    "rayon_threads": 4,
+    "target_features": {
+      "avx2": true,
+      "avx512f": true,
+      "gfni": true,
+      "neon": false,
+      "pclmulqdq": true,
+      "sha": true,
+      "vpclmulqdq": true
+    }
+  },
+  "file": "/home/ubuntu/results/ivc-followup-20261222/e10-flock-blake3/e1-blake3/flock-b3-inc-n16384-cut0-r2/prover/prefixes/pfx-0082.bin",
+  "mem_end": {
+    "process_peak_mib": 838.5234375,
+    "vmhwm_mib": 838.5234375,
+    "vmrss_mib": 631.05859375
+  },
+  "mode": "verify-prefix",
+  "params": {
+    "every": 100,
+    "format_version": 1,
+    "h0": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "max_hashes": 0,
+    "min_hashes": 0,
+    "opt": false,
+    "param_id": "d38f86f74a3d4a16eef8ab8b0d8bb951892565783791c2af62bd694e51ba18a1",
+    "param_string": "flock-chain-prefix;version=1;domain=flock-blake3-chain-v1;flock=d5050a6baaccec3270c0609dd74c9f8d75dd5f24;pcs=ligerito-fast;statement=blake3-xof64-iterated-on-64-raw-bytes;schedule=dyadic-publications-ready-half-v1;every=100;min_hashes=0;max_hashes=0;opt=0;h0=00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "schedule": "dyadic-publications-ready-half-v1"
+  },
+  "process_ms_to_here": 1719.3090720000002,
+  "read_ms": 0.645452,
+  "runs": [
+    {
+      "accepted": true,
+      "bytes": 1524132,
+      "cached_components": 0,
+      "check_ms": 78.081839,
+      "cover_ms": 0.009160999999999999,
+      "digest": "5d8a11ec42abab34748823d46d1ec87766389141d7377d2442781658e5af810759f1b934ce9a86ab94c955c5ffc9b17448879953ba27fd880979b5e52bbe4935",
+      "err": null,
+      "hashes": 8200,
+      "meta_bytes": 340,
+      "n_proofs": 5,
+      "n_states": 5,
+      "parse_ms": 0.004124,
+      "pieces": [
+        {
+          "cached": false,
+          "check_ms": 28.498827000000002,
+          "e": 32,
+          "hashes": 3200,
+          "nu": 12,
+          "proof_bytes": 342488,
+          "proved": true,
+          "s": 0,
+          "setup_ms": 1487.830657
+        },
+        {
+          "cached": false,
+          "check_ms": 15.007399,
+          "e": 64,
+          "hashes": 3200,
+          "nu": 12,
+          "proof_bytes": 342488,
+          "proved": true,
+          "s": 32,
+          "setup_ms": 0.000753
+        },
+        {
+          "cached": false,
+          "check_ms": 11.955871,
+          "e": 72,
+          "hashes": 800,
+          "nu": 10,
+          "proof_bytes": 289808,
+          "proved": true,
+          "s": 64,
+          "setup_ms": 77.122317
+        },
+        {
+          "cached": false,
+          "check_ms": 11.269586,
+          "e": 76,
+          "hashes": 400,
+          "nu": 9,
+          "proof_bytes": 274344,
+          "proved": true,
+          "s": 72,
+          "setup_ms": 74.58523699999999
+        },
+        {
+          "cached": false,
+          "check_ms": 11.350156,
+          "e": 80,
+          "hashes": 400,
+          "nu": 9,
+          "proof_bytes": 274344,
+          "proved": true,
+          "s": 76,
+          "setup_ms": 0.000659
+        },
+        {
+          "e": 82,
+          "hashes": 200,
+          "proved": false,
+          "replay_ms": 0.015436,
+          "s": 80
+        }
+      ],
+      "proof_bytes": 1523472,
+      "proved_hashes": 8000,
+      "replay_hashes": 200,
+      "replay_ms": 0.015436,
+      "setup_ms": 1639.5396230000001,
+      "stage": "done",
+      "state_bytes": 320,
+      "steady_ms": 78.19597299999987,
+      "t": 82,
+      "total_ms": 1717.735596
+    }
+  ],
+  "setup_log": [
+    {
+      "build_block_r1cs_ms": 1114.752835,
+      "csc_lincheck_circuit_ms": 293.317476,
+      "mem_after": {
+        "process_peak_mib": 627.8828125,
+        "vmhwm_mib": 627.8828125,
+        "vmrss_mib": 627.8828125
+      },
+      "mem_before": {
+        "process_peak_mib": 5.24609375,
+        "vmhwm_mib": 5.24609375,
+        "vmrss_mib": 5.2421875
+      },
+      "nu0": 8,
+      "what": "block_r1cs"
+    },
+    {
+      "digest_ms": 79.518083,
+      "mem_after": {
+        "process_peak_mib": 836.1484375,
+        "vmhwm_mib": 836.1484375,
+        "vmrss_mib": 628.75390625
+      },
+      "new_ms": 0.010964999999999999,
+      "nu": 12,
+      "what": "registry"
+    },
+    {
+      "digest_ms": 76.927225,
+      "mem_after": {
+        "process_peak_mib": 838.40625,
+        "vmhwm_mib": 838.40625,
+        "vmrss_mib": 630.828125
+      },
+      "new_ms": 0.104369,
+      "nu": 10,
+      "what": "registry"
+    },
+    {
+      "digest_ms": 74.488759,
+      "mem_after": {
+        "process_peak_mib": 838.5234375,
+        "vmhwm_mib": 838.5234375,
+        "vmrss_mib": 630.921875
+      },
+      "new_ms": 0.002492,
+      "nu": 9,
+      "what": "registry"
+    }
+  ],
+  "sha256": "2ef4f95fdeff5355c30d257f4c2e1eb6edbd2534361b421a4abfd2e9d7bd51d7"
+}

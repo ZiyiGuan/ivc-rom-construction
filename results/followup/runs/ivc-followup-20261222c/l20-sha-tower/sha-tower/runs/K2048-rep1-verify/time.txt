@@ -1,0 +1,23 @@
+	Command being timed: "taskset -c 0-3 /home/ubuntu/scratch/sha-tower/target-sha/release/flock-sha-tower verify --file /home/ubuntu/scratch/sha-tower/proofs/K2048-rep1/root.bin --hashes-per-leaf 512 --claim-h-end 1116b9812bc19b16fcf5a26432011ee507a07c3317a205e1ae6edbf39f95eceb --claim-n 1048576 --reps 5"
+	User time (seconds): 13.55
+	System time (seconds): 3.81
+	Percent of CPU this job got: 203%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:08.53
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3417068
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 2658412
+	Voluntary context switches: 9893
+	Involuntary context switches: 2915
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

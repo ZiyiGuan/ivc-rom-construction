@@ -1,0 +1,5 @@
+# Pinned compiler: the stable release that built every archived measurement
+# (rustc 1.98.0 (88d9e12ae 2026-08-18)). rustup reads this file from the current
+# directory or any parent, so every cargo call inside this system uses it.
+[toolchain]
+channel = "1.98.0"

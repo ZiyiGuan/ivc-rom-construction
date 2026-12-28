@@ -1,0 +1,176 @@
+{
+  "blocks_per_leaf": 1024,
+  "build": {
+    "debug_assertions": false,
+    "env_RAYON_NUM_THREADS": "4",
+    "env_TOWER_LEAF_ZC": null,
+    "env_TOWER_OUTER_ZC": null,
+    "leaf_zerocheck": "rs",
+    "neon": false,
+    "os": "linux",
+    "rayon_threads": 4,
+    "target_arch": "x86_64"
+  },
+  "cmd": "leaves-prove",
+  "encode_s": 0.002475473,
+  "framing_bytes": 152,
+  "leaf": {
+    "blocks_per_leaf": 1024,
+    "circuit_digest": "f7a065447042245cccc573887e714d1a9f754583a7d0f120c9753e51d6037fa3",
+    "dense_m": 24,
+    "log_batch_size": 6,
+    "nu": 10,
+    "num_lanes": 46,
+    "pcs_prover_config_ok": true,
+    "profile": "fast-affine",
+    "registry_digest": "c2a387fffa3d06ccf25e341c2faa4e5d9b62015fc3f74a8364206ff08abb24a3",
+    "setup_ms": {
+      "block_r1cs_ms": 0.451156,
+      "csc_lincheck_ms": 280.444353,
+      "shape_ms": 1108.8088329999998
+    },
+    "zerocheck": "rs"
+  },
+  "list_bytes": 4466072,
+  "maxrss_bytes": 706818048,
+  "n_leaves": 16,
+  "online_prove_s": 0.428102102,
+  "per_leaf": [
+    {
+      "proof_bytes": 279052,
+      "prove_ms": 44.569842,
+      "serialize_ms": 0.094444,
+      "total_ms": 47.087132,
+      "walk_ms": 0.416485,
+      "witgen_ms": 1.98737
+    },
+    {
+      "proof_bytes": 279052,
+      "prove_ms": 24.172576,
+      "serialize_ms": 0.103853,
+      "total_ms": 25.846518,
+      "walk_ms": 0.431045,
+      "witgen_ms": 1.133676
+    },
+    {
+      "proof_bytes": 279052,
+      "prove_ms": 24.338351,
+      "serialize_ms": 0.094278,
+      "total_ms": 25.728021000000002,
+      "walk_ms": 0.371891,
+      "witgen_ms": 0.917811
+    },
+    {
+      "proof_bytes": 279052,
+      "prove_ms": 26.661318,
+      "serialize_ms": 0.107643,
+      "total_ms": 28.069958,
+      "walk_ms": 0.360348,
+      "witgen_ms": 0.9353
+    },
+    {
+      "proof_bytes": 279052,
+      "prove_ms": 24.211751,
+      "serialize_ms": 0.0778,
+      "total_ms": 25.844655,
+      "walk_ms": 0.348912,
+      "witgen_ms": 1.200276
+    },
+    {
+      "proof_bytes": 279052,
+      "prove_ms": 22.442703,
+      "serialize_ms": 0.079949,
+      "total_ms": 23.812358,
+      "walk_ms": 0.333972,
+      "witgen_ms": 0.950841
+    },
+    {
+      "proof_bytes": 279052,
+      "prove_ms": 22.707978999999998,
+      "serialize_ms": 0.094897,
+      "total_ms": 24.078972,
+      "walk_ms": 0.329677,
+      "witgen_ms": 0.941545
+    },
+    {
+      "proof_bytes": 279052,
+      "prove_ms": 23.725820000000002,
+      "serialize_ms": 0.106293,
+      "total_ms": 25.475254999999997,
+      "walk_ms": 0.322554,
+      "witgen_ms": 1.314384
+    },
+    {
+      "proof_bytes": 279052,
+      "prove_ms": 25.315148,
+      "serialize_ms": 0.10344,
+      "total_ms": 27.003408999999998,
+      "walk_ms": 0.36729900000000004,
+      "witgen_ms": 1.211693
+    },
+    {
+      "proof_bytes": 279052,
+      "prove_ms": 23.633451,
+      "serialize_ms": 0.11350199999999999,
+      "total_ms": 25.319746000000002,
+      "walk_ms": 0.363333,
+      "witgen_ms": 1.203733
+    },
+    {
+      "proof_bytes": 279052,
+      "prove_ms": 24.011047,
+      "serialize_ms": 0.191832,
+      "total_ms": 25.405626,
+      "walk_ms": 0.342672,
+      "witgen_ms": 0.854652
+    },
+    {
+      "proof_bytes": 279052,
+      "prove_ms": 23.827164,
+      "serialize_ms": 0.092536,
+      "total_ms": 25.123493,
+      "walk_ms": 0.319475,
+      "witgen_ms": 0.880013
+    },
+    {
+      "proof_bytes": 279052,
+      "prove_ms": 21.278080000000003,
+      "serialize_ms": 0.083759,
+      "total_ms": 22.570547,
+      "walk_ms": 0.32486499999999996,
+      "witgen_ms": 0.87982
+    },
+    {
+      "proof_bytes": 279052,
+      "prove_ms": 24.340323,
+      "serialize_ms": 0.07816300000000001,
+      "total_ms": 25.576857,
+      "walk_ms": 0.312929,
+      "witgen_ms": 0.84133
+    },
+    {
+      "proof_bytes": 279052,
+      "prove_ms": 24.598455,
+      "serialize_ms": 0.11219900000000001,
+      "total_ms": 25.815134,
+      "walk_ms": 0.372945,
+      "witgen_ms": 0.726729
+    },
+    {
+      "proof_bytes": 279052,
+      "prove_ms": 23.847901,
+      "serialize_ms": 0.077375,
+      "total_ms": 25.096574,
+      "walk_ms": 0.352692,
+      "witgen_ms": 0.812417
+    }
+  ],
+  "proof_bytes": 4464832,
+  "setup_s": 1.389710119,
+  "state_bytes": 1088,
+  "statement": {
+    "h_end": "b7c565825aeff7ef284e3d7d066e7dff487df8b822c32b333b264b2338d3107837052751532b05f5fb9c1eb1a8080bbe01dfc80543d8beb5c9f9921fed48ba83",
+    "h_start": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "n_blocks": 16384
+  }
+}

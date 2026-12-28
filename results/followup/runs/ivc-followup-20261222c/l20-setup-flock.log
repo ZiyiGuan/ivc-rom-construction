@@ -1,0 +1,14 @@
+/home/ubuntu/art2.tar.gz: OK
+/home/ubuntu/sha-tower-pkg.tar.gz: OK
+run.py: OK
+c185179c39786938c626791d6601042e1d13d70c119656e4b98d1724508dfd8d  run.py
+79a8455a50809370a372b2ef3038930c0ce290fd84fb86c10b3a6c9e65bf33d2  run_sha_tower.py
+14dfdf3fd8fa2e94fb398c25c2d773c1a1a10f07bc2bd1beda14d48673fdcfbd  patches/sha256-tower.patch
+ab84442da805247b205bd4f981c8239137c8a17a1b01ad879af0409a61aeaf59  sha_tower/Cargo.toml
+5e91ebe38099eac4426172598c1e508adfd394e8e90151675ebb334fb62266ea  sha_tower/Cargo.lock
+f1a9682fe3a76381f22166e086c7cba00a9f955462acf620ae818bfbf948af6e  sha_tower/src/main.rs
+==> /home/ubuntu/results/ivc-followup-20261222c/l20-setup-flock/dd-write.txt <==
+4294967296 bytes (4.3 GB, 4.0 GiB) copied, 14.1172 s, 304 MB/s
+
+==> /home/ubuntu/results/ivc-followup-20261222c/l20-setup-flock/dd-read.txt <==
+4294967296 bytes (4.3 GB, 4.0 GiB) copied, 7.92006 s, 542 MB/s

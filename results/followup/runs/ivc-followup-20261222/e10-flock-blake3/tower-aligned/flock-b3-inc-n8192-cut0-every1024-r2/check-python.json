@@ -1,0 +1,161 @@
+{
+ "checker": "check_flock_prefix.py",
+ "independent_of": "chain/src/prefix.rs",
+ "chain": "blake3",
+ "n": 8192,
+ "every": 1024,
+ "min_hashes": 0,
+ "max_hashes": 0,
+ "opt": false,
+ "releases": 8,
+ "files_checked": 8,
+ "hashlib_final": "d05f2ab92db33ef5f1af613927ee6603086febc03779fba3ea49ab67b7ff47ada0dfa6611fd0c678cbf877fab9b5f25eebd5e52e77eec8655eadc9ee4a94ff3d",
+ "param_id": "6d18e55fd007651921ac459b56f27698a7176c89871690ae915bdcb38353070f",
+ "verifier_logs": [
+  {
+   "log": "verify-steady.jsonl",
+   "releases": 8,
+   "complete": true
+  },
+  {
+   "log": "verify-follow.jsonl",
+   "releases": 8,
+   "complete": true
+  }
+ ],
+ "prover_log": true,
+ "failures": [],
+ "ok": true,
+ "per_release": [
+  {
+   "t": 1,
+   "hashes": 1024,
+   "n_proofs": 0,
+   "proved_hashes": 0,
+   "replay_hashes": 1024,
+   "bytes": 220,
+   "sha256": "6f96c40934b4938fbb5843ce519a0ad5d1a05dcaf22462ca8440e3b6d94d931b",
+   "intervals": [],
+   "ok": true
+  },
+  {
+   "t": 2,
+   "hashes": 2048,
+   "n_proofs": 0,
+   "proved_hashes": 0,
+   "replay_hashes": 2048,
+   "bytes": 220,
+   "sha256": "7661efb62c376f147c6107143eccd9e11bfc9613ba4b9eac2f8d9f235a2f96ae",
+   "intervals": [],
+   "ok": true
+  },
+  {
+   "t": 3,
+   "hashes": 3072,
+   "n_proofs": 1,
+   "proved_hashes": 2048,
+   "replay_hashes": 1024,
+   "bytes": 364628,
+   "sha256": "77840c5b93a8ab375262de915855e410e7997b5221297ec7a7b7fab4f6f59267",
+   "intervals": [
+    [
+     0,
+     2
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "t": 4,
+   "hashes": 4096,
+   "n_proofs": 1,
+   "proved_hashes": 2048,
+   "replay_hashes": 2048,
+   "bytes": 364628,
+   "sha256": "bbc3cbc794e3034dc638a7158cd9a846616c2ef1f8c40d58eca9f5e130fe469e",
+   "intervals": [
+    [
+     0,
+     2
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "t": 5,
+   "hashes": 5120,
+   "n_proofs": 2,
+   "proved_hashes": 4096,
+   "replay_hashes": 1024,
+   "bytes": 729036,
+   "sha256": "9e9fae84276f62252222711d9ab5a70c196f7066bc62fef47df99ce4ede980e9",
+   "intervals": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "t": 6,
+   "hashes": 6144,
+   "n_proofs": 1,
+   "proved_hashes": 4096,
+   "replay_hashes": 2048,
+   "bytes": 381836,
+   "sha256": "61d50ce8c92707c81c8883d99d2b96825a2342a2a675fe32631e22a15704c664",
+   "intervals": [
+    [
+     0,
+     4
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "t": 7,
+   "hashes": 7168,
+   "n_proofs": 2,
+   "proved_hashes": 6144,
+   "replay_hashes": 1024,
+   "bytes": 746244,
+   "sha256": "5b796994f284d3dfbef48550f7fa8e1256ecfc7540b1a1daf6a74f530e963692",
+   "intervals": [
+    [
+     0,
+     4
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "t": 8,
+   "hashes": 8192,
+   "n_proofs": 2,
+   "proved_hashes": 6144,
+   "replay_hashes": 2048,
+   "bytes": 746244,
+   "sha256": "ce86eed9c462867ac8a828253d0f7f3d16f80a2cce81d0af0e00d9ce5828e1f1",
+   "intervals": [
+    [
+     0,
+     4
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "ok": true
+  }
+ ]
+}

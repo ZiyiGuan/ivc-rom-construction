@@ -1,0 +1,125 @@
+{
+ "label": "AWS m7i.4xlarge, RAYON_NUM_THREADS=4, taskset -c 0-3",
+ "per_K": {
+  "128": {
+   "n_hashes": 65536,
+   "prove_processes": 3,
+   "prove_ok": 3,
+   "verify_processes": 3,
+   "verify_accepted": 3,
+   "h_end_matches_hashlib": true,
+   "bundle_bytes": [
+    297999
+   ],
+   "bundles_identical_across_reps": true,
+   "setup_s": {
+    "median": 7.641226807,
+    "min": 7.630197614,
+    "max": 7.718605886,
+    "n": 3
+   },
+   "online_prove_s": {
+    "median": 82.41772082,
+    "min": 82.111434368,
+    "max": 82.708416818,
+    "n": 3
+   },
+   "root_discharge_s": {
+    "median": 0.049215374,
+    "min": 0.048114737,
+    "max": 0.050409917,
+    "n": 3
+   },
+   "prove_wall_s": {
+    "median": 90.35,
+    "min": 90.14,
+    "max": 90.65,
+    "n": 3
+   },
+   "prove_peak_rss_bytes_time": {
+    "median": 3920982016,
+    "min": 3875061760,
+    "max": 3931475968,
+    "n": 3
+   },
+   "prove_peak_rss_bytes_wait4": {
+    "median": 3920982016,
+    "min": 3875061760,
+    "max": 3931475968,
+    "n": 3
+   },
+   "prove_peak_rss_bytes_self": {
+    "median": 3920982016,
+    "min": 3875061760,
+    "max": 3931475968,
+    "n": 3
+   },
+   "prove_peak_rss_bytes_vmhwm": {
+    "median": 3920982016,
+    "min": 3875061760,
+    "max": 3931475968,
+    "n": 3
+   },
+   "vk_generate_s": {
+    "median": 7.731910044,
+    "min": 7.681049755,
+    "max": 7.74318591,
+    "n": 3
+   },
+   "verify_ms": {
+    "median": 53.651298,
+    "min": 52.656066,
+    "max": 54.488434000000005,
+    "n": 3
+   },
+   "verify_wall_s": {
+    "median": 8.21,
+    "min": 8.17,
+    "max": 8.24,
+    "n": 3
+   },
+   "verify_peak_rss_bytes_time": {
+    "median": 3476418560,
+    "min": 3454070784,
+    "max": 3498000384,
+    "n": 3
+   },
+   "verify_peak_rss_bytes_wait4": {
+    "median": 3476418560,
+    "min": 3454070784,
+    "max": 3498000384,
+    "n": 3
+   },
+   "verify_peak_rss_bytes_self": {
+    "median": 3476418560,
+    "min": 3454070784,
+    "max": 3498000384,
+    "n": 3
+   },
+   "verify_peak_rss_bytes_vmhwm": {
+    "median": 3476418560,
+    "min": 3454070784,
+    "max": 3498000384,
+    "n": 3
+   },
+   "loadavg_range": [
+    2.6279296875,
+    3.07568359375
+   ]
+  }
+ },
+ "tamper": null,
+ "blake3": null,
+ "builds": {},
+ "work_disk_bytes": 465171521,
+ "work_disk_bytes_by_dir": {
+  "matched-clean": 65618,
+  "matched-patched": 65579,
+  "proofs": 3277989,
+  "sha-tower-crate": 33236,
+  "target-clean": 213437151,
+  "target-sha": 239080284,
+  "upstream-sha256": 9211664
+ },
+ "total_wall_s": 295.9356880187988
+}

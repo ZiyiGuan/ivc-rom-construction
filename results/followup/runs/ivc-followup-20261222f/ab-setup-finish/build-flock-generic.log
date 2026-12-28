@@ -1,0 +1,129 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.45
+   Compiling unicode-ident v1.0.24
+   Compiling serde_core v1.0.228
+   Compiling serde v1.0.228
+   Compiling crossbeam-utils v0.8.21
+   Compiling shlex v1.3.0
+   Compiling find-msvc-tools v0.1.9
+   Compiling version_check v0.9.5
+   Compiling rayon-core v1.13.0
+   Compiling typenum v1.20.0
+   Compiling cc v1.2.62
+   Compiling either v1.16.0
+   Compiling generic-array v0.14.7
+   Compiling cfg-if v1.0.4
+   Compiling equivalent v1.0.2
+   Compiling cpufeatures v0.2.17
+   Compiling arrayref v0.3.9
+   Compiling cpufeatures v0.3.0
+   Compiling hashbrown v0.17.1
+   Compiling arrayvec v0.7.6
+   Compiling crossbeam-epoch v0.9.18
+   Compiling syn v2.0.117
+   Compiling constant_time_eq v0.4.2
+   Compiling crossbeam-deque v0.8.6
+   Compiling winnow v0.7.15
+   Compiling indexmap v2.14.0
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling sha2-asm v0.6.4
+   Compiling blake3 v1.8.5
+   Compiling rayon v1.12.0
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling toml_write v0.1.2
+   Compiling zmij v1.0.21
+   Compiling serde_json v1.0.150
+   Compiling rand_core v0.9.5
+   Compiling libc v0.2.186
+   Compiling memchr v2.8.1
+   Compiling itoa v1.0.18
+   Compiling serde_derive v1.0.228
+   Compiling flock-parallel v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-parallel)
+   Compiling flock-multilinear v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-multilinear)
+   Compiling serde_spanned v0.6.9
+   Compiling flock-hash v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-hash)
+   Compiling toml_datetime v0.6.11
+   Compiling flock-field v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-field)
+   Compiling bincode v1.3.3
+   Compiling flock-merkle v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-merkle)
+   Compiling flock-transcript v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-transcript)
+   Compiling toml_edit v0.22.27
+   Compiling toml v0.8.23
+   Compiling flock-core v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-core)
+warning: function `butterfly_interleaved_block_par_rows` is never used
+    --> /home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-core/src/ntt/additive_ntt_f128.rs:1401:4
+     |
+1401 | fn butterfly_interleaved_block_par_rows(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `butterfly_interleaved_fused_3layer_par_rows` is never used
+    --> /home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-core/src/ntt/additive_ntt_f128.rs:1439:4
+     |
+1439 | fn butterfly_interleaved_fused_3layer_par_rows(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `butterfly_interleaved_fused_2layer_serial` is never used
+    --> /home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-core/src/ntt/additive_ntt_f128.rs:1549:4
+     |
+1549 | fn butterfly_interleaved_fused_2layer_serial(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `butterfly_interleaved_fused_2layer_par_rows` is never used
+    --> /home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-core/src/ntt/additive_ntt_f128.rs:1595:4
+     |
+1595 | fn butterfly_interleaved_fused_2layer_par_rows(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `butterfly_interleaved_block` is never used
+    --> /home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-core/src/ntt/additive_ntt_f128.rs:1790:4
+     |
+1790 | fn butterfly_interleaved_block(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `butterfly_interleaved_fused_4layer_par_rows` is never used
+    --> /home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-core/src/ntt/additive_ntt_f128.rs:1840:4
+     |
+1840 | fn butterfly_interleaved_fused_4layer_par_rows(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `butterfly_row_pair` is never used
+  --> /home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-core/src/ntt/additive_ntt_f128/kernels.rs:45:15
+   |
+45 | pub(super) fn butterfly_row_pair(top: &mut [F128], bot: &mut [F128], twi...
+   |               ^^^^^^^^^^^^^^^^^^
+
+warning: function `butterfly_fused_4layer_row` is never used
+   --> /home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-core/src/ntt/additive_ntt_f128/kernels.rs:119:22
+    |
+119 | pub(super) unsafe fn butterfly_fused_4layer_row(
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `butterfly_row_pair` is never used
+ --> /home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-core/src/ntt/additive_ntt_f128/kernels/portable.rs:4:15
+  |
+4 | pub(super) fn butterfly_row_pair(top: &mut [F128], bot: &mut [F128], twid...
+  |               ^^^^^^^^^^^^^^^^^^
+
+warning: function `butterfly_fused_4layer` is never used
+   --> /home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-core/src/ntt/additive_ntt_f128/kernels/portable.rs:102:15
+    |
+102 | pub(super) fn butterfly_fused_4layer(values: &mut [F128; 16], twiddles:...
+    |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `butterfly_fused_4layer_row` is never used
+   --> /home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-core/src/ntt/additive_ntt_f128/kernels/portable.rs:136:22
+    |
+136 | pub(super) unsafe fn butterfly_fused_4layer_row(
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+   Compiling flock-prover v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-prover)
+warning: `flock-core` (lib) generated 11 warnings
+   Compiling flock-chain v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/compiler/chain)
+    Finished `release` profile [optimized + debuginfo] target(s) in 1m 37s

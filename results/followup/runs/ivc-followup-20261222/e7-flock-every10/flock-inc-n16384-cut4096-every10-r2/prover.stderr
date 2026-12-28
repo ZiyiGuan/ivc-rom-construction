@@ -1,0 +1,3 @@
+[incremental] proved (0, 512] k=9 hashes=5120 deadline=768 249.8 ms bytes=465432
+[incremental] proved (512, 1024] k=9 hashes=5120 deadline=1280 134.1 ms bytes=465432
+[incremental] proved (0, 1024] k=10 hashes=10240 deadline=1536 362.3 ms bytes=352896

@@ -1,0 +1,248 @@
+{
+  "accepted": true,
+  "build": {
+    "debug_assertions": false,
+    "domain": "flock-sha256-chain-v1",
+    "env_PCS_TRACE": null,
+    "env_RAYON_NUM_THREADS": "4",
+    "hash": "sha256",
+    "rayon_threads": 4,
+    "target_features": {
+      "avx2": true,
+      "avx512f": true,
+      "gfni": true,
+      "neon": false,
+      "pclmulqdq": true,
+      "sha": true,
+      "vpclmulqdq": true
+    }
+  },
+  "file": "/home/ubuntu/lean-work/run/prefixes/pfx-10486.bin",
+  "mem_end": {
+    "process_peak_mib": 1086.25390625,
+    "vmhwm_mib": 1086.25390625,
+    "vmrss_mib": 866.33984375
+  },
+  "mode": "verify-prefix",
+  "params": {
+    "every": 100,
+    "format_version": 1,
+    "h0": "0000000000000000000000000000000000000000000000000000000000000000",
+    "max_hashes": 0,
+    "min_hashes": 4096,
+    "opt": false,
+    "param_id": "72d74343fc8bdfc0a14906dcd41bcbcc0eb03c203176a9bbeb3d7e40130e4884",
+    "param_string": "flock-chain-prefix;version=1;domain=flock-sha256-chain-v1;flock=d5050a6baaccec3270c0609dd74c9f8d75dd5f24;pcs=ligerito-fast;statement=sha256-iterated-on-32-raw-bytes;schedule=dyadic-publications-ready-half-v1;every=100;min_hashes=4096;max_hashes=0;opt=0;h0=0000000000000000000000000000000000000000000000000000000000000000",
+    "schedule": "dyadic-publications-ready-half-v1"
+  },
+  "process_ms_to_here": 2324.098018,
+  "read_ms": 1.543717,
+  "runs": [
+    {
+      "accepted": true,
+      "bytes": 3677300,
+      "cached_components": 0,
+      "check_ms": 999.1744229999998,
+      "cover_ms": 0.0068249999999999995,
+      "digest": "1116b9812bc19b16fcf5a26432011ee507a07c3317a205e1ae6edbf39f95eceb",
+      "err": null,
+      "hashes": 1048576,
+      "meta_bytes": 348,
+      "n_proofs": 8,
+      "n_states": 8,
+      "parse_ms": 0.001856,
+      "pieces": [
+        {
+          "cached": false,
+          "check_ms": 403.134974,
+          "e": 4096,
+          "hashes": 409600,
+          "nu": 19,
+          "proof_bytes": 556032,
+          "proved": true,
+          "s": 0,
+          "setup_ms": 936.0805730000001
+        },
+        {
+          "cached": false,
+          "check_ms": 365.339701,
+          "e": 8192,
+          "hashes": 409600,
+          "nu": 19,
+          "proof_bytes": 556032,
+          "proved": true,
+          "s": 4096,
+          "setup_ms": 0.0011090000000000002
+        },
+        {
+          "cached": false,
+          "check_ms": 83.05093500000001,
+          "e": 9216,
+          "hashes": 102400,
+          "nu": 17,
+          "proof_bytes": 499760,
+          "proved": true,
+          "s": 8192,
+          "setup_ms": 79.41508499999999
+        },
+        {
+          "cached": false,
+          "check_ms": 48.711914,
+          "e": 9728,
+          "hashes": 51200,
+          "nu": 16,
+          "proof_bytes": 479504,
+          "proved": true,
+          "s": 9216,
+          "setup_ms": 72.60022400000001
+        },
+        {
+          "cached": false,
+          "check_ms": 29.698309,
+          "e": 9984,
+          "hashes": 25600,
+          "nu": 15,
+          "proof_bytes": 443984,
+          "proved": true,
+          "s": 9728,
+          "setup_ms": 81.12507400000001
+        },
+        {
+          "cached": false,
+          "check_ms": 28.4534,
+          "e": 10240,
+          "hashes": 25600,
+          "nu": 15,
+          "proof_bytes": 443984,
+          "proved": true,
+          "s": 9984,
+          "setup_ms": 0.0008619999999999999
+        },
+        {
+          "cached": false,
+          "check_ms": 23.656838,
+          "e": 10368,
+          "hashes": 12800,
+          "nu": 14,
+          "proof_bytes": 368736,
+          "proved": true,
+          "s": 10240,
+          "setup_ms": 76.480676
+        },
+        {
+          "cached": false,
+          "check_ms": 17.128352,
+          "e": 10432,
+          "hashes": 6400,
+          "nu": 13,
+          "proof_bytes": 328664,
+          "proved": true,
+          "s": 10368,
+          "setup_ms": 74.835162
+        },
+        {
+          "e": 10486,
+          "hashes": 5376,
+          "proved": false,
+          "replay_ms": 0.26194,
+          "s": 10432
+        }
+      ],
+      "proof_bytes": 3676696,
+      "proved_hashes": 1043200,
+      "replay_hashes": 5376,
+      "replay_ms": 0.26194,
+      "setup_ms": 1320.5387650000002,
+      "stage": "done",
+      "state_bytes": 256,
+      "steady_ms": 999.8362839999995,
+      "t": 10486,
+      "total_ms": 2320.3750489999998
+    }
+  ],
+  "setup_log": [
+    {
+      "build_block_r1cs_ms": 550.6078319999999,
+      "csc_lincheck_circuit_ms": 306.33228,
+      "mem_after": {
+        "process_peak_mib": 587.72265625,
+        "vmhwm_mib": 587.72265625,
+        "vmrss_mib": 587.72265625
+      },
+      "mem_before": {
+        "process_peak_mib": 7.40234375,
+        "vmhwm_mib": 7.40234375,
+        "vmrss_mib": 7.34765625
+      },
+      "nu0": 8,
+      "what": "block_r1cs"
+    },
+    {
+      "digest_ms": 78.912042,
+      "mem_after": {
+        "process_peak_mib": 809.09375,
+        "vmhwm_mib": 809.09375,
+        "vmrss_mib": 588.71875
+      },
+      "new_ms": 0.007758999999999999,
+      "nu": 19,
+      "what": "registry"
+    },
+    {
+      "digest_ms": 79.323155,
+      "mem_after": {
+        "process_peak_mib": 1086.234375,
+        "vmhwm_mib": 1086.234375,
+        "vmrss_mib": 866.3046875
+      },
+      "new_ms": 0.002889,
+      "nu": 17,
+      "what": "registry"
+    },
+    {
+      "digest_ms": 72.502922,
+      "mem_after": {
+        "process_peak_mib": 1086.234375,
+        "vmhwm_mib": 1086.234375,
+        "vmrss_mib": 866.31640625
+      },
+      "new_ms": 0.002169,
+      "nu": 16,
+      "what": "registry"
+    },
+    {
+      "digest_ms": 81.030931,
+      "mem_after": {
+        "process_peak_mib": 1086.234375,
+        "vmhwm_mib": 1086.234375,
+        "vmrss_mib": 866.33203125
+      },
+      "new_ms": 0.002115,
+      "nu": 15,
+      "what": "registry"
+    },
+    {
+      "digest_ms": 76.38758399999999,
+      "mem_after": {
+        "process_peak_mib": 1086.23828125,
+        "vmhwm_mib": 1086.23828125,
+        "vmrss_mib": 866.33203125
+      },
+      "new_ms": 0.002473,
+      "nu": 14,
+      "what": "registry"
+    },
+    {
+      "digest_ms": 74.744354,
+      "mem_after": {
+        "process_peak_mib": 1086.25390625,
+        "vmhwm_mib": 1086.25390625,
+        "vmrss_mib": 866.33984375
+      },
+      "new_ms": 0.0022630000000000003,
+      "nu": 13,
+      "what": "registry"
+    }
+  ],
+  "sha256": "375f421bc10ac3b2bee1a2e0c941935fd569a32a55c4dd973378be6d64f3ae94"
+}

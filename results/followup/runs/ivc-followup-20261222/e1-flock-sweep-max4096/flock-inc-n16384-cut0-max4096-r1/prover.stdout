@@ -1,0 +1,131 @@
+{
+  "abandoned_pending": [
+    {
+      "deadline": 176,
+      "hashes": 3200,
+      "pub_end": 160,
+      "pub_start": 128
+    },
+    {
+      "deadline": 168,
+      "hashes": 1600,
+      "pub_end": 160,
+      "pub_start": 144
+    },
+    {
+      "deadline": 166,
+      "hashes": 384,
+      "pub_end": 164,
+      "pub_start": 160
+    }
+  ],
+  "abandoned_running": {
+    "deadline": 165,
+    "pub_end": 164,
+    "pub_start": 162
+  },
+  "block_r1cs_ms": 835.1379909999999,
+  "build": {
+    "debug_assertions": false,
+    "domain": "flock-sha256-chain-v1",
+    "env_PCS_TRACE": null,
+    "env_RAYON_NUM_THREADS": "4",
+    "rayon_threads": 4,
+    "target_features": {
+      "avx2": true,
+      "avx512f": true,
+      "gfni": true,
+      "neon": false,
+      "pclmulqdq": true,
+      "sha": true,
+      "vpclmulqdq": true
+    }
+  },
+  "every": 100,
+  "h_final": "cff6a055443c520f3fe3b25c4a2e2bea7f1a5277cde9c99c8a91ad3325bf269f",
+  "intervals_done": 154,
+  "latency_max_ms": 179.586851,
+  "latency_median_ms": 32.789803,
+  "latency_p99_ms": 147.387134,
+  "max_hashes": 4096,
+  "mem_end": {
+    "process_peak_mib": 967.72265625,
+    "vmhwm_mib": 967.72265625,
+    "vmrss_mib": 844.69921875
+  },
+  "min_hashes": 0,
+  "mode": "incremental",
+  "n": 16384,
+  "opt": false,
+  "prefix": {
+    "between_releases_ms": {
+      "max": 181.130713,
+      "median": 34.674667,
+      "n": 163,
+      "p95": 69.399581,
+      "p99": 147.554518
+    },
+    "cumulative_follower_bytes": 46627760,
+    "cumulative_prefix_bytes": 298494968,
+    "final": {
+      "hashes": 16384,
+      "n_proofs": 8,
+      "prefix_bytes": 2796132,
+      "prefix_sha256": "f1be54a1451348b9f95b8f328dad63f8f5323902ff55a9e46bcfab8c868ee09e",
+      "proof_bytes": 2795528,
+      "publication": 164,
+      "replay_hashes": 184,
+      "state_bytes": 256
+    },
+    "max_prefix_bytes": 3061660,
+    "params": {
+      "every": 100,
+      "format_version": 1,
+      "h0": "0000000000000000000000000000000000000000000000000000000000000000",
+      "max_hashes": 4096,
+      "min_hashes": 0,
+      "opt": false,
+      "param_id": "4cfcbc6321cf05e05919d41d128fee7760f1718b3b64abdf52af9dda24bd7fa4",
+      "param_string": "flock-chain-prefix;version=1;domain=flock-sha256-chain-v1;flock=d5050a6baaccec3270c0609dd74c9f8d75dd5f24;pcs=ligerito-fast;statement=sha256-iterated-on-32-raw-bytes;schedule=dyadic-publications-ready-half-v1;every=100;min_hashes=0;max_hashes=4096;opt=0;h0=0000000000000000000000000000000000000000000000000000000000000000",
+      "schedule": "dyadic-publications-ready-half-v1"
+    },
+    "proof_store_peak_bytes": 3397336,
+    "release_latency_ms": {
+      "max": 179.789114,
+      "median": 33.111198,
+      "n": 164,
+      "p95": 68.051752,
+      "p99": 147.53137999999998
+    },
+    "wait_ms": {
+      "max": 179.586851,
+      "median": 32.789803,
+      "n": 164,
+      "p95": 67.877227,
+      "p99": 147.387134
+    },
+    "write": "all"
+  },
+  "process_ms_to_here": 7278.970039,
+  "publications": 164,
+  "publications_released_within_1ms": 10,
+  "released_last_ms": 7278.644813,
+  "setup_log": [
+    {
+      "build_block_r1cs_ms": 540.319802,
+      "csc_lincheck_circuit_ms": 294.688398,
+      "mem_after": {
+        "process_peak_mib": 584.203125,
+        "vmhwm_mib": 584.203125,
+        "vmrss_mib": 584.203125
+      },
+      "mem_before": {
+        "process_peak_mib": 3.7578125,
+        "vmhwm_mib": 3.7578125,
+        "vmrss_mib": 3.75390625
+      },
+      "nu0": 8,
+      "what": "block_r1cs"
+    }
+  ]
+}

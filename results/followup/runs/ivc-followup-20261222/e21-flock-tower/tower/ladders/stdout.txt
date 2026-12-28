@@ -1,0 +1,556 @@
+{
+  "cmd": "ladders",
+  "leaf_shape_registry_digest_at_1024": "c2a387fffa3d06ccf25e341c2faa4e5d9b62015fc3f74a8364206ff08abb24a3",
+  "rows": [
+    {
+      "dense_m": 21,
+      "family": "blake3",
+      "hashes_per_leaf": 128,
+      "log_n": 14,
+      "nu": 7,
+      "profiles": {
+        "fast": {
+          "initial_k": 6,
+          "registered": false
+        },
+        "fast-affine": {
+          "initial_k": 6,
+          "registered": false
+        },
+        "slim-affine": {
+          "initial_k": 6,
+          "registered": false
+        }
+      },
+      "registry_digest": "9dadd16363e09205b68f5ad417fb1067108b8eb4e6c8605c945a2629a1cbb883"
+    },
+    {
+      "dense_m": 22,
+      "family": "blake3",
+      "hashes_per_leaf": 256,
+      "log_n": 15,
+      "nu": 8,
+      "profiles": {
+        "fast": {
+          "initial_k": 6,
+          "registered": true
+        },
+        "fast-affine": {
+          "initial_k": 6,
+          "registered": false
+        },
+        "slim-affine": {
+          "initial_k": 6,
+          "registered": false
+        }
+      },
+      "registry_digest": "3126c5ce825e8fc3942843c0548ba43964b1daa5751a834fcbbc1c3ab58e40fe"
+    },
+    {
+      "dense_m": 23,
+      "family": "blake3",
+      "hashes_per_leaf": 512,
+      "log_n": 16,
+      "nu": 9,
+      "profiles": {
+        "fast": {
+          "initial_k": 6,
+          "registered": true
+        },
+        "fast-affine": {
+          "initial_k": 6,
+          "registered": false
+        },
+        "slim-affine": {
+          "initial_k": 6,
+          "registered": false
+        }
+      },
+      "registry_digest": "402efdad85c56deacf79f4b30ce8c3d151f53c3a9388c394a2f1c22e59c4c884"
+    },
+    {
+      "dense_m": 24,
+      "family": "blake3",
+      "hashes_per_leaf": 1024,
+      "log_n": 17,
+      "nu": 10,
+      "profiles": {
+        "fast": {
+          "initial_k": 6,
+          "registered": true
+        },
+        "fast-affine": {
+          "initial_k": 6,
+          "registered": true
+        },
+        "slim-affine": {
+          "initial_k": 6,
+          "registered": false
+        }
+      },
+      "registry_digest": "c2a387fffa3d06ccf25e341c2faa4e5d9b62015fc3f74a8364206ff08abb24a3"
+    },
+    {
+      "dense_m": 25,
+      "family": "blake3",
+      "hashes_per_leaf": 2048,
+      "log_n": 18,
+      "nu": 11,
+      "profiles": {
+        "fast": {
+          "initial_k": 6,
+          "registered": true
+        },
+        "fast-affine": {
+          "initial_k": 6,
+          "registered": false
+        },
+        "slim-affine": {
+          "initial_k": 6,
+          "registered": false
+        }
+      },
+      "registry_digest": "b2745ea082b71c1341c62d5275eeb98f148145ad8621228caec545e2d6c4c480"
+    },
+    {
+      "dense_m": 26,
+      "family": "blake3",
+      "hashes_per_leaf": 4096,
+      "log_n": 19,
+      "nu": 12,
+      "profiles": {
+        "fast": {
+          "initial_k": 6,
+          "registered": true
+        },
+        "fast-affine": {
+          "initial_k": 6,
+          "registered": false
+        },
+        "slim-affine": {
+          "initial_k": 6,
+          "registered": false
+        }
+      },
+      "registry_digest": "92f7f468f757df8555a4b6620a5ef22437cfcb71766ab731515781a775bf52df"
+    },
+    {
+      "dense_m": 28,
+      "family": "blake3",
+      "hashes_per_leaf": 16384,
+      "log_n": 21,
+      "nu": 14,
+      "profiles": {
+        "fast": {
+          "initial_k": 4,
+          "registered": true
+        },
+        "fast-affine": {
+          "initial_k": 4,
+          "registered": false
+        },
+        "slim-affine": {
+          "initial_k": 4,
+          "registered": false
+        }
+      },
+      "registry_digest": "50e353c0b1de1ae74f4d76782b753c0f47fa8fbb964c78712e452f7d893651dc"
+    },
+    {
+      "dense_m": 30,
+      "family": "blake3",
+      "hashes_per_leaf": 65536,
+      "log_n": 23,
+      "nu": 16,
+      "profiles": {
+        "fast": {
+          "initial_k": 6,
+          "registered": true
+        },
+        "fast-affine": {
+          "initial_k": 6,
+          "registered": false
+        },
+        "slim-affine": {
+          "initial_k": 6,
+          "registered": false
+        }
+      },
+      "registry_digest": "92c106bd11902a1513eb1ca4fd542e58dd7c28b1cb173e6ad56e60c4781761fe"
+    },
+    {
+      "dense_m": 31,
+      "family": "blake3",
+      "hashes_per_leaf": 131072,
+      "log_n": 24,
+      "nu": 17,
+      "profiles": {
+        "fast": {
+          "initial_k": 6,
+          "registered": true
+        },
+        "fast-affine": {
+          "initial_k": 6,
+          "registered": false
+        },
+        "slim-affine": {
+          "initial_k": 6,
+          "registered": false
+        }
+      },
+      "registry_digest": "67ba630fe49427b4648d2952216518d4c1aca86873cb2d6be7f1df574fd682d7"
+    },
+    {
+      "dense_m": 32,
+      "family": "blake3",
+      "hashes_per_leaf": 262144,
+      "log_n": 25,
+      "nu": 18,
+      "profiles": {
+        "fast": {
+          "initial_k": 6,
+          "registered": true
+        },
+        "fast-affine": {
+          "initial_k": 6,
+          "registered": true
+        },
+        "slim-affine": {
+          "initial_k": 6,
+          "registered": false
+        }
+      },
+      "registry_digest": "0a0e3ffbaf64074b9b39ba03eb658c717d03f6bf6a7f4744245a294e09982f27"
+    },
+    {
+      "dense_m": 33,
+      "family": "blake3",
+      "hashes_per_leaf": 524288,
+      "log_n": 26,
+      "nu": 19,
+      "profiles": {
+        "fast": {
+          "initial_k": 6,
+          "registered": true
+        },
+        "fast-affine": {
+          "initial_k": 6,
+          "registered": true
+        },
+        "slim-affine": {
+          "initial_k": 6,
+          "registered": false
+        }
+      },
+      "registry_digest": "0ddeb64312bc11a757ff9a53c3673d2b78356cf937363cdb45a28d33b2ae9bd2"
+    },
+    {
+      "dense_m": 34,
+      "family": "blake3",
+      "hashes_per_leaf": 1048576,
+      "log_n": 27,
+      "nu": 20,
+      "profiles": {
+        "fast": {
+          "initial_k": 6,
+          "registered": true
+        },
+        "fast-affine": {
+          "initial_k": 6,
+          "registered": false
+        },
+        "slim-affine": {
+          "initial_k": 6,
+          "registered": false
+        }
+      },
+      "registry_digest": "f161b8bc88cfec67bb3270072b4b12dbfe9d712b4bcc6d62ca4a19f458814124"
+    },
+    {
+      "dense_m": 22,
+      "family": "sha256",
+      "hashes_per_leaf": 100,
+      "log_n": 15,
+      "nu": 7,
+      "profiles": {
+        "fast": {
+          "initial_k": 6,
+          "registered": true
+        },
+        "fast-affine": {
+          "initial_k": 6,
+          "registered": false
+        },
+        "slim-affine": {
+          "initial_k": 6,
+          "registered": false
+        }
+      },
+      "registry_digest": "a66493dda27c6009daa746dc2b9b08500257131ca06905b67603d7c12d474298"
+    },
+    {
+      "dense_m": 22,
+      "family": "sha256",
+      "hashes_per_leaf": 128,
+      "log_n": 15,
+      "nu": 7,
+      "profiles": {
+        "fast": {
+          "initial_k": 6,
+          "registered": true
+        },
+        "fast-affine": {
+          "initial_k": 6,
+          "registered": false
+        },
+        "slim-affine": {
+          "initial_k": 6,
+          "registered": false
+        }
+      },
+      "registry_digest": "a66493dda27c6009daa746dc2b9b08500257131ca06905b67603d7c12d474298"
+    },
+    {
+      "dense_m": 23,
+      "family": "sha256",
+      "hashes_per_leaf": 256,
+      "log_n": 16,
+      "nu": 8,
+      "profiles": {
+        "fast": {
+          "initial_k": 6,
+          "registered": true
+        },
+        "fast-affine": {
+          "initial_k": 6,
+          "registered": false
+        },
+        "slim-affine": {
+          "initial_k": 6,
+          "registered": false
+        }
+      },
+      "registry_digest": "d918b2b21baccc214fa528e2c40f1f9b2ea358a91f94e5e526ac780918635922"
+    },
+    {
+      "dense_m": 24,
+      "family": "sha256",
+      "hashes_per_leaf": 512,
+      "log_n": 17,
+      "nu": 9,
+      "profiles": {
+        "fast": {
+          "initial_k": 6,
+          "registered": true
+        },
+        "fast-affine": {
+          "initial_k": 6,
+          "registered": true
+        },
+        "slim-affine": {
+          "initial_k": 6,
+          "registered": false
+        }
+      },
+      "registry_digest": "4bdef776482bf053b59da3967c7df897cb851dd5f313bb004b23b6ae500c1143"
+    },
+    {
+      "dense_m": 25,
+      "family": "sha256",
+      "hashes_per_leaf": 1024,
+      "log_n": 18,
+      "nu": 10,
+      "profiles": {
+        "fast": {
+          "initial_k": 6,
+          "registered": true
+        },
+        "fast-affine": {
+          "initial_k": 6,
+          "registered": false
+        },
+        "slim-affine": {
+          "initial_k": 6,
+          "registered": false
+        }
+      },
+      "registry_digest": "7a000bc563fd87c30f317cabfb7b46c3fa677d5b7ac3c9204c8c4e915978a481"
+    },
+    {
+      "dense_m": 26,
+      "family": "sha256",
+      "hashes_per_leaf": 2048,
+      "log_n": 19,
+      "nu": 11,
+      "profiles": {
+        "fast": {
+          "initial_k": 6,
+          "registered": true
+        },
+        "fast-affine": {
+          "initial_k": 6,
+          "registered": false
+        },
+        "slim-affine": {
+          "initial_k": 6,
+          "registered": false
+        }
+      },
+      "registry_digest": "cc971f04c23eca90488bcec96df7c86b0737ce6b1f6dad5dc65494fa52149697"
+    },
+    {
+      "dense_m": 27,
+      "family": "sha256",
+      "hashes_per_leaf": 4096,
+      "log_n": 20,
+      "nu": 12,
+      "profiles": {
+        "fast": {
+          "initial_k": 6,
+          "registered": true
+        },
+        "fast-affine": {
+          "initial_k": 6,
+          "registered": false
+        },
+        "slim-affine": {
+          "initial_k": 6,
+          "registered": false
+        }
+      },
+      "registry_digest": "24181b6ea689a4b857ceb6d2a4dd7af3a2aafb2ccbee4aadc9949d736c4f09cd"
+    },
+    {
+      "dense_m": 29,
+      "family": "sha256",
+      "hashes_per_leaf": 16384,
+      "log_n": 22,
+      "nu": 14,
+      "profiles": {
+        "fast": {
+          "initial_k": 5,
+          "registered": true
+        },
+        "fast-affine": {
+          "initial_k": 5,
+          "registered": false
+        },
+        "slim-affine": {
+          "initial_k": 5,
+          "registered": true
+        }
+      },
+      "registry_digest": "23c5bfd9a7d3a6f34b8bee0d9414b6c8e2c16859f6dd4065c27fda07160f18a1"
+    },
+    {
+      "dense_m": 31,
+      "family": "sha256",
+      "hashes_per_leaf": 65536,
+      "log_n": 24,
+      "nu": 16,
+      "profiles": {
+        "fast": {
+          "initial_k": 6,
+          "registered": true
+        },
+        "fast-affine": {
+          "initial_k": 6,
+          "registered": false
+        },
+        "slim-affine": {
+          "initial_k": 6,
+          "registered": false
+        }
+      },
+      "registry_digest": "3bec36c4d608c60187b6088fa3b4ab869915642459f26d1a0670963599195e77"
+    },
+    {
+      "dense_m": 32,
+      "family": "sha256",
+      "hashes_per_leaf": 131072,
+      "log_n": 25,
+      "nu": 17,
+      "profiles": {
+        "fast": {
+          "initial_k": 6,
+          "registered": true
+        },
+        "fast-affine": {
+          "initial_k": 6,
+          "registered": true
+        },
+        "slim-affine": {
+          "initial_k": 6,
+          "registered": false
+        }
+      },
+      "registry_digest": "a82bbced654ce310ac2bf0ce00d67c1968740097a5da2499b31dedd38c1987b9"
+    },
+    {
+      "dense_m": 33,
+      "family": "sha256",
+      "hashes_per_leaf": 262144,
+      "log_n": 26,
+      "nu": 18,
+      "profiles": {
+        "fast": {
+          "initial_k": 6,
+          "registered": true
+        },
+        "fast-affine": {
+          "initial_k": 6,
+          "registered": true
+        },
+        "slim-affine": {
+          "initial_k": 6,
+          "registered": false
+        }
+      },
+      "registry_digest": "dc2840c65ba6def0068c4d3a7b48cea3226fdd62ff24c7a29cc14d9869410b6c"
+    },
+    {
+      "dense_m": 34,
+      "family": "sha256",
+      "hashes_per_leaf": 524288,
+      "log_n": 27,
+      "nu": 19,
+      "profiles": {
+        "fast": {
+          "initial_k": 6,
+          "registered": true
+        },
+        "fast-affine": {
+          "initial_k": 6,
+          "registered": false
+        },
+        "slim-affine": {
+          "initial_k": 6,
+          "registered": false
+        }
+      },
+      "registry_digest": "5526f61c0ae1b9c2d6569d9cfc912d2325e48e1bbfeeecb8869f2876316f359c"
+    },
+    {
+      "dense_m": 35,
+      "family": "sha256",
+      "hashes_per_leaf": 1048576,
+      "log_n": 28,
+      "nu": 20,
+      "profiles": {
+        "fast": {
+          "initial_k": 6,
+          "registered": true
+        },
+        "fast-affine": {
+          "initial_k": 6,
+          "registered": false
+        },
+        "slim-affine": {
+          "initial_k": 6,
+          "registered": false
+        }
+      },
+      "registry_digest": "fb2b9ca0be55c4f44a24ef0486681b65766f97e0914a5b87275c9a10658e321c"
+    }
+  ]
+}

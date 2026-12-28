@@ -1,0 +1,13 @@
+SHA256 N=1024, B=100, 11 updates, (2539469, 10538) constraints, mode compress-every, setup 28.74s
+Compression keys 4.395s
+Released update 1 (100 hashes): compressed 15552 bytes, fold 0.669s, compress 22.339s, encode 0.000s, write 0.000s
+Released update 2 (200 hashes): compressed 15552 bytes, fold 0.981s, compress 21.656s, encode 0.000s, write 0.000s
+Released update 3 (300 hashes): compressed 15552 bytes, fold 1.778s, compress 22.090s, encode 0.000s, write 0.000s
+Released update 4 (400 hashes): compressed 15552 bytes, fold 2.186s, compress 21.623s, encode 0.000s, write 0.000s
+Released update 5 (500 hashes): compressed 15552 bytes, fold 2.598s, compress 21.458s, encode 0.000s, write 0.000s
+Released update 6 (600 hashes): compressed 15552 bytes, fold 2.815s, compress 22.101s, encode 0.000s, write 0.000s
+Released update 7 (700 hashes): compressed 15552 bytes, fold 2.784s, compress 22.490s, encode 0.000s, write 0.000s
+Released update 8 (800 hashes): compressed 15552 bytes, fold 2.925s, compress 21.472s, encode 0.000s, write 0.000s
+Released update 9 (900 hashes): compressed 15552 bytes, fold 2.805s, compress 21.779s, encode 0.000s, write 0.000s
+Released update 10 (1000 hashes): compressed 15552 bytes, fold 2.840s, compress 21.453s, encode 0.000s, write 0.000s
+Released update 11 (1024 hashes): compressed 15552 bytes, fold 2.795s, compress 22.082s, encode 0.000s, write 0.000s

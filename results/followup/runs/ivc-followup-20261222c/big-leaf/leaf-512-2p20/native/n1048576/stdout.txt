@@ -1,0 +1,11 @@
+{
+  "cmd": "native",
+  "h_1": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+  "h_end": "1116b9812bc19b16fcf5a26432011ee507a07c3317a205e1ae6edbf39f95eceb",
+  "n_hashes": 1048576,
+  "native_ms": 224.511362,
+  "tag": "69975b0437c35a137e681f6437ab195fb00cfbca1654f19207414e36dab91d55",
+  "tag_agrees": true,
+  "tag_blake3_crate": "69975b0437c35a137e681f6437ab195fb00cfbca1654f19207414e36dab91d55",
+  "tag_recomputed": "69975b0437c35a137e681f6437ab195fb00cfbca1654f19207414e36dab91d55"
+}

@@ -1,0 +1,76 @@
+{
+  "accepted": true,
+  "build": {
+    "debug_assertions": false,
+    "domain": "flock-sha256-chain-v1",
+    "env_PCS_TRACE": null,
+    "env_RAYON_NUM_THREADS": "4",
+    "rayon_threads": 4,
+    "target_features": {
+      "avx2": true,
+      "avx512f": true,
+      "gfni": true,
+      "neon": false,
+      "pclmulqdq": true,
+      "sha": true,
+      "vpclmulqdq": true
+    }
+  },
+  "file": "/home/ubuntu/results/ivc-followup-20261222/e1-flock-sweep-max8192/flock-inc-n16384-cut256-max8192-r2/prover/prefixes/pfx-0001.bin",
+  "mem_end": {
+    "process_peak_mib": 3.921875,
+    "vmhwm_mib": 3.921875,
+    "vmrss_mib": 3.91796875
+  },
+  "mode": "verify-prefix",
+  "params": {
+    "every": 100,
+    "format_version": 1,
+    "h0": "0000000000000000000000000000000000000000000000000000000000000000",
+    "max_hashes": 8192,
+    "min_hashes": 256,
+    "opt": false,
+    "param_id": "ef59bc674c5b222d03f0df4e9e806c2c3b128f0a36a1666b278d2a6649d3838b",
+    "param_string": "flock-chain-prefix;version=1;domain=flock-sha256-chain-v1;flock=d5050a6baaccec3270c0609dd74c9f8d75dd5f24;pcs=ligerito-fast;statement=sha256-iterated-on-32-raw-bytes;schedule=dyadic-publications-ready-half-v1;every=100;min_hashes=256;max_hashes=8192;opt=0;h0=0000000000000000000000000000000000000000000000000000000000000000",
+    "schedule": "dyadic-publications-ready-half-v1"
+  },
+  "process_ms_to_here": 0.061425,
+  "read_ms": 0.007927,
+  "runs": [
+    {
+      "accepted": true,
+      "bytes": 156,
+      "cached_components": 0,
+      "check_ms": 0.0,
+      "cover_ms": 0.007243,
+      "digest": "2d7695a887c45cb61a80757127afd676bd16341a5e1cf0f8cb6962e5fca42517",
+      "err": null,
+      "hashes": 100,
+      "meta_bytes": 156,
+      "n_proofs": 0,
+      "n_states": 0,
+      "parse_ms": 0.0011409999999999999,
+      "pieces": [
+        {
+          "e": 1,
+          "hashes": 100,
+          "proved": false,
+          "replay_ms": 0.005176999999999999,
+          "s": 0
+        }
+      ],
+      "proof_bytes": 0,
+      "proved_hashes": 0,
+      "replay_hashes": 100,
+      "replay_ms": 0.005176999999999999,
+      "setup_ms": 0.0,
+      "stage": "done",
+      "state_bytes": 0,
+      "steady_ms": 0.018204,
+      "t": 1,
+      "total_ms": 0.018204
+    }
+  ],
+  "setup_log": null,
+  "sha256": "230a722d502e3ba2740d0691a4ad03dbb465c10cfd044308bfb03374f165bd0f"
+}

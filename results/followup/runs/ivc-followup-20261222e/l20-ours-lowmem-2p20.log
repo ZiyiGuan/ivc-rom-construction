@@ -1,0 +1,5 @@
+results/followup/ours_ivc.py: OK
+[1/1] n=1048576 low-memory rep=1
+   done checks_ok=True prover_s 7040.9906 maxrss 248.5 MiB verify 2018.28 ms 
+n=1048576 low-memory runs=1 prover_s median 7040.99 maxrss median 248.5 MiB verify median 2018.28 ms
+{"out": "/home/ubuntu/results/ivc-followup-20261222e/l20-ours-lowmem-2p20/ivc", "runs": 1, "all_ok": true, "same_bytes": {"1048576": {"runs": 1, "distinct": 1, "ok": true, "provers": ["low-memory"]}}}

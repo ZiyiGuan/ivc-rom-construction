@@ -1,0 +1,38 @@
+[package]
+name = "ivc17-hashchain"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+ivc17 = { path = ".." }
+sha2 = "=0.10.9"
+sha3 = "0.10"
+keccak = "=0.1.6"
+serde_json = "1"
+rayon = "1.12"
+
+[profile.release]
+codegen-units = 1
+
+[features]
+meter = ["ivc17/meter"]
+# sha2 0.10's asm feature for this crate's own SHA-256 calls: the ARMv8
+# SHA-256 instructions on AArch64, sha2-asm on x86-64 without SHA-NI
+# (SHA-NI is used whenever present; src/chain.rs names the backend). In
+# ivc17 it changes nothing (see ../Cargo.toml). Off by default; output
+# bytes do not depend on it.
+hw-sha = ["ivc17/hw-sha", "sha2/asm"]
+# The cubic extension field in ivc17 (see ../Cargo.toml). Only the profiles
+# test-cubic and native-joint-t128-cubic run in such a build; every quartic
+# profile refuses to start.
+cubic = ["ivc17/cubic"]
+# Count live heap bytes in background_sha256 (src/heap.rs): peak_heap_bytes
+# in its output. A diagnostic; proofs and timings otherwise unchanged.
+heap = []
+# The AVX-512 kernels of ivc17 (see ../Cargo.toml): off by default, chosen at
+# run time, the same proof bytes. cargo build --release --features
+# hw-sha,heap,avx512
+avx512 = ["ivc17/avx512"]
+# Tests only: the packed kernels of ivc17 on their software model (../Cargo.toml).
+simd-model = ["avx512", "ivc17/simd-model"]

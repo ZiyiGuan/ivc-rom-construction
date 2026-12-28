@@ -1,0 +1,8 @@
+7eaf1988d0c96724e2f80f5f949cabb738b27e23d9cb0f9b56509e6369c4f330  results/followup/ours_ivc.py
+[1/2] n=262144 cached rep=1
+   done checks_ok=True prover_s 907.4271 maxrss 4869.0 MiB verify 458.74 ms 
+[2/2] n=262144 low-memory rep=1
+   done checks_ok=True prover_s 1625.3014 maxrss 165.4 MiB verify 459.29 ms 
+n=262144 cached     runs=1 prover_s median 907.43 maxrss median 4869.0 MiB verify median 458.74 ms
+n=262144 low-memory runs=1 prover_s median 1625.30 maxrss median 165.4 MiB verify median 459.29 ms
+{"out": "/home/ubuntu/results/ivc-followup-20261222/s5-ours-ivc-long/ivc", "runs": 2, "all_ok": true, "same_bytes": {"262144": {"runs": 2, "distinct": 1, "ok": true, "provers": ["cached", "low-memory"]}}}

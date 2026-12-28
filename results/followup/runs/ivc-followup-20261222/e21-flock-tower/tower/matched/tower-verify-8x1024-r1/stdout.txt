@@ -1,0 +1,147 @@
+  [envelope rows live/target] b3 6402/6656 | b3b 5980/6144 | swap 3580/3584 | spread 588/768 | pow 608/768 | family 1024/1024 | el600 2199/2304 | el602 104/256 | el500 182/256 | el400 272/512 | el0 26/256 | el601 108/256 | el8 68/256 | el318 1388/1536 | el890 330/512 | el891 512/512 | el892 512/512 | el900 20/256 | el901 588/768 | el902 8016/8192 | el903 4858/4864 | el904 492/512 | publics 1764/3382 | acc_chain 124/160 | acc_main 0/896 | pass 0/96 | app 10/10
+  [envelope rows live/target] b3 6402/6656 | b3b 5980/6144 | swap 3580/3584 | spread 588/768 | pow 608/768 | family 1024/1024 | el600 2199/2304 | el602 104/256 | el500 182/256 | el400 272/512 | el0 26/256 | el601 108/256 | el8 68/256 | el318 1388/1536 | el890 330/512 | el891 512/512 | el892 512/512 | el900 20/256 | el901 588/768 | el902 8016/8192 | el903 4858/4864 | el904 492/512 | publics 1764/3382 | acc_chain 124/160 | acc_main 0/896 | pass 0/96 | app 10/10
+  [envelope rows live/target] b3 6402/6656 | b3b 5980/6144 | swap 3580/3584 | spread 588/768 | pow 608/768 | family 1024/1024 | el600 2199/2304 | el602 104/256 | el500 182/256 | el400 272/512 | el0 26/256 | el601 108/256 | el8 68/256 | el318 1388/1536 | el890 330/512 | el891 512/512 | el892 512/512 | el900 20/256 | el901 588/768 | el902 8016/8192 | el903 4858/4864 | el904 492/512 | publics 1764/3382 | acc_chain 124/160 | acc_main 0/896 | pass 0/96 | app 10/10
+  [envelope rows live/target] b3 9914/9984 | b3b 7092/7168 | swap 6188/6400 | spread 504/512 | pow 1894/2048 | family 1024/1024 | el600 2841/3072 | el602 7818/7936 | el500 552/768 | el400 1000/1024 | el0 212/256 | el601 184/256 | el8 1520/1536 | el318 2980/3072 | el890 380/512 | el891 512/512 | el892 512/512 | el900 34/256 | el901 504/512 | el902 3044/3072 | el903 3732/3840 | el904 678/768 | publics 2424/3382 | acc_chain 124/160 | acc_main 852/896 | pass 0/96 | app 10/10
+
+THE 2->1 RECURSION NODE (two children + 45 folds, ONE proof)
+  children: dense_m 29 / mu 23, one circuit, distinct FS points
+  regions: 2x the complete deferred verifier (swap assembly, shared slots)
+         + the fold region; CONNECTED: all points, z_partial lows, sigma fully,
+         and the matrix/element EVAL VALUES to the children's bound advice —
+         lagrange lows DERIVED in-circuit from each child's z_skip wire
+  outer: BLAKE rows 17152 across [9984, 7168] | nu 14 | dense_m 29 | mu 23 (cell slots: 298 gate + 1 public)
+  PER PROOF (online): fold 101 + child tapes 9 + witgen/trace 5 + witness asm 0 + prove 468 = 584 ms | verify 14 ms (DEFERRED 5 ms) | proof 217.8 KiB
+  SETUP: circuit build (per SHAPE, cacheable) 411 ms | tape pins+locates (shape-stable) 55 ms
+
+  [envelope rows live/target] b3 10322/10496 | b3b 7092/7168 | swap 6188/6400 | spread 504/512 | pow 1980/2048 | family 1024/1024 | el600 2867/3072 | el602 8150/8192 | el500 552/768 | el400 1082/1280 | el0 212/256 | el601 184/256 | el8 1520/1536 | el318 3116/3328 | el890 380/512 | el891 512/512 | el892 512/512 | el900 34/256 | el901 504/512 | el902 3044/3072 | el903 3732/3840 | el904 678/768 | publics 2432/3382 | acc_chain 124/160 | acc_main 852/896 | pass 90/96 | app 10/10
+
+THE 2->1 RECURSION NODE (two children + 46 folds, ONE proof)
+  children: dense_m 29 / mu 23, one circuit, distinct FS points
+  regions: 2x the complete deferred verifier (swap assembly, shared slots)
+         + the fold region; CONNECTED: all points, z_partial lows, sigma fully,
+         and the matrix/element EVAL VALUES to the children's bound advice —
+         lagrange lows DERIVED in-circuit from each child's z_skip wire
+  outer: BLAKE rows 17664 across [10496, 7168] | nu 14 | dense_m 29 | mu 23 (cell slots: 298 gate + 1 public)
+  PER PROOF (online): fold 123 + child tapes 9 + witgen/trace 6 + witness asm 0 + prove 461 = 600 ms | verify 14 ms (DEFERRED 5 ms) | proof 217.8 KiB
+  SETUP: circuit build (per SHAPE, cacheable) 446 ms | tape pins+locates (shape-stable) 54 ms
+
+{
+  "blocks_per_leaf": 1024,
+  "build": {
+    "debug_assertions": false,
+    "env_RAYON_NUM_THREADS": "4",
+    "env_TOWER_LEAF_ZC": null,
+    "env_TOWER_OUTER_ZC": null,
+    "leaf_zerocheck": "rs",
+    "neon": false,
+    "os": "linux",
+    "rayon_threads": 4,
+    "target_arch": "x86_64"
+  },
+  "bytes": 297999,
+  "cmd": "tower-verify",
+  "maxrss_bytes": 2882715648,
+  "maxrss_bytes_after_vk": 2882715648,
+  "read_s": 0.000111801,
+  "statement": {
+    "h_end": "d05f2ab92db33ef5f1af613927ee6603086febc03779fba3ea49ab67b7ff47ada0dfa6611fd0c678cbf877fab9b5f25eebd5e52e77eec8655eadc9ee4a94ff3d",
+    "h_start": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "n_blocks": 8192
+  },
+  "tamper": {
+    "all_rejected": true,
+    "cases": [
+      {
+        "case": "statement h_end word 0 flipped",
+        "error": "Discharge(Statement)",
+        "ms": 14.189027,
+        "rejected": true
+      },
+      {
+        "case": "statement h_start word 5 flipped",
+        "error": "Discharge(Statement)",
+        "ms": 13.754489,
+        "rejected": true
+      },
+      {
+        "case": "count + one leaf pair",
+        "error": "Discharge(Statement)",
+        "ms": 14.302339,
+        "rejected": true
+      },
+      {
+        "case": "count - one leaf pair",
+        "error": "Discharge(Statement)",
+        "ms": 14.076119,
+        "rejected": true
+      },
+      {
+        "case": "count + 1",
+        "error": "Geometry",
+        "ms": 0.188485,
+        "rejected": true
+      },
+      {
+        "case": "leaf-size tag doubled",
+        "error": "VkMismatch",
+        "ms": 0.15951600000000002,
+        "rejected": true
+      },
+      {
+        "case": "app block word 7 (h_end) changed in publics",
+        "error": "Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+        "ms": 0.553597,
+        "rejected": true
+      },
+      {
+        "case": "middle public word changed",
+        "error": "Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+        "ms": 0.507475,
+        "rejected": true
+      },
+      {
+        "case": "proof byte flipped near the end",
+        "error": "Proof(PcsOpen(Ligerito))",
+        "ms": 14.224115000000001,
+        "rejected": true
+      },
+      {
+        "case": "truncated by one byte",
+        "error": "Encoding(Bincode(Io(Kind(UnexpectedEof))))",
+        "ms": 0.206277,
+        "rejected": true
+      },
+      {
+        "case": "honest bundle, wrong claimed h_end",
+        "error": "h_end differs from the claim",
+        "ms": 51.975455,
+        "rejected": true
+      },
+      {
+        "case": "honest bundle, wrong claimed count",
+        "error": "count 8192 differs from the claim 10240",
+        "ms": 53.26538,
+        "rejected": true
+      }
+    ]
+  },
+  "verify_s": [
+    0.052502632,
+    0.050765515,
+    0.051803041,
+    0.052267207,
+    0.051225889
+  ],
+  "vk_fingerprint": {
+    "base_circuit": "a3ed7a82642ec05bb84a5d75715cacc4468cc855f047af5eb2ee7bcff8e1f5c1",
+    "blocks_per_leaf": 1024,
+    "chain_circuit": "f7a065447042245cccc573887e714d1a9f754583a7d0f120c9753e51d6037fa3",
+    "chain_registry": "c2a387fffa3d06ccf25e341c2faa4e5d9b62015fc3f74a8364206ff08abb24a3",
+    "config": "Chain128",
+    "fl_circuit": "57a212df293320b9d7013c1b2e1cd284955eb1356c619f094ebae0e93ee61216",
+    "outer_registry": "503617249dcb35d7d766340d0b5a0c3e3fb526bc686f3fb402b3a4ea914b9f1b",
+    "publics_len": 4544,
+    "steady_circuit": "f6ddfff87ba73f62e21be4f22ef6d9fabb70349c4ab53d3ffb462d10a11f4424"
+  },
+  "vk_generate_s": 6.953022582
+}

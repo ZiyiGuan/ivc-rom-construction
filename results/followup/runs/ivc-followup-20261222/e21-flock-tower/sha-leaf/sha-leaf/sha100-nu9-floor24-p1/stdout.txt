@@ -1,0 +1,77 @@
+{
+  "circuit_digest": "77231990b3d63d817018cfbc7a39f2759d9faa8b74f92116bdf6cab0615cd29d",
+  "cmd": "sha-leaf",
+  "dense_m": 24,
+  "dense_m_unfloored": 22,
+  "floor": 24,
+  "h_end_be": "2d7695a887c45cb61a80757127afd676bd16341a5e1cf0f8cb6962e5fca42517",
+  "h_start_be": "0000000000000000000000000000000000000000000000000000000000000000",
+  "hashes": 100,
+  "log_batch_size": 6,
+  "log_n": 17,
+  "maxrss_bytes": 1067270144,
+  "n_public": 8,
+  "nu": 9,
+  "num_lanes": 10,
+  "profile": "fast-affine",
+  "proof_bytes": 136740,
+  "rayon_threads": 4,
+  "registered": true,
+  "registry_digest": "4bdef776482bf053b59da3967c7df897cb851dd5f313bb004b23b6ae500c1143",
+  "runs": [
+    {
+      "prove_ms": 63.413501999999994,
+      "verify_ms": 11.640665,
+      "walk_ms": 0.060176,
+      "witgen_ms": 2.733169
+    },
+    {
+      "prove_ms": 43.46553,
+      "verify_ms": 10.959315,
+      "walk_ms": 0.10691700000000001,
+      "witgen_ms": 1.680424
+    },
+    {
+      "prove_ms": 43.890181,
+      "verify_ms": 13.798621,
+      "walk_ms": 0.098049,
+      "witgen_ms": 0.9961530000000001
+    },
+    {
+      "prove_ms": 43.113923,
+      "verify_ms": 10.855511,
+      "walk_ms": 0.052976999999999996,
+      "witgen_ms": 0.975306
+    },
+    {
+      "prove_ms": 39.601394,
+      "verify_ms": 11.154442000000001,
+      "walk_ms": 0.06124,
+      "witgen_ms": 0.889665
+    }
+  ],
+  "setup_ms": {
+    "block_r1cs_and_lincheck_ms": 840.562665,
+    "shape_ms": 623.2800870000001
+  },
+  "tamper": {
+    "flipped_proof_byte": {
+      "error": "PcsOpen(Ligerito)",
+      "rejected": true
+    },
+    "wrong_fixed_iv_word": {
+      "error": "CircuitMismatch",
+      "rejected": true
+    },
+    "wrong_h_end": {
+      "error": "Zerocheck(InvalidGrindingNonce { which: \"initial\" })",
+      "rejected": true
+    },
+    "wrong_h_start": {
+      "error": "Zerocheck(InvalidGrindingNonce { which: \"initial\" })",
+      "rejected": true
+    }
+  },
+  "tamper_all_rejected": true,
+  "zerocheck": "rs"
+}

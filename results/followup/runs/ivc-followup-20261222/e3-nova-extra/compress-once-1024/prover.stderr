@@ -1,0 +1,4 @@
+SHA256 N=1024, B=100, 11 updates, (2539469, 10538) constraints, mode compress-once, setup 25.38s
+Compression keys 3.860s
+SHA256 1000 of 1024, folds 20.141s
+Released update 11 (1024 hashes): compressed 15552 bytes, fold 2.520s, compress 19.384s, encode 0.000s, write 0.000s

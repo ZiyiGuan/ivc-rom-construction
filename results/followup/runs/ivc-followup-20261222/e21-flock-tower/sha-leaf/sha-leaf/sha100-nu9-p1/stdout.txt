@@ -1,0 +1,24 @@
+{
+  "circuit_digest": "77231990b3d63d817018cfbc7a39f2759d9faa8b74f92116bdf6cab0615cd29d",
+  "cmd": "sha-leaf",
+  "dense_m": 22,
+  "dense_m_unfloored": 22,
+  "floor": null,
+  "hashes": 100,
+  "log_batch_size": 6,
+  "log_n": 15,
+  "maxrss_bytes": 997072896,
+  "n_public": 8,
+  "nu": 9,
+  "num_lanes": 39,
+  "profile": "fast-affine",
+  "rayon_threads": 4,
+  "refusal": "no affine ladder registered for (fast-affine, log_n=15, initial_k=6); add one to AFFINE_LADDERS after running scripts/affine_fold_params.py",
+  "registered": false,
+  "registry_digest": "4bdef776482bf053b59da3967c7df897cb851dd5f313bb004b23b6ae500c1143",
+  "setup_ms": {
+    "block_r1cs_and_lincheck_ms": 842.3352699999999,
+    "shape_ms": 618.9079830000001
+  },
+  "zerocheck": "rs"
+}

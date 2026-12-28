@@ -1,0 +1,66 @@
+/home/ubuntu/speedup.patch: OK
+test ntt::tests::coset_rows_match_arkworks ... ok
+test ntt::tests::stage_twiddles ... ok
+test simd::tests::arithmetic_matches_gl ... ok
+test simd::tests::base_grids_match_gl ... ok
+test simd::tests::block_sums_match_gl ... ok
+test simd::tests::gather_and_spread ... ok
+test simd::tests::grids_match_gl ... ok
+test simd::tests::longest_layer_rows_match_gl ... ok
+test simd::tests::moments_match_gl ... ok
+test simd::tests::instructions_match_the_model ... ok
+test simd::tests::scaled_sums_and_loads_match_gl ... ok
+test simd::tests::rounds_and_folds_match_gl ... ok
+test ntt::tests::packed_cosets_match_scalar ... ok
+test result: ok. 104 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 8.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.66s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.51s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+05395cfef7cd9bfc70aab7e1ef74ca6b9a2b81961901e6ff526a0b7712f83ebb  zmm=0 madd52=0  base-gen
+8ce0f72ee98c30987bec15319ebee3d3ec674e59aa5821f0ecba988bde3e5ce0  zmm=13362 madd52=892  new-gen
+9fea11cba5686417564f2e7d979f37bf8a079ff2277ed5eee13aa57e52a9b664  zmm=516 madd52=2  base-nat
+920f12d30c11e80b7f98e71574b569cc228a39f5d9dafc02b675c2906268df5f  zmm=16099 madd52=1390  new-nat
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/check-new-gen", "runs": 4, "all_ok": true, "same_bytes": {"1024": {"runs": 2, "distinct": 1, "ok": true, "provers": ["cached", "low-memory"]}, "1284": {"runs": 2, "distinct": 1, "ok": true, "provers": ["cached", "low-memory"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/check-new-nat", "runs": 4, "all_ok": true, "same_bytes": {"1024": {"runs": 2, "distinct": 1, "ok": true, "provers": ["cached", "low-memory"]}, "1284": {"runs": 2, "distinct": 1, "ok": true, "provers": ["cached", "low-memory"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/base-gen-cached-r1", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["cached"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/base-gen-low-memory-r1", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["low-memory"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/new-gen-cached-r1", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["cached"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/new-gen-low-memory-r1", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["low-memory"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/base-nat-cached-r1", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["cached"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/base-nat-low-memory-r1", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["low-memory"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/new-nat-cached-r1", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["cached"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/new-nat-low-memory-r1", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["low-memory"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/new-nat-cached-r2", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["cached"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/new-nat-low-memory-r2", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["low-memory"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/base-nat-cached-r2", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["cached"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/base-nat-low-memory-r2", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["low-memory"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/new-gen-cached-r2", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["cached"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/new-gen-low-memory-r2", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["low-memory"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/base-gen-cached-r2", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["cached"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/base-gen-low-memory-r2", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["low-memory"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/base-nat-cached-r3", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["cached"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/base-nat-low-memory-r3", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["low-memory"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/new-nat-cached-r3", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["cached"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/new-nat-low-memory-r3", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["low-memory"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/base-gen-cached-r3", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["cached"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/base-gen-low-memory-r3", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["low-memory"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/new-gen-cached-r3", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["cached"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/new-gen-low-memory-r3", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["low-memory"]}}}
+cached     base-gen prover_s median  39.51 [39.36, 39.51, 39.66]  base-gen/this 1.00  rss  4842 MiB  sys  13.0 s  minor faults  9026183  Ginstr:u   1622  Gcycles:u   506  runs 3  checks True
+cached     new-gen  prover_s median  17.19 [17.13, 17.25, 17.19]  base-gen/this 2.30  rss  4306 MiB  sys   6.4 s  minor faults  4442104  Ginstr:u    385  Gcycles:u   209  runs 3  checks True
+cached     base-nat prover_s median  37.29 [37.24, 37.29, 37.37]  base-gen/this 1.06  rss  4742 MiB  sys  12.9 s  minor faults  9015221  Ginstr:u   1285  Gcycles:u   473  runs 3  checks True
+cached     new-nat  prover_s median  17.17 [17.19, 17.16, 17.17]  base-gen/this 2.30  rss  4277 MiB  sys   6.4 s  minor faults  4457055  Ginstr:u    342  Gcycles:u   210  runs 3  checks True
+low-memory base-gen prover_s median  70.73 [70.73, 70.91, 70.61]  base-gen/this 1.00  rss   141 MiB  sys   4.5 s  minor faults    80649  Ginstr:u   3209  Gcycles:u   940  runs 3  checks True
+low-memory new-gen  prover_s median  39.95 [39.89, 40.19, 39.95]  base-gen/this 1.77  rss   140 MiB  sys   4.6 s  minor faults    72565  Ginstr:u   1073  Gcycles:u   468  runs 3  checks True
+low-memory base-nat prover_s median  70.33 [70.75, 70.01, 70.33]  base-gen/this 1.01  rss   141 MiB  sys   4.4 s  minor faults    80633  Ginstr:u   3271  Gcycles:u   943  runs 3  checks True
+low-memory new-nat  prover_s median  39.34 [39.57, 39.34, 39.08]  base-gen/this 1.80  rss   140 MiB  sys   4.5 s  minor faults    72823  Ginstr:u    961  Gcycles:u   463  runs 3  checks True
+distinct outputs over all runs: 1 (must be 1)
+ALL_OK
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/base-gen-cached-rthp", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["cached"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/new-gen-cached-rthp", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["cached"]}}}

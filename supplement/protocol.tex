@@ -1,0 +1,531 @@
+\section{The implemented argument}
+\label{sec:impl:protocol}
+
+We instantiate the compiler of Section~5.2 of the paper with the schedule of \Cref{sec:impl:schedule} and our SNARG for one span.
+The prover commits to the whole trace. A sumcheck through the layers of the step circuit reduces the statement to one linear equation on this commitment, which we prove by a single Reed--Solomon opening.
+Storing or regenerating the trace takes linear space in the span length, exceeding the space bound of Theorem~6.1 of the paper.
+We give the parameters in \Cref{sec:impl:parameters} and the soundness bound in \Cref{sec:impl:soundness}.
+
+Throughout, the number $\NumStep$ of steps is $1{,}284$ or one of $2^{10},2^{12},2^{14},2^{16},2^{18}$, and a state is a string of $256$ bits. The step function $\StepCircuit(\State)\coloneqq\mathsf{SHA256}(\State)$ \cite{FIPS180-4} is one compression of the padded $32$-byte message $\State$, and $\State_0\coloneqq 0^{256}$. A \defemph{certificate} is the proof of one span. The random oracle $\ROInstance$ has $256$-bit outputs. The implementation evaluates it as $\mathsf{SHA256}$ on framed inputs, none of which has the length of a state (\Cref{sec:impl:argument}). Byte strings are built from unsigned $64$-bit little-endian words, and $\langle w_1,\ldots,w_j\rangle$ denotes the concatenation of the words $w_1,\ldots,w_j$.
+
+\subsection{The schedule}
+\label{sec:impl:schedule}
+
+\parhead{Steps and publications}
+One step is one evaluation of $\StepCircuit$, and the time $t$ is the number of steps computed so far. As in Construction~5.2 of the paper, the prover advances its unfinished certificate provers once per step. It publishes only at the times
+\begin{equation*}
+ t_m\coloneqq\min\{100m,\NumStep\}\quad(1\leq m\leq m_\star)\enspace,\qquad m_\star\coloneqq\lceil\NumStep/100\rceil\enspace.
+\end{equation*}
+For $\NumStep=1{,}284$, $2^{10}$, $2^{12}$, $2^{14}$, $2^{16}$ and $2^{18}$ there are $m_\star=13$, $11$, $41$, $164$, $656$ and $2{,}622$ publications, and the last update has $84$, $24$, $96$, $84$, $36$ and $44$ steps.
+
+\parhead{The cutoff}
+Spans shorter than $b_0\coloneqq 2^{k_0}$ are never proved, and the verifier recomputes them. We take $k_0=6$, so $b_0=64$, for $\NumStep=1{,}284$, and $b_0\coloneqq\min\{\NumStep/4,4{,}096\}$ for the powers of two, that is $b_0=256$, $1{,}024$ and $4{,}096$ for $\NumStep=2^{10}$, $2^{12}$ and $\NumStep\geq 2^{14}$. For the powers of two up to $2^{14}$ the final publication then certifies three quarters of the chain with two certificates. For $\NumStep\geq 2^{14}$ the verifier recomputes fewer than $3b_0/2=6{,}144$ steps at every publication (\Cref{clm:impl:cover}), independently of $\NumStep$; a smaller cutoff would add certificates to save a fraction of a millisecond of hashing.
+
+\parhead{Proved spans}
+Recall from Section~5.2 of the paper that a \emph{span of level $k$} is an interval $(u,u+2^k]$ where $2^k$ divides $u$.
+In the original schedule, a span ending at $e$ is ready at $e+\delta_k$, where $\delta_0=0$ and $\delta_k=2^{k-1}$ for $k\geq 1$.
+The \emph{presentation} $\Presentation{t}$ lists the maximal ready spans at time $t$ from left to right.
+We modify this schedule as follows. Call a span $(u,u+2^k]$ of level $k\geq k_0$ \defemph{proved} if $k-k_0$ is odd, or if $k-k_0$ is even and $u/2^k$ is even.
+Thus at each length $b_04^j$ we prove the left child of every aligned pair of siblings, and at each length $2b_04^j$ we prove every aligned span. We call the latter spans \defemph{pairs}. A pair is proved afresh from its two boundary states, and its certificate does not refer to that of its left child.
+A proved span of level $k$ ending at $e$ is \defemph{ready} at time $t$ if $e+\delta^\star_k\leq t$, where
+\begin{equation}
+\label{eq:proto:delay}
+ \delta^\star_k\coloneqq
+ \begin{cases}
+  2^{k-2} &\text{if $k-k_0$ is odd}\enspace,\\
+  2^{k-1} &\text{if $k-k_0$ is even}\enspace.
+ \end{cases}
+\end{equation}
+For a left child this is the delay $\delta_k$ of Section~5.2 of the paper. A pair becomes ready exactly when its right child would become ready under that schedule.
+
+\parhead{The cover}
+At time $t$ the verifier checks a partition $\mathcal C_t$ of $(0,t]$, the \defemph{cover}. We obtain it from the original presentation $\Presentation{t}$. For every piece $(u,u+2^k]$ of $\Presentation{t}$ with $k\geq k_0$, $k-k_0$ even and $u/2^k$ odd, we replace this piece and the preceding piece $(u-2^k,u]$ by the pair $(u-2^k,u+2^k]$. All other pieces are kept.
+
+\begin{claim}
+\label[claim]{clm:impl:cover}
+For every $t\geq 1$ the following holds.
+\begin{enumerate}[label=(\alph*),noitemsep]
+ \item $\mathcal C_t$ partitions $(0,t]$ into consecutive spans. Its pieces of level less than $k_0$ are the pieces of $\Presentation{t}$ of level less than $k_0$, and their lengths add up to less than $3b_0/2$.
+ \item Every piece of $\mathcal C_t$ of level at least $k_0$ is a proved span that is ready at time $t$, and no proved span that is ready at time $t$ strictly contains it.
+ \item The left boundary of every proved span that ends at $t$ is $0$ or a boundary of $\mathcal C_{t-1}$.
+\end{enumerate}
+\end{claim}
+
+\begin{proof}
+Let $P=(u,u+2^k]$ be a piece of $\Presentation{t}$ with $k\geq k_0$. If $k-k_0$ is odd, $P$ is proved, and it is ready since $\delta^\star_k<\delta_k$. If $k-k_0$ and $u/2^k$ are even, $P$ is a proved left child with $\delta^\star_k=\delta_k$. Otherwise $P$ is a right child, and its parent is not ready since $P$ is maximal. The left sibling of $P$ ends earlier, so it is ready, and every larger span containing it contains the parent and so is not ready. Hence the left sibling is the piece of $\Presentation{t}$ preceding $P$, and the replacement is well defined. The pair has $\delta^\star_{k+1}=\delta_k$, so it is ready. This proves the partition property and the first part of~(b).
+
+For maximality, let $J$ be a proved span that is ready at time $t$ and strictly contains a piece $P$ of $\mathcal C_t$. If $J$ is ready under the delays $\delta_k$, it lies inside a piece of $\Presentation{t}$, and so do the one or two pieces of $\Presentation{t}$ from which $P$ was formed. This contradicts the partition property of $\Presentation{t}$. Otherwise $J$ is a pair. Its two children are ready under the delays $\delta_k$, while no span containing $J$ is. Thus both children are pieces of $\Presentation{t}$, the right child is replaced, and $J$ is a piece of $\mathcal C_t$. This contradicts $P\subsetneq J$.
+
+Let $t'$ be the largest multiple of $b_0$ with $t'+b_0/2\leq t$, or $t'\coloneqq 0$ if there is none. Every span of level $k_0$ ending by $t'$ is ready under the delays $\delta_k$, so every piece of $\Presentation{t}$ that meets $(0,t']$ has level at least $k_0$. A ready span of level at least $k_0$ ends at a multiple of $b_0$ that is at most $t-b_0/2$, hence by $t'$, so these pieces lie inside $(0,t']$. Thus the pieces of level less than $k_0$ partition $(t',t]$, and $t-t'<3b_0/2$ by the choice of $t'$. The pieces of level less than $k_0$ are not touched by the replacement. This proves~(a).
+
+For~(c), the left boundary of a span ending at $t$ is $0$ or a boundary of $\Presentation{t-1}$ by Claim~5.1 of the paper. The only boundaries of $\Presentation{t-1}$ that $\mathcal C_{t-1}$ lacks are the midpoints $u$ of pairs $(u-2^k,u+2^k]$ in $\mathcal C_{t-1}$. Since $u/2^k$ is odd, every span starting at $u$ has length at most $2^k$. It ends by $u+2^k<t$, because the pair was ready at time $t-1$.
+\end{proof}
+
+\parhead{Pending certificates}
+At time $t$ the prover starts a job for every proved span $I=(u,t]$ of level $k$, with inputs $\State_u$ and $\State_t$. By \Cref{clm:impl:cover} the prover holds $\State_u$, since it keeps the states at the boundaries of $\mathcal C_{t-1}$. The job does no work at time $t$. It is advanced once at each of the times $t+1,\ldots,t+\delta^\star_k$, by a fixed number of ticks, and it outputs the certificate $\SpanProof_I$ at time $t+\delta^\star_k$, when $I$ becomes ready.
+The cached prover of a span of $n$ steps needs exactly $10n$ ticks, so it advances by $10n/\delta^\star_k$ ticks per step: $20$ for a left child and $40$ for a pair. The low-memory prover regenerates rows from the states of every $16$th row. It advances by a fixed number of its own ticks per step and fills the remainder with idle ticks, so that it also finishes at time $t+\delta^\star_k$. Both provers send the same messages in the same order, so their certificates are equal byte for byte.
+Unlike in Lemma~5.3 of the paper, a tick is not a bounded amount of work: one tick may contain a whole Fourier transform or a whole layer of the reduction. We therefore claim no worst-case bound on the time of an update.
+
+Both provers also have a \defemph{bounded-step} variant. It charges every unit of work its cost in instructions, as measured once on our development machine, computes the total charge of a job in advance from its plan, and advances by an equal share of that total at each step, padding to the deadline. Every large kernel (the encoding of a coset, each pass of the layer reduction, the phases of the opening) is split into chunks of about a quarter of an update. The variant runs the same computations on the same data in the same order, so its certificates are equal byte for byte to those of the default provers. Its bound on the work of an update is empirical: it holds for the measured costs, and we claim no worst-case bound for it either.
+
+For $\NumStep=16{,}384$ the prover starts the following five jobs, where ready times in parentheses lie beyond $\NumStep$.
+\begin{center}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Span & Kind & $\delta^\star_k$ & Started & Ready\\
+\midrule
+$(0,4096]$ & left child, $k=12$ & $2{,}048$ & $4{,}096$ & $6{,}144$\\
+$(0,8192]$ & pair, $k=13$ & $2{,}048$ & $8{,}192$ & $10{,}240$\\
+$(8192,12288]$ & left child, $k=12$ & $2{,}048$ & $12{,}288$ & $14{,}336$\\
+$(8192,16384]$ & pair, $k=13$ & $2{,}048$ & $16{,}384$ & $(18{,}432)$\\
+$(0,16384]$ & left child, $k=14$ & $8{,}192$ & $16{,}384$ & $(24{,}576)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two jobs are never advanced. Publications $1$ to $61$ carry no certificate, and the verifier recomputes all $100m$ steps. Publications $62$ to $102$ carry the certificate of $(0,4096]$, publications $103$ to $143$ that of $(0,8192]$, and publications $144$ to $164$ those of $(0,8192]$ and $(8192,12288]$. From publication $62$ on, the verifier recomputes between $2{,}104$ and $6{,}108$ steps, and $4{,}096$ at the last publication. For $\NumStep=1{,}284$ the prover starts $26$ jobs, of which $23$ finish. The last publication carries the certificates of $(0,512]$, $(512,1024]$, $(1024,1152]$ and $(1152,1216]$, and the verifier recomputes the last $68$ steps. The job for $(0,1024]$ is advanced $260$ times, but its certificate is never published.
+
+\parhead{Publications}
+Let $I_1,\ldots,I_q$ be the pieces of $\mathcal C_t$ of level at least $k_0$, in order. The publication at time $t$ is
+\begin{equation}
+\label{eq:proto:publication}
+ \IVCProof_t\coloneqq\mathrm{enc}(\State_t)\concat\SpanProof_{I_1}\concat\cdots\concat\SpanProof_{I_q}\enspace,
+\end{equation}
+where $\mathrm{enc}(\State)$ is the $32$-byte digest $\State$ itself.
+Each certificate begins with the encoding of the state at the end of its span (\Cref{sec:impl:argument}). Thus $\IVCProof_t$ contains the state at every boundary that the verifier does not recompute. There are no length prefixes or separators, since the plans fix the length of every certificate. The configurations of the unfinished jobs, which form the second part of the proof in Construction~5.2 of the paper, stay in the prover's memory and are never published or serialized.
+
+\parhead{The verifier}
+Given $(\State_0,m,y,\IVCProof)$, the verifier rejects unless $1\leq m\leq m_\star$. It computes $t\coloneqq t_m$ and $\mathcal C_t$ from $m$ alone. Write $\ell(n)$ for the length of a certificate for $n$ steps (\Cref{tab:impl:plans}). The verifier checks that $\abs{\IVCProof}=32+\sum_{j=1}^q\ell(\abs{I_j})$ and that $\IVCProof$ begins with $\mathrm{enc}(y)$. Starting with the state $\State_0$, it then processes the pieces of $\mathcal C_t$ in order. For a piece $(u,e]$ of level less than $k_0$ it replaces the current state $\State$ by $\StepCircuit^{e-u}(\State)$. For a piece $I=(u,e]$ of level at least $k_0$ it splits off the next $\ell(e-u)$ bytes as $\SpanProof_I$, reads the state $\State'$ that their first $32$ bytes encode, verifies $\SpanProof_I$ for the statement $(e-u,\State,\State')$ as in \Cref{sec:impl:argument}, and continues with $\State'$. Finally it checks that no bytes remain and that the last state is $y$. The cover, the cutoff, the plans and the span lengths are installed in the verifier and never read from $\IVCProof$.
+
+\parhead{Soundness of the schedule}
+The argument in the proof of Lemma~5.3 of the paper applies unchanged. Suppose that the verifier accepts $(\State_0,m,y,\IVCProof)$ with $y\neq\StepCircuit^{t}(\State_0)$. Evaluate $\StepCircuit$ from $\State_0$ along the boundaries of $\mathcal C_t$, and let $u_j$ be the first boundary at which the state used by the verifier differs from the true state. The verifier recomputes every piece of level less than $k_0$ from the preceding state, so the piece $(u_{j-1},u_j]$ has level at least $k_0$. Its certificate is accepted for the false statement $(u_j-u_{j-1},\StepCircuit^{u_{j-1}}(\State_0),\State')$, whose initial state is true. Finding $u_j$ takes evaluations of $\StepCircuit$ but no oracle queries, and the certificate verifier is deterministic given $\ROInstance$. As in Remark~5.4 of the paper, the probability that any of a sequence of adaptively chosen publications is falsely accepted is therefore at most the probability that some certificate of a false statement is accepted, in an experiment with the same queries and one more verification. We bound the latter probability in \Cref{sec:impl:soundness}. The schedule and the cutoff affect only completeness and efficiency.
+
+\parhead{The capped schedule}
+The schedule above eventually proves spans of half the chain, and the prover's memory grows with them. A \defemph{capped} schedule with cap $K=2^{\kappa}$, where $\kappa\geq k_0$, proves no longer spans. Its proved spans are the proved spans above of level less than $\kappa$, and every aligned span $(iK,(i+1)K]$, each ready $\delta^\star_\kappa$ steps after its end. At time $t$ let $r\coloneqq\max\{0,\lfloor(t-\delta^\star_\kappa)/K\rfloor\}$. The cover $\mathcal C^K_t$ consists of the $r$ spans $(iK,(i+1)K]$ for $i<r$, followed by the cover $\mathcal C_{t-rK}$ shifted by $rK$. The two covers agree until the first span longer than $K$ would be ready, at time $3K$ if $\kappa-k_0$ is odd and $5K/2$ if it is even. We use $K=4{,}096$ and $K=8{,}192$. They change nothing for $\NumStep\leq 2^{12}$, where no proved span is longer than $2{,}048$ steps, and $K=8{,}192$ changes nothing for $\NumStep=2^{14}$ except that the plan for $16{,}384$ steps is not installed.
+
+\begin{claim}
+\label[claim]{clm:impl:capped}
+Properties~(a)--(c) of \Cref{clm:impl:cover} hold for the capped cover $\mathcal C^K_t$ and the proved spans of the capped schedule.
+\end{claim}
+
+\begin{proof}
+Below level $\kappa$ the proved spans and their delays are invariant under shifts by multiples of $K$, since such a shift preserves the parity of $u/2^k$ for $k<\kappa$. A span of length at least $K$ inside $(0,s]$ with $s<K+\delta^\star_\kappa$ is not ready at time $s$, so every piece of $\mathcal C_s$ has level less than $\kappa$, and $t-rK<K+\delta^\star_\kappa$ by the choice of $r$. Hence \Cref{clm:impl:cover}, applied to the shifted schedule, gives~(a), where the pieces of level less than $k_0$ are those of $\Presentation{t}$ because $rK$ is a multiple of $b_0$. It also gives~(b) for the pieces after $rK$, except that a ready span of length $K$ might contain one of them. But no span of length $K$ that meets $(rK,t]$ is ready, by the choice of $r$. The spans $(iK,(i+1)K]$ with $i<r$ are ready, and they are maximal since no proved span is longer. For~(c), a span $(iK,(i+1)K]$ ending at $t$ starts at the end of the last ready span of length $K$ at time $t-1$, which is a boundary of $\mathcal C^K_{t-1}$. A span of level less than $\kappa$ ending at $t$ lies after the start of the shifted cover at time $t-1$, and \Cref{clm:impl:cover}(c) for that cover applies.
+\end{proof}
+
+The verifier derives $\mathcal C^K_t$ from $t$, so the argument of the previous paragraph applies without change: only the number of certificates in a publication and the set of installed plans differ. A publication at time $t$ carries about $t/K$ certificates, so the capped schedule trades proof size for memory. The prover never holds a job of more than $K$ steps, and with $b_0=4{,}096$ at most one job is pending at any time.
+
+\subsection{The messages and the equations}
+\label{sec:impl:messages}
+
+\parhead{The field}
+We work over the base field $\Field_p$, where $p\coloneqq 2^{64}-2^{32}+1$, and its extension
+\begin{equation*}
+ \Field\coloneqq\Field_p[Z]/(Z^4-7)\enspace,\qquad q\coloneqq\abs{\Field}=p^4\enspace.
+\end{equation*}
+Here $7$ generates $\Field_p^\times$ and $7^{(p-1)/4}=2^{48}$ has order four, so $Z^4-7$ is irreducible. We represent $\Field$ as the tower $U^2=7$, $Z^2=U$.
+An element of $\Field_p$ is encoded by its representative in $[0,p)$, one word. An element $a_0+a_1Z+a_2Z^2+a_3Z^3$ of $\Field$ is encoded by the words $a_0,a_1,a_2,a_3$ in this order, $32$ bytes. A reader rejects every word of value at least $p$. The trace and the base code have entries in $\Field_p$. All challenges, sumcheck messages and folded polynomials, and the words of all later commitments, lie in $\Field$.
+For a power of two $N$ dividing $2^{32}$ put $\omega_N\coloneqq 7^{(p-1)/N}$, a primitive $N$-th root of unity. In particular $\omega_N^{N/M}=\omega_M$.
+
+\parhead{The step circuit}
+We arithmetize $\StepCircuit$ as a layered quadratic map on rows of $g\coloneqq 2048$ cells. Put $s\coloneqq 6$ and
+\begin{equation*}
+ (W_0,W_1,\ldots,W_6)\coloneqq(2048,\,8192,\,16384,\,16384,\,16384,\,16384,\,2048)\enspace.
+\end{equation*}
+For $1\leq r\leq s$, layer $r$ maps $X\in\Field^{W_{r-1}}$ to $\Phi_r(X)\in\Field^{W_r}$, where
+\begin{equation}
+\label{eq:proto:layer}
+ \Phi_r(X)_i\coloneqq c^{(r)}_i+\sum_{j<W_{r-1}}\big(b^{(r)}_{ij}X_j+d^{(r)}_{ij}X_j^2\big)\enspace.
+\end{equation}
+The biases $c^{(r)}_i$, the linear coefficients $b^{(r)}_{ij}$ and the square coefficients $d^{(r)}_{ij}$ lie in $\Field_p$, and most of them are zero. Write $\Phi\coloneqq\Phi_s\circ\cdots\circ\Phi_1$ for the resulting map from $\Field^g$ to itself. Note that $\sum_{r=1}^s\lg W_{r-1}=80$. The \defemph{description} of the circuit is the list of words consisting of $g$ and $s$ followed, for each layer in order, by its number of outputs and, for each output, its bias, the number of its nonzero coefficients and a pair (index, coefficient) for each of them. The index is $2j$ for $b^{(r)}_{ij}$ and $2j+1$ for $d^{(r)}_{ij}$. The description has $1{,}010{,}140$ words.
+
+\parhead{The rows}
+Cells $0,\ldots,63$ of a row are its \defemph{live} cells. They hold a state as $64$ nibbles, the high nibble of each byte first. Cells $64,\ldots,1903$ hold $184$ \defemph{words} of ten cells each: the message words $W_{16},\ldots,W_{63}$, the new registers $a_1,\ldots,a_{64}$ and then $e_1,\ldots,e_{64}$ of the $64$ rounds, and the output words $H_0,\ldots,H_7$. The remaining $144$ cells are zero padding. A word consists of eight nibble limbs $v_0,\ldots,v_7$, most significant first, a carry $\kappa$ and a dummy $\psi$. Its value is $V\coloneqq\sum_{k<8}16^{7-k}v_k$.
+
+For a row $E\in\Field^g$ and an auxiliary cell $j\geq 64$, the output $\Phi(E)_j$ is compared with the cell $E_j$ of the same row. For a limb $v$ the output is $\sum_{i<4}2^i\mathsf{bit}_i(v)^2$, where $\mathsf{bit}_i$ is the polynomial of degree at most $15$ that gives bit $i$ of $v$ for $v\in\{0,\ldots,15\}$. For a carry it is $\kappa+Z_c(\kappa)$, where the polynomial $Z_c$ vanishes exactly at $0,\ldots,2^c-1$, with $c=2$ for the message words, $c=3$ for the registers and $c=1$ for the output words. For the dummy it is $\psi+\Sigma-V-2^{32}\kappa$. Here $\Sigma$ is the sum of the addends of the word in SHA-256, written in terms of the values of earlier words and the decoded bits $\mathsf{bit}_i(\cdot)$ of the live cells and of earlier words. For instance, the addends of $W_t$ are $\sigma_1(W_{t-2})$, $W_{t-7}$, $\sigma_0(W_{t-15})$ and $W_{t-16}$. The exclusive or and the conjunction of bits $x,x'$ are expressed as $2(x+x')-(x+x')^2$ and $((x+x')^2-(x+x'))/2$. For a padding cell the output is $0$. The live outputs $\Phi(E)_0,\ldots,\Phi(E)_{63}$ copy the limbs of $H_0,\ldots,H_7$ and thus give the next state.
+
+\begin{claim}
+\label[claim]{clm:impl:forcing}
+Let $x\in\{0,\ldots,15\}^{64}$, and let $E\in\Field_p^g$ agree with $x$ on the live cells. If $\Phi(E)_j=E_j$ for every $j\geq 64$, then $(\Phi(E)_0,\ldots,\Phi(E)_{63})$ are the nibbles of $\StepCircuit(\State)$, where $\State$ is the state with nibbles $x$.
+\end{claim}
+
+\noindent
+We sketch the argument. A limb equation holds exactly when $v\in\{0,\ldots,15\}$, and a carry equation exactly when $\kappa\in\{0,\ldots,2^c-1\}$. Take the words in the order $W_{16},\ldots,W_{63}$, then $(a_i,e_i)$ for $i=1,\ldots,64$, then $H_0,\ldots,H_7$, and suppose that all earlier words hold their SHA-256 values. Then the decoded bits are exact bits, and $\Sigma$ evaluates to the integer sum of the addends, which is less than $7\cdot 2^{32}$. Since $V+2^{32}\kappa<2^{35}<p$ as well, the dummy equation gives $V+2^{32}\kappa=\Sigma$ as integers, whatever the value of the dummy. Hence $V$ is the sum modulo $2^{32}$, the SHA-256 value of the word. By induction every word holds its SHA-256 value, and the live outputs copy the limbs of $H_0,\ldots,H_7$.
+
+\parhead{Statements}
+A certificate for $n$ steps proves a statement $(n,x,y)$ with $x,y\in\{0,\ldots,15\}^{64}$, the nibbles of the states at the two ends of its span. The verifier rejects every statement with a coordinate above $15$. Every $32$-byte string has exactly one decoding into nibbles. Write $\bar x,\bar y\in\Field_p^g$ for $x$ and $y$ followed by $g-64$ zeros.
+
+\parhead{The trace of a span}
+For a span of $n$ steps starting at $\State$, the prescribed \defemph{trace} is the table $E\in\Field_p^{n\times g}$ whose row $E_t$, for $0\leq t<n$, is the honest row of the state $\StepCircuit^t(\State)$. Its live cells hold the nibbles of that state. Each word holds the base-$16$ digits of the sum of its addends modulo $2^{32}$, its carry is that sum divided by $2^{32}$ and rounded down, and its dummy is zero. Write $E_{t,j}$ for the entries and $\mathrm{vec}(E)\in\Field_p^{ng}$ for the rows in order, so $\mathrm{vec}(E)[tg+j]=E_{t,j}$. The trace satisfies
+\begin{equation}
+\label{eq:proto:trace}
+\begin{aligned}
+ \Phi(E_t)_j&=E_{t,j}&&(t<n,\ j\geq 64)\enspace,\\
+ \Phi(E_t)_j&=E_{t+1,j}&&(t<n-1,\ j<64)\enspace,\\
+ \Phi(E_{n-1})_j&=y_j\enspace,\quad E_{0,j}=x_j&&(j<64)\enspace.
+\end{aligned}
+\end{equation}
+Conversely, let $E\in\Field_p^{n\times g}$ satisfy \Cref{eq:proto:trace}. Then \Cref{clm:impl:forcing} and induction on $t$ show that $y$ consists of the nibbles of $\StepCircuit^n(\State)$, where $\State$ has nibbles $x$. A certificate argues that such a table exists.
+
+\subsection{The commitment}
+\label{sec:impl:commitment}
+
+\parhead{The interleaved code}
+A plan for $n$ steps fixes a block length $L$, a power of two with $g\leq L\leq ng$, and an expansion $e_0\geq 4$, a power of two. Cut $\mathrm{vec}(E)$ into $H\coloneqq ng/L$ blocks of $L$ consecutive entries, so each block holds $L/g$ consecutive rows, and put
+\begin{equation}
+\label{eq:proto:blocks}
+ P_h(X)\coloneqq\sum_{i<L}\mathrm{vec}(E)[hL+i]\,X^i\quad(0\leq h<H)\enspace.
+\end{equation}
+Put $N_0\coloneqq e_0L$. Position $k\in\{0,\ldots,N_0-1\}$ of the base word is the point $\omega_{N_0}^k$, and it holds the $H$ values $P_h(\omega_{N_0}^k)$ for $h<H$. Thus each block is encoded by the Reed--Solomon code of rate $1/e_0$ on the subgroup of order $N_0$ of $\Field_p^\times$, and each position holds one symbol of the $H$-fold interleaved code. The prover commits to the base word with a single tree $T_0$, whose leaf at position $k$ consists of these $H$ values in block order, $8H$ bytes.
+
+\parhead{Packed trees}
+Every tree of a certificate is a packed tree. A packed tree has an identifier, $N$ positions for a power of two $N\geq 2$, leaves of $f$ bytes, and a number $u$ of positions at which it is opened, with $1\leq u\leq\min\{N,4096\}$. Put $\Delta\coloneqq\max\{1,\lceil\lg u\rceil\}$. The leaf at position $k$ has heap index $N+\mathrm{rev}(k)$, where $\mathrm{rev}$ reverses the $\lg N$ bits of $k$. The children of heap index $j$ are $2j$ and $2j+1$, and the depth of $j$ is $\lfloor\lg j\rfloor$. Every hash input of a node begins with the $56$-byte frame
+\begin{equation*}
+ \langle\mathsf P',\varrho,\mathrm{id},u,N,f,j\rangle\enspace,
+\end{equation*}
+where $\mathsf P'$ is the word whose bytes are the ASCII characters \texttt{SHORT17} followed by the byte $2$, the role $\varrho$ is $6$ for a leaf and $7$ otherwise, and $j$ is the heap index of the node.
+A node at depth $\ell$, $\Delta\leq\ell\leq\lg N$, has a tag of $k_\ell$ bits, the first bits of $\mathsf{SHA256}$ of its hash input, counting the low bits of each byte first. A leaf hashes its frame followed by its $f$ bytes. An internal node at depth $\ell<\lg N$ hashes its frame followed by the tags of its two children. The root has heap index $1$ and hashes its frame followed by the $2^\Delta$ tags at depth $\Delta$, in order; the heap indices $2,\ldots,2^\Delta-1$ do not occur. The root is the full $32$-byte digest. In a hash input a tag of $k$ bits occupies $\lceil k/8\rceil$ bytes, with the unused high bits zero. The tag widths are
+\begin{equation}
+\label{eq:proto:tags}
+ k_\ell\coloneqq\max\{88,\vartheta(s_0+\Delta-\ell)\}\enspace,\qquad
+ \vartheta(a)\coloneqq
+ \begin{cases}
+  132+a &(a\geq 0)\enspace,\\
+  131+a &(-2\leq a\leq -1)\enspace,\\
+  133+2a &(a\leq -3)\enspace,
+ \end{cases}
+\end{equation}
+where $s_0\coloneqq\min\{12,\lceil 166/u\rceil\}$.
+The constant $166$ is part of the format. In the installed trees the widths range from $105$ to $137$ bits, so the floor of $88$ bits never applies.
+
+\parhead{Openings}
+To open a packed tree at positions $k_1,\ldots,k_u$, which the verifier derives from the transcript (\Cref{sec:impl:argument}), the prover sends the $u$ leaves in this order, followed by one string of tags. For each depth $\ell=\lg N,\lg N-1,\ldots,\Delta+1$ in this order, the string contains the tag of the sibling of each opened path at depth $\ell$, in increasing order of heap index. It then contains the tags of the $2^\Delta-u$ nodes at depth $\Delta$ that lie on no opened path, in increasing order. The tags are packed into one contiguous bit string, a tag of $k$ bits taking exactly $k$ bits, with the low bits of each byte first. The string is padded with zero high bits to a whole number of bytes, and nonzero padding is rejected. The sampler of \Cref{sec:impl:argument} gives the $u$ positions distinct ancestors at depth $\Delta$, so no two opened paths meet below the root and the string has exactly $(2^\Delta-u)k_\Delta+u\sum_{\ell=\Delta+1}^{\lg N}k_\ell$ bits. The verifier hashes each leaf, recomputes each path and compares the root.
+
+\subsection{From the circuit to one linear equation}
+\label{sec:impl:layers}
+
+We reduce the statement to one linear equation on $\mathrm{vec}(E)$ by a sumcheck \cite{LundFKN92} through the layers of $\Phi$, from the outputs to the inputs, as in \cite{GoldwasserKR08}. The only commitment is that to the trace, which precedes every challenge.
+
+For a vector $z=(z_0,z_1,\ldots)$ and an index $j$ with bits $j_0,j_1,\ldots$, low bits first, put $\chi_z(j)\coloneqq\prod_\ell z_\ell^{j_\ell}(1-z_\ell)^{1-j_\ell}$, with $0^0=1$, and write $\tilde X$ for the multilinear extension of an array $X$ with respect to these weights. After the root of $T_0$ the verifier samples $\alpha,\rho\gets\Field$. For $w\in\Field^g$ put
+\begin{equation*}
+ A(w)\coloneqq\sum_{j<64}\alpha^jw_j\enspace,\qquad\bar A(w)\coloneqq\sum_{64\leq j<g}\alpha^jw_j\enspace,
+\end{equation*}
+and $A(x)\coloneqq A(\bar x)$ for a live state $x$.
+
+\parhead{Projected coefficients}
+For a weight vector $o\in\Field^{W_r}$ on the outputs of layer $r$ put
+\begin{equation}
+\label{eq:proto:proj}
+ \hat c_r(o)\coloneqq\sum_io_ic^{(r)}_i\enspace,\qquad
+ \hat b_r(o)_j\coloneqq\sum_io_ib^{(r)}_{ij}\enspace,\qquad
+ \hat d_r(o)_j\coloneqq\sum_io_id^{(r)}_{ij}\quad(j<W_{r-1})\enspace.
+\end{equation}
+Then $\sum_io_i\Phi_r(X)_i=\hat c_r(o)+\sum_jX_j\big(\hat b_r(o)_j+\hat d_r(o)_jX_j\big)$ for every $X$.
+
+\parhead{The top claim}
+For a table $E$ put $X^{(0)}_t\coloneqq E_t$ and $X^{(r)}_t\coloneqq\Phi_r(X^{(r-1)}_t)$. Let $o^{(s)}\coloneqq(\alpha^i)_{i<g}$ and $S_n\coloneqq\sum_{t<n}\rho^t$. The prover sends
+\begin{equation}
+\label{eq:proto:top}
+ m\coloneqq\sum_{t<n}\rho^t\big(\langle o^{(s)},X^{(s)}_t\rangle-\hat c_s(o^{(s)})\big)\enspace.
+\end{equation}
+On the prescribed trace \Cref{eq:proto:trace} gives $m=\sum_{t<n}\rho^t\big(A(E_{t+1})+\bar A(E_t)\big)-\hat c_s(o^{(s)})S_n$, where $A(E_n)$ stands for $A(y)$, and the prover computes $m$ in this way.
+
+\parhead{Reduction through one layer}
+The layers are processed for $r=s,s-1,\ldots,1$. At layer $r$ there is a weight $o^{(r)}\in\Field^{W_r}$ on its outputs, a time weight $w^{(r)}(t)=\prod_{\ell<\lg n}w^{(r)}_\ell(t_\ell)$ that is a product over the bits $t_\ell$ of $t$, and a target $a_r$. Write $\hat b\coloneqq\hat b_r(o^{(r)})$, $\hat d\coloneqq\hat d_r(o^{(r)})$ and $Y_{t,j}\coloneqq\hat b_j+\hat d_jX^{(r-1)}_{t,j}$. The claim is
+\begin{equation}
+\label{eq:proto:layer-claim}
+ \sum_{t<n}w^{(r)}(t)\sum_{j<W_{r-1}}X^{(r-1)}_{t,j}Y_{t,j}=a_r\enspace.
+\end{equation}
+At the top $w^{(s)}_\ell(0)=1$ and $w^{(s)}_\ell(1)=\rho^{2^\ell}$, so $w^{(s)}(t)=\rho^t$, and $a_s\coloneqq m$.
+The prover folds the two arrays $X^{(r-1)}$ and $Y$ separately by multilinear interpolation, first in the $\lg W_{r-1}$ bits of $j$ and then in the $\lg n$ bits of $t$, low bits first. In a round on a bit of $j$ the round polynomial $p$ is the sum, with the weights $w^{(r)}(t)$, of the products of the two folded arrays as functions of the current bit, so $p$ has degree two and $p(0)+p(1)$ is the current target. The prover sends $p(0)$ and the quadratic coefficient of $p$. In a round on bit $\ell$ of $t$ the round polynomial omits the weights of this bit and of the earlier bits of $t$, so that $w^{(r)}_\ell(0)p(0)+w^{(r)}_\ell(1)p(1)$ is the current target. At the top the prover sends $p(1)$ and the quadratic coefficient, and below it sends $p(1)-p(0)$ and the quadratic coefficient. In every round the verifier recovers $p$ from the target and the two elements, samples a challenge and replaces the target by the value of $p$ at the challenge.
+Let $z_r\in\Field^{\lg W_{r-1}}$ and $\tau_r\in\Field^{\lg n}$ be the challenges of the rounds on $j$ and on $t$, and let $a'_r$ be the final target. The prover sends $u_r\coloneqq\tilde X^{(r-1)}(\tau_r,z_r)$. If $u_r\neq 0$, put
+\begin{equation}
+\label{eq:proto:value}
+ v_r\coloneqq a'_r/u_r-\sum_j\chi_{z_r}(j)\hat b_j\enspace,
+\end{equation}
+whose prescribed value is $\sum_{t,j}\chi_{\tau_r}(t)\chi_{z_r}(j)\hat d_jX^{(r-1)}_{t,j}$. If $u_r=0$, the verifier requires $a'_r=0$ and puts $v_r\coloneqq 0$.
+The verifier samples $\eta_r\gets\Field$, and we write $\zeta\coloneqq\eta_1$. Put $\eta'_r\coloneqq\eta_r$ if $u_r\neq 0$ and $\eta'_r\coloneqq 0$ otherwise. The new claim is
+\begin{equation}
+\label{eq:proto:next}
+ \sum_{t<n}\chi_{\tau_r}(t)\sum_{j<W_{r-1}}o^{(r-1)}_jX^{(r-1)}_{t,j}=h_{r-1}\enspace,\qquad
+ h_{r-1}\coloneqq u_r+\eta'_rv_r\enspace,\quad o^{(r-1)}_j\coloneqq\chi_{z_r}(j)\big(1+\eta'_r\hat d_j\big)\enspace.
+\end{equation}
+For $r>1$ this is a claim on the outputs of layer $r-1$ with time weight $w^{(r-1)}\coloneqq\chi_{\tau_r}$, so $w^{(r-1)}_\ell(0)=1-\tau_{r,\ell}$ and $w^{(r-1)}_\ell(1)=\tau_{r,\ell}$. Since $\sum_t\chi_{\tau_r}(t)=1$, it is \Cref{eq:proto:layer-claim} for layer $r-1$ with
+\begin{equation*}
+ a_{r-1}\coloneqq h_{r-1}-\hat c_{r-1}(o^{(r-1)})\enspace.
+\end{equation*}
+No message is needed for this step. In all, the prover sends $1+\sum_{r=1}^s(2\lg W_{r-1}+2\lg n+1)=167+12\lg n$ elements of $\Field$ in the reduction.
+
+\parhead{The claims on the trace}
+For $r=1$ we have $X^{(0)}=E$, and \Cref{eq:proto:next} is the \defemph{input claim}
+\begin{equation}
+\label{eq:proto:input}
+ \sum_{t<n}\sum_{j<g}\chi_{\tau_1}(t)\chi_{z_1}(j)\big(1+\zeta'\hat d_{1,j}\big)E_{t,j}=u_1+\zeta'v_1\enspace,
+\end{equation}
+where $\zeta'\coloneqq\eta'_1$ and $\hat d_1\coloneqq\hat d_1(o^{(1)})$. It combines the claims on $u_1$ and $v_1$ with the weights $1$ and $\zeta'$, where $\zeta'=\zeta$ unless $u_1=0$.
+The top claim is tied to the trace by the \defemph{shift claim}
+\begin{equation}
+\label{eq:proto:shift}
+ \sum_{t<n}\rho^t\big(A(E_t)+\rho\bar A(E_t)\big)=A(x)+\rho\big(m+\hat c_s(o^{(s)})S_n\big)-\rho^nA(y)\enspace.
+\end{equation}
+It compares the live outputs of each row with the live cells of the next row, and the auxiliary outputs of each row with the cells of the same row. Its constant coefficient in $\rho$ anchors the live cells of the first row to $x$, and the term $\rho^nA(y)$ anchors the live outputs of the last row to $y$. There are no other anchors.
+The verifier combines \Cref{eq:proto:input,eq:proto:shift} with the weights $1$ and $\zeta^2$ into the single claim
+\begin{equation}
+\label{eq:proto:linear}
+ \langle\Lambda,\mathrm{vec}(E)\rangle=c\enspace,
+\end{equation}
+where
+\begin{align*}
+ \Lambda[tg+j]&\coloneqq\chi_{\tau_1}(t)\,o^{(0)}_j+\zeta^2\rho^t\alpha^j\cdot
+ \begin{cases}
+  1&(j<64)\enspace,\\
+  \rho&(j\geq 64)\enspace,
+ \end{cases}\\
+ c&\coloneqq u_1+\zeta'v_1+\zeta^2\big(A(x)+\rho(m+\hat c_s(o^{(s)})S_n)-\rho^nA(y)\big)\enspace.
+\end{align*}
+On the prescribed trace every round polynomial has the stated values at $0$ and $1$, each $v_r$ has its prescribed value, and \Cref{eq:proto:shift} follows from \Cref{eq:proto:trace} and the computation of $m$. Thus every claim holds for every choice of the challenges.
+
+\parhead{The final residual check}
+The verifier does not evaluate the circuit while it reads the proof. Each round maps the target affinely, so the verifier records the final target $a'_r$ of layer $r$ as an affine function of $a_r$, whose two coefficients it computes from the messages and challenges alone, together with $u_r$. After it has read and authenticated the opening of \Cref{sec:impl:opening}, it computes for $r=s,\ldots,1$ in order the projections of $o^{(r)}$ in \Cref{eq:proto:proj}, the targets $a_r$ and $a'_r$, the value $v_r$ and the weight $o^{(r-1)}$, by one pass over the coefficients of each layer. It accepts only if $a'_r=0$ for every $r$ with $u_r=0$ and \Cref{eq:proto:terminal-check}, the final equation of the opening, holds. Together with the checks of encodings, proofs of work and authentication paths, these $s+1$ equations are all the checks of the reduction and the opening, and none of them is replaced by a random combination.
+
+\subsection{Opening a linear combination of the committed rows}
+\label{sec:impl:opening}
+
+The verifier now wants to check \Cref{eq:proto:linear} against the root of $T_0$. We combine pairs of blocks by a sumcheck. Here $Q(0)+Q(1)$ gives the target, whereas in Equation~(22) of the paper the linear coefficient of $Q$ gives the target. We then fold with changes of domain and out-of-domain samples, in the style of FRI \cite{BenSassonBHR18} and WHIR \cite{ArnonCFY24}. The plan fixes the number $u_0$ of queries of $T_0$ and a number $S\geq 1$ of \defemph{switches}. For $1\leq i\leq S$ it fixes an expansion $e_i\geq 4$, a radix $r_i$ and a number $u_i$ of queries, where $e_i$ and $r_i$ are powers of two, with $r_i\in\{8,16\}$ in the installed plans. Put $L_0\coloneqq L$, $L_i\coloneqq L_{i-1}/r_i$ and $N_i\coloneqq e_iL_i$ for $1\leq i\leq S$.
+
+\parhead{Block rounds}
+Write $\Lambda_h\in\Field^L$ for the $h$-th block of $\Lambda$, and identify $P_h$ with its coefficient vector, so that \Cref{eq:proto:linear} reads $\sum_{h<H}\langle\Lambda_h,P_h\rangle=c$. The parties run a sumcheck of degree two over the $\lg H$ bits of the block index, low bits first, keeping the coefficient index as a summed index. In a round with current blocks $P_h$, weights $\Lambda_h$ and target $c$, the prover sends the constant and the quadratic coefficient of
+\begin{equation}
+\label{eq:proto:block-round}
+ Q(Z)\coloneqq\sum_h\big\langle\Lambda_{2h}+Z(\Lambda_{2h+1}-\Lambda_{2h}),\,P_{2h}+Z(P_{2h+1}-P_{2h})\big\rangle\enspace,
+\end{equation}
+whose values at $0$ and $1$ add up to $c$. The verifier samples a challenge $\gamma$ after a proof of work (\Cref{sec:impl:argument}) and replaces $c$ by $Q(\gamma)$. Both parties replace each pair of blocks and each pair of weights by its interpolation at $\gamma$.
+After all rounds, with $\gamma=(\gamma_1,\ldots,\gamma_{\lg H})$, the claim is
+\begin{equation}
+\label{eq:proto:mixed}
+ \langle\lambda_0,f_0\rangle=c_0\enspace,\qquad f_0\coloneqq\sum_{h<H}\chi_\gamma(h)P_h\enspace,\quad\lambda_0\coloneqq\sum_{h<H}\chi_\gamma(h)\Lambda_h\enspace.
+\end{equation}
+The prover sends no commitment in these rounds. The value of $f_0$ at a position of $T_0$ is the same combination of the $H$ values in its leaf.
+
+\parhead{Domain switches}
+For $i=1,\ldots,S$ the claim before switch $i$ is $\langle\lambda_{i-1},f_{i-1}\rangle=c_{i-1}$ with $f_{i-1},\lambda_{i-1}\in\Field^{L_{i-1}}$. The tree $T_{i-1}$ determines values of $f_{i-1}$ at the points $\omega_{N_{i-1}}^k$, $k<N_{i-1}$: for $i=1$ by the combination above, and for $i\geq 2$ by the fold below. Switch $i$ consists of the following steps.
+\begin{enumerate}[label=(\arabic*),noitemsep]
+ \item The prover commits to $f_{i-1}$ on the subgroup of order $e_iL_{i-1}$, at rate $1/e_i$, by a packed tree $T_i$ with $N_i$ positions. The leaf at position $k$ holds the values of $f_{i-1}$ on the fiber $\{Y:Y^{r_i}=\omega_{N_i}^k\}$, namely $f_{i-1}(\omega_{e_iL_{i-1}}^k\omega_{r_i}^\iota)$ for $\iota=0,\ldots,r_i-1$, in $32r_i$ bytes.
+ \item The verifier samples an out-of-domain point $a_i\gets\Field$. The prover sends $\hat y_i\coloneqq f_{i-1}(a_i)$.
+ \item After a proof of work the verifier samples $u_{i-1}$ distinct positions $k_1,\ldots,k_{u_{i-1}}$ of $T_{i-1}$, and the prover opens $T_{i-1}$ at them. The verifier authenticates the leaves and computes the value $\upsilon_j$ of $f_{i-1}$ at $x_j\coloneqq\omega_{N_{i-1}}^{k_j}$. For $i=1$, $\upsilon_j$ is the combination of the $H$ values in the leaf. For $i\geq 2$, $\upsilon_j$ is the value at $\beta_{i-1}$ of the polynomial of degree less than $r_{i-1}$ that interpolates the leaf on its fiber.
+ \item The vector $(\upsilon_j)_j$ is bound into the transcript but not sent, and the verifier samples $\xi_i\gets\Field$. Put
+ \begin{equation*}
+  \lambda'\coloneqq\lambda_{i-1}+\xi_i\big(a_i^l\big)_{l<L_{i-1}}+\sum_{j=1}^{u_{i-1}}\xi_i^{j+1}\big(x_j^l\big)_{l<L_{i-1}}\enspace,\qquad
+  c'\coloneqq c_{i-1}+\xi_i\hat y_i+\sum_{j=1}^{u_{i-1}}\xi_i^{j+1}\upsilon_j\enspace.
+ \end{equation*}
+ \item The prover sends the $2r_i-2$ coefficients of
+ \begin{equation*}
+  Q_i(Z)\coloneqq\sum_{l<L_i}\Big(\sum_{\iota<r_i}Z^{r_i-1-\iota}\lambda'[r_il+\iota]\Big)\Big(\sum_{\iota<r_i}Z^\iota f_{i-1}[r_il+\iota]\Big)
+ \end{equation*}
+ other than the coefficient of $Z^{r_i-1}$, which the verifier sets to $c'$.
+ \item After a proof of work the verifier samples $\beta_i\gets\Field$, and the parties put
+ \begin{equation*}
+  f_i[l]\coloneqq\sum_{\iota<r_i}\beta_i^\iota f_{i-1}[r_il+\iota]\enspace,\qquad
+  \lambda_i[l]\coloneqq\sum_{\iota<r_i}\beta_i^{r_i-1-\iota}\lambda'[r_il+\iota]\enspace,\qquad
+  c_i\coloneqq Q_i(\beta_i)\enspace.
+ \end{equation*}
+\end{enumerate}
+The coefficient of $Z^{r_i-1}$ in $Q_i$ is $\langle\lambda',f_{i-1}\rangle$, and $\langle\lambda_i,f_i\rangle=Q_i(\beta_i)$. Writing $f_{i-1}(Y)=\sum_{\iota<r_i}Y^\iota g_\iota(Y^{r_i})$ we have $f_i=\sum_\iota\beta_i^\iota g_\iota$. Hence the value of $f_i$ at $\omega_{N_i}^k$ is the value at $\beta_i$ of the interpolant of the leaf of $T_i$ at position $k$. This is how step~(3) of the next switch and the final test read $T_i$. In particular each tree is opened exactly once.
+
+\parhead{The final test}
+After the last switch the prover sends the $L_S$ coefficients of $F\coloneqq f_S$. After a proof of work the verifier samples $u_S$ positions of $T_S$, and the prover opens $T_S$ at them. For a leaf with values $w_0,\ldots,w_{r_S-1}$ on its fiber, the prover sends only the differences $w_\iota-w_0$ for $\iota\geq 1$. For each position $k_j$ the verifier computes $F(\omega_{N_S}^{k_j})$, restores $w_0$ as the unique value for which the interpolant of the leaf at $\beta_S$ equals $F(\omega_{N_S}^{k_j})$, and authenticates the restored leaf. Finally it checks the carried claim
+\begin{equation}
+\label{eq:proto:terminal-check}
+ \langle\lambda_S,F\rangle=c_S
+\end{equation}
+as part of the final residual check of \Cref{sec:impl:layers}, since $\lambda_S$ depends on $o^{(0)}$ through $\Lambda$.
+
+\parhead{What the verifier computes}
+The verifier derives every challenge and every position from the transcript, and checks every proof of work and every authentication path. It recomputes the values $\upsilon_j$ from the authenticated leaves and the values of $F$ at the final positions. The initial target $c$ depends on the circuit through $v_1$ and $\hat c_s(o^{(s)})$, so the verifier carries the targets $c_0,\ldots,c_S$ as affine functions of $c$, computed from the messages and challenges, and the final residual check supplies $c$. It never forms the vectors $\lambda_i$. To evaluate $\langle\lambda_S,F\rangle$ it uses two facts. First, each of the two terms of $\Lambda$ is a product of factors that depend on the bits of the block index, of the row index within a block and of the cell index. Second, a multiple of $(a^l)_l$ inserted in step~(4) becomes, after a fold with radix $r$ and challenge $\beta$, the same multiple of $\prod_{l'<\lg r}\big(\beta^{2^{l'}}+a^{2^{l'}}\big)\cdot\big((a^r)^l\big)_l$. Apart from hashing, this takes $O(H+g)$ operations and $O(L_S)$ operations for each of the $S+u_0+\cdots+u_S$ points at which it evaluates $F$.
+
+\subsection{The non-interactive argument}
+\label{sec:impl:argument}
+
+We obtain the challenges by the Fiat--Shamir transformation \cite{FiatS86} with a chained seed, and we add proof of work before some of them.
+
+\parhead{Frames}
+Let $\mathsf P$ be the word whose bytes are the ASCII characters \texttt{SHORT17} followed by the byte $1$, and $\mathsf P'$ as in \Cref{sec:impl:commitment}. Apart from tree nodes, a certificate uses three kinds of oracle inputs. For a byte string $d$, a tag $\tau$ and a $32$-byte seed $\mathfrak s$ they are the initializer $\langle\mathsf P,1,\abs{d}\rangle\concat d$, the binding $\langle\mathsf P,2,\tau,\abs{d}\rangle\concat\mathfrak s\concat d$, and the expansion cell $\langle\mathsf P,\varrho,\ell,\iota\rangle\concat\mathfrak s$ with role $\varrho\in\{3,5\}$, lane $\ell$ and index $\iota$. The transcript is a chain of seeds. It starts with the seed $\mathfrak s_0$, the answer to the initializer of the statement. When the prover sends a message $d$ with tag $\tau$, the current seed $\mathfrak s$ is replaced by the answer to the binding of $d$. Challenges are read from expansion cells of the current seed, which leaves the seed unchanged. Every message except the openings of trees is bound in this way before every challenge that may depend on it. An opening is authenticated against a root bound earlier, and the values $\upsilon_j$ that it determines are bound before $\xi_i$ is drawn. The final state $\mathrm{enc}(\State')$ is bound through $\mathfrak s_0$.
+Every oracle input has at least $64$ bytes and begins with $\mathsf P$ or $\mathsf P'$, while every input of $\StepCircuit$ is a $32$-byte state. The inputs of the oracle and of the step function are therefore disjoint.
+
+\parhead{Challenges}
+A field challenge on lane $\ell$ reads the cells $\ROInstance(\langle\mathsf P,3,\ell,0\rangle\concat\mathfrak s)$ and $\ROInstance(\langle\mathsf P,3,\ell,1\rangle\concat\mathfrak s)$. It forms the $512$-bit integer whose low half is the first cell and whose high half is the second, each read in little-endian order, and returns the element of $\Field$ whose coefficients are the four lowest digits of this integer in base $p$. This reduces the integer modulo $p^4$. Every challenge uses lane $0$, except that $\rho$ uses lane $1$ of the seed from which $\alpha$ is drawn. For uniform cells, each element of $\Field$ has probability at most
+\begin{equation*}
+ \mu\coloneqq\lceil 2^{512}/p^4\rceil\,2^{-512}\enspace.
+\end{equation*}
+To sample $u\geq 2$ positions of a tree with $N$ positions, put $\Delta\coloneqq\lceil\lg u\rceil$ and $w\coloneqq N/2^\Delta$, and read the cell $\mathfrak c_\iota\coloneqq\ROInstance(\langle\mathsf P,5,u,\iota\rangle\concat\mathfrak s)$ as a little-endian integer, for $\iota<u$. For $\iota<2^{\Delta-1}$ the position is
+\begin{equation*}
+ k_\iota\coloneqq\mathrm{rev}_\Delta\big(2\iota+(\mathfrak c_\iota\bmod 2)\big)+2^\Delta\big\lfloor(\mathfrak c_\iota\bmod 2w)/2\big\rfloor\enspace,
+\end{equation*}
+where $\mathrm{rev}_\Delta$ reverses $\Delta$ bits. Keep a list $R$ of parents, initially $(0,1,\ldots,2^{\Delta-1}-1)$. For $2^{\Delta-1}\leq\iota<u$ write $\mathfrak c_\iota\bmod\abs{R}w=\pi w+\pi'$ with $0\leq\pi'<w$, let $\varpi\coloneqq R[\pi]$, remove $\varpi$ from $R$ by moving the last entry of $R$ into its place, and put $k_\iota\coloneqq\big((k_\varpi\bmod 2^\Delta)\oplus 2^{\Delta-1}\big)+2^\Delta\pi'$, where $\oplus$ is the bitwise exclusive or. Thus the first $2^{\Delta-1}$ draws select one child of each parent at depth $\Delta-1$, and the others select the remaining child of distinct parents. The positions have distinct residues modulo $2^\Delta$, so they cannot repeat, and their leaves have distinct ancestors at depth $\Delta$. The verifier checks this structure again when it authenticates.
+
+\parhead{Proof of work}
+Before each block challenge, each fold challenge $\beta_i$ and each draw of positions, the prover appends an $8$-byte nonce $\nu$ and binds it with the reserved tag $\mathsf T_\epsilon\coloneqq\mathtt{0x5347000000000000}+\epsilon$, where $\epsilon$ is $0$ before a block challenge, $1$ before a fold challenge and $2$ before positions. The new seed is thus $\mathfrak s'=\ROInstance(\langle\mathsf P,2,\mathsf T_\epsilon,8\rangle\concat\mathfrak s\concat\nu)$. The verifier rejects unless the first $z\coloneqq 20$ bits of $\mathfrak s'$ are zero, reading the most significant bit of the first byte first. The challenge is then read from expansion cells of $\mathfrak s'$, never from $\mathfrak s'$ itself. Since $\mathfrak s$ chains the whole transcript, the work for a nonce is bound to the entire prefix through the preceding message. The honest prover returns the smallest valid nonce, read as a little-endian integer, below $2^{z+8}$, and fails if there is none. The verifier accepts any nonce that passes the test. There are $\lg H+2S+1$ such points in a certificate. The out-of-domain points $a_i$, the scalars $\xi_i$, $\alpha$, $\rho$ and all challenges of the layer reduction are drawn without proof of work.
+
+\parhead{The certificate}
+A certificate for $n$ steps is the following byte string. Put $\tau_{i,\phi}\coloneqq 1000+5(i-1)+\phi$. The tree $T_0$ has identifier $1$ and $T_i$, for $i\geq 1$, has identifier $999+i$.
+\begin{enumerate}[label=(\arabic*),noitemsep]
+ \item The encoding $\mathrm{enc}(\State')$ of the final state, $32$ bytes, with nibbles $y$.
+ \item The root of $T_0$, bound with tag $1$.
+ \item The top value $m$ (tag $210$). Then for each layer $r=s,\ldots,1$: the $\lg W_{r-1}$ wire messages of two elements (tag $211$), the $\lg n$ time messages of two elements (tag $212$), and $u_r$ (tag $213$).
+ \item For each block round, two elements (tag $105$) and a nonce of kind $0$.
+ \item For each switch $i=1,\ldots,S$: the root of $T_i$ (tag $\tau_{i,0}$); $\hat y_i$ (tag $\tau_{i,1}$); a nonce of kind $2$; the opening of $T_{i-1}$; the $2r_i-2$ coefficients of $Q_i$ (tag $\tau_{i,3}$); and a nonce of kind $1$. The values $(\upsilon_j)_j$ are bound with tag $\tau_{i,2}$ before $\xi_i$ is drawn.
+ \item The coefficients of $F$ (tag $\tau_{S+1,4}$) and a nonce of kind $2$.
+ \item The opening of $T_S$, with the leaves given by their differences.
+\end{enumerate}
+Nothing else is sent. In particular the certificate contains no challenge, position, header or initial state, and a verifier rejects trailing bytes. Its length is
+\begin{equation}
+\label{eq:proto:length}
+\begin{split}
+ \ell(n)={}&64+32(167+12\lg n)+72\lg H+\sum_{i=1}^S\big(80+64(r_i-1)+u_{i-1}f_{i-1}+\abs{\mathrm{path}_{i-1}}\big)\\
+ &+32L_S+8+32(r_S-1)u_S+\abs{\mathrm{path}_S}\enspace,
+\end{split}
+\end{equation}
+where $f_0\coloneqq 8H$ and $f_i\coloneqq 32r_i$ are the leaf lengths and $\abs{\mathrm{path}_i}$ is the length of the string of tags of $T_i$.
+
+\parhead{The statement}
+The verifier of a certificate for $n$ steps computes the initial seed
+\begin{equation}
+\label{eq:proto:seed}
+ \mathfrak s_0\coloneqq\ROInstance\big(\langle\mathsf P,1,8\abs{\mathrm{hdr}}+16g\rangle\concat\mathrm{hdr}\concat\bar x\concat\bar y\big)\enspace,
+\end{equation}
+where $\bar x$ and $\bar y$ are written as $g$ words each, and the header $\mathrm{hdr}$ consists of $\abs{\mathrm{hdr}}$ words, namely
+\begin{equation*}
+ \mathtt{0x4355545100000005},\,n,\,L,\,e_0,\,u_0,\,n,\,S,\,\abs{\mathrm{desc}},\,1,\,e_1,r_1,u_1,\ldots,e_S,r_S,u_S,\,64,\,z,\,16
+\end{equation*}
+followed by the description $\mathrm{desc}$ of the circuit. Here $64$ is the number of live cells, $z=20$, and $16$ is the size of the alphabet of the live cells. Thus $\mathfrak s_0$ binds the span length, all parameters of the plan, the circuit, $z$, the alphabet and both endpoints. The verifier takes the plan and the circuit from its installation, never from the proof. The position of the span, the length $\NumStep$ and the index of the publication are not bound. They only select the statements that the verifier checks, and the claim $\StepCircuit^n(\State)=\State'$ does not depend on the position of the span.
+
+\parhead{Verification of a certificate}
+Given $(n,x,y,\SpanProof)$ the verifier rejects unless $x,y\in\{0,\ldots,15\}^{64}$ and $\abs{\SpanProof}=\ell(n)$. It checks that $\SpanProof$ begins with the encoding of $y$ and computes $\mathfrak s_0$. It then reads the certificate in order, recomputing every seed, challenge and position, and checking every proof of work, every field encoding and every authentication path as it goes. It checks that no bytes remain and finally performs the residual check of \Cref{sec:impl:layers}. It rejects at the first failure.
+
+\subsection{Parameters}
+\label{sec:impl:parameters}
+
+For each $\NumStep$ the verifier installs one plan for each certificate length $b_0,2b_0,4b_0,\ldots$ up to $\NumStep$, or up to $K$ under a cap $K$. \Cref{tab:impl:plans} lists the plans and \Cref{tab:impl:configs} the configurations. For $\NumStep=16{,}384$ only the plans for $4{,}096$ and $8{,}192$ steps occur in publications. The plan for $16{,}384$ steps is installed, and its job is started, but that span would become ready only at time $24{,}576$. For $\NumStep=1{,}284$ the plans for $64$ to $512$ steps occur. The plan for $1{,}024$ steps is installed and its job runs, but its certificate is never published. The plans for $4{,}096$ and $8{,}192$ steps came from a search over a grid of parameters, under a cap of $4$~GiB on the arrays of the trees, that minimized the length of the certificate. The plans for $2{,}048$ and for $32{,}768$ to $262{,}144$ steps came from the same search, under a cap of $4$~GiB per $8{,}192$ steps, restricted to trees with $11\leq m_i\leq 152$, $D_i\leq 460$, $N_i\leq 2^{23}$ and $h_i\in\{1,7,15\}$ whose block or fold term in \Cref{tab:impl:losses} is at most $2^{82}\mu$. The bounds on $m_i$ only limit the search: \Cref{sec:impl:soundness} applies \cite[Lemma~9.3]{BordageCGM25}, which needs only an integer $m_i\geq 3$, and every installed tree has $11\leq m_i\leq 152$.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrlrrrr@{}}
+\toprule
+$n$ & $L$ & $e_0$ & $H$ & $u_0$ & $(e_i,r_i,u_i)$, $1\leq i\leq S$ & $L_S$ & $k_\ell$ & Nonces & $\ell(n)$\\
+\midrule
+\multicolumn{10}{@{}l}{Plans of block length $2^{14}$, for $\NumStep=1{,}284$ ($b_0=64$), $2^{10}$ ($b_0=256$) and $2^{12}$}\\
+$64$ & $2^{14}$ & $4$ & $8$ & $176$ & $(16,8,88)$, $(16,8,88)$ & $256$ & $119$--$134$ & $8$ & $113{,}871$\\
+$128$ & $2^{14}$ & $4$ & $16$ & $176$ & $(16,8,88)$, $(16,8,88)$ & $256$ & $119$--$134$ & $9$ & $125{,}591$\\
+$256$ & $2^{14}$ & $4$ & $32$ & $176$ & $(16,8,88)$, $(16,8,88)$ & $256$ & $119$--$134$ & $10$ & $148{,}575$\\
+$512$ & $2^{14}$ & $4$ & $64$ & $176$ & $(16,8,88)$, $(16,8,88)$ & $256$ & $119$--$134$ & $11$ & $194{,}087$\\
+$1{,}024$ & $2^{14}$ & $4$ & $128$ & $176$ & $(16,8,88)$, $(16,8,88)$ & $256$ & $119$--$134$ & $12$ & $284{,}655$\\
+\midrule
+\multicolumn{10}{@{}l}{Plans for $\NumStep=2^{12}$ ($b_0=1{,}024$) and $\NumStep\geq 2^{14}$ ($b_0=4{,}096$)}\\
+$2{,}048^s$ & $2^{18}$ & $32$ & $16$ & $72$ & $(128,8,51)$, $(512,8,40)$, $(512,8,39)$ & $512$ & $107$--$137$ & $11$ & $118{,}205$\\
+$4{,}096^s$ & $2^{18}$ & $32$ & $32$ & $72$ & $(128,8,51)$, $(256,8,44)$, $(512,8,39)$ & $512$ & $107$--$137$ & $12$ & $129{,}027$\\
+$8{,}192^s$ & $2^{19}$ & $16$ & $32$ & $90$ & $(64,16,59)$, $(512,8,40)$, $(512,8,39)$ & $512$ & $105$--$137$ & $12$ & $155{,}116$\\
+$16{,}384$ & $2^{19}$ & $4$ & $64$ & $179$ & $(16,8,89)$, $(64,8,59)$, $(256,16,44)$ & $512$ & $109$--$136$ & $13$ & $255{,}292$\\
+$32{,}768^s$ & $2^{20}$ & $8$ & $64$ & $120$ & $(64,8,60)$, $(256,16,45)$, $(512,16,39)$ & $512$ & $105$--$137$ & $13$ & $212{,}241$\\
+$65{,}536^s$ & $2^{21}$ & $4$ & $64$ & $182$ & $(64,16,60)$, $(256,16,45)$, $(512,16,39)$ & $512$ & $105$--$137$ & $13$ & $273{,}161$\\
+$131{,}072^s$ & $2^{21}$ & $4$ & $128$ & $183$ & $(64,16,60)$, $(256,16,45)$, $(512,16,39)$ & $512$ & $105$--$137$ & $14$ & $368{,}031$\\
+$262{,}144^{s\dagger}$ & $2^{21}$ & $4$ & $256$ & $184$ & $(64,16,60)$, $(256,16,45)$, $(512,16,39)$ & $512$ & $105$--$137$ & $15$ & $558{,}133$\\
+\bottomrule
+\end{tabular}
+\caption{The installed plans. A span has $n$ steps. The base code has block length $L$, expansion $e_0$ and $H=ng/L$ blocks, and $T_0$ is opened at $u_0$ positions. Switch $i$ has expansion $e_i$ and radix $r_i$, and $T_i$ is opened at $u_i$ positions. The final polynomial has $L_S$ coefficients. The column $k_\ell$ gives the range of the tag widths over all trees of the plan, and ``Nonces'' the number $\lg H+2S+1$ of proofs of work. The last column is the length of a certificate in bytes. $^s$From the search. $^\dagger$Installed but never published.}
+\label{tab:impl:plans}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rrrlrrrr@{\hspace{12pt}}r@{}}
+\toprule
+$\NumStep$ & $K$ & $b_0$ & Final publication & Bytes & $v$ & Submissions & $-\lg\nu$ & Level\\
+\midrule
+$1{,}284$ & -- & $64$ & $512+512+128+64$ & $627{,}668$ & $14{,}834$ & $289{,}534$ & $194.0089$ & $128.1295$\\
+$2^{10}$ & -- & $256$ & $512+256$ & $342{,}694$ & $7{,}450$ & $576{,}504$ & $194.0089$ & $128.1295$\\
+$2^{12}$ & -- & $1{,}024$ & $2{,}048+1{,}024$ & $402{,}892$ & $7{,}719$ & $556{,}413$ & $194.0089$ & $128.1295$\\
+$2^{14}$ & -- & $4{,}096$ & $8{,}192+4{,}096$ & $284{,}175$ & $8{,}417$ & $510{,}271$ & $194.0466$ & $128.1465$\\
+$2^{14}$ & $8{,}192$ & $4{,}096$ & $8{,}192+4{,}096$ & $284{,}175$ & $8{,}417$ & $510{,}271$ & $194.0466$ & $128.1465$\\
+$2^{14}$ & $4{,}096$ & $4{,}096$ & $3\times 4{,}096$ & $387{,}113$ & $12{,}021$ & $357{,}287$ & $194.0466$ & $128.1465$\\
+$2^{16}$ & -- & $4{,}096$ & $32{,}768+\cdots+4{,}096$ & $751{,}708$ & $19{,}689$ & $218{,}139$ & $194.0131$ & $128.1314$\\
+$2^{16}$ & $8{,}192$ & $4{,}096$ & $7\times 8{,}192+4{,}096$ & $1{,}214{,}871$ & $34{,}877$ & $123{,}145$ & $194.0466$ & $128.1465$\\
+$2^{16}$ & $4{,}096$ & $4{,}096$ & $15\times 4{,}096$ & $1{,}935{,}437$ & $60{,}105$ & $71{,}456$ & $194.0466$ & $128.1465$\\
+$2^{18}$ & -- & $4{,}096$ & $131{,}072+65{,}536+\cdots+4{,}096$ & $1{,}392{,}900$ & $32{,}056$ & $133{,}982$ & $194.0131$ & $128.1314$\\
+$2^{18}$ & $8{,}192$ & $4{,}096$ & $31\times 8{,}192+4{,}096$ & $4{,}937{,}655$ & $140{,}717$ & $30{,}521$ & $194.0466$ & $128.1465$\\
+$2^{18}$ & $4{,}096$ & $4{,}096$ & $63\times 4{,}096$ & $8{,}128{,}733$ & $252{,}441$ & $17{,}012$ & $194.0466$ & $128.1465$\\
+\bottomrule
+\end{tabular}
+\caption{The configurations. $K$ is the cap, if any. The final publication is listed by the lengths of its certificates. $v$ is the largest number of oracle queries made by one verification of a publication, and the adversary may submit $\lfloor 2^{32}/v\rfloor-1$ publications. The last two columns give $\nu$ and the level $-\lg$ of the bound of \Cref{thm:impl:sound}, both rounded down. A sum $a+\cdots+b$ runs over all powers of two from $a$ down to $b$.}
+\label{tab:impl:configs}
+\end{table}
+
+The final publication for $\NumStep=16{,}384$ has $32+155{,}116+129{,}027=284{,}175$ bytes, and that for $\NumStep=1{,}284$ has $32+2\cdot 194{,}087+125{,}591+113{,}871=627{,}668$ bytes.
+
+\subsection{Soundness}
+\label{sec:impl:soundness}
+
+We state the bound in the random oracle model, with $\ROInstance$ a uniformly random function with $256$-bit outputs on all framed inputs, independent of the fixed step function $\StepCircuit$.
+
+\parhead{The query budget}
+Let $M$ be the number of distinct oracle inputs queried in the entire experiment, each counted once, at its first use. This counts all queries of the adversary; all queries of every honest prover whose certificates the adversary sees, including every attempted nonce, at most $2^{z+8}$ per proof of work; and all queries of every verification and of one final recheck. Evaluations of $\StepCircuit$, including the verifier's recomputation of the pieces below the cutoff, are not oracle queries. We require
+\begin{equation*}
+ M\leq M_\star\coloneqq 2^{64}+2^{32}\enspace,
+\end{equation*}
+where at most $2^{32}$ of the queries are made by the verifications and the recheck. One verification of a publication makes at most $v$ queries, given for each configuration in \Cref{tab:impl:configs}: for example $v=8{,}417$ for $\NumStep=16{,}384$ and $v=14{,}834$ for $\NumStep=1{,}284$. Thus the adversary may submit up to $\lfloor 2^{32}/v\rfloor-1$ publications, namely $510{,}271$ and $289{,}534$ in these two cases.
+
+\parhead{Local losses}
+For each tree $T_i$ of a plan, $0\leq i\leq S$, let $N_i$ be its number of positions, and put $h_0\coloneqq 1$ and $h_i\coloneqq r_i-1$ for $i\geq 1$. For an integer $m_i\geq 3$ chosen below put
+\begin{equation}
+\label{eq:proto:agreement}
+\begin{gathered}
+ \theta^\circ_i\coloneqq\frac{2m_i+1}{2m_i\sqrt{e_i}}\enspace,\qquad
+ \theta_i\coloneqq\big\lceil 2^{128}\theta^\circ_i\big\rceil\,2^{-128}\enspace,\qquad
+ D_i\coloneqq\bigg\lfloor\frac{\theta^\circ_i-1/e_i}{(\theta^\circ_i)^2-1/e_i}\bigg\rfloor\enspace,\\
+ E_i\coloneqq\Big\lceil\tfrac13(m_i+\tfrac12)^7e_i^{3/2}h_iN_i^2\Big\rceil\enspace.
+\end{gathered}
+\end{equation}
+Here $\theta_i$ is the agreement threshold of $T_i$, $D_i$ is the Johnson bound on the number of codewords that agree with a word of $T_i$ on more than a $\theta_i$ fraction of the positions, and $E_i$ bounds the number of exceptional combination challenges given by mutual correlated agreement for the powers generator up to the Johnson radius \cite[Lemma~9.3]{BordageCGM25}. For each tree $m_i$ is the largest integer for which the block or fold loss of $T_i$ in \Cref{tab:impl:losses}, before the factor $2^{-z}$, is at most $2^{-110}/M_\star$. This choice is a heuristic, and every loss is checked afterwards. In the installed plans $11\leq m_i\leq 152$.
+
+The loss charged at the seed of each challenge is listed in \Cref{tab:impl:losses}, where $\mu$ is the atom of \Cref{sec:impl:argument}. Let $\nu$ be the largest of these losses over all challenges of all installed plans for the given $\NumStep$, with $M_\star$ in place of $M$ and with the factor $2^{-z}$ applied to the challenges preceded by a proof of work.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}llc@{}}
+\toprule
+Challenge & Loss at its seed & Proof of work\\
+\midrule
+$\alpha,\rho$ & $(n+g-1)D_0\mu$ & no\\
+round challenges of the layer reduction, $\eta_r$ & $2D_0\mu$ & no\\
+block challenge $\gamma_k$ & $\mu\big(\tfrac H2E_0+2D_0\big)$ & yes\\
+out-of-domain point $a_i$ & $\mu\binom{D_i}{2}(L_{i-1}-1)$ & no\\
+batching scalar $\xi_i$ & $\mu D_i(u_{i-1}+1)$ & no\\
+fold challenge $\beta_i$ & $\mu\big(E_i+2(r_i-1)D_i\big)$ & yes\\
+positions of $T_i$, $0\leq i\leq S$ & $\big(1+2u_iN_i2^{-256}\big)\big(\hat\theta_i+M2^{-88}\big)^{u_i}$ & yes\\
+\bottomrule
+\end{tabular}
+\caption{Local losses of a certificate for $n$ steps. Here $\hat\theta_i\coloneqq\max\{\theta_i,2^{-s_0}\}$, where $s_0=\min\{12,\lceil 166/u_i\rceil\}$ is the constant of \Cref{eq:proto:tags} for $T_i$. The losses of the challenges preceded by a proof of work are multiplied by $2^{-z}=2^{-20}$.}
+\label{tab:impl:losses}
+\end{table}
+
+\begin{theorem}
+\label[theorem]{thm:impl:sound}
+Fix a configuration of \Cref{tab:impl:configs} with its installed plans, and let $\nu$ be as above. Consider an experiment in which an adversary queries $\ROInstance$, sees publications of honest provers, and adaptively submits tuples $(\State_0,m,y,\IVCProof)$ to the verifier, with at most $M\leq M_\star$ oracle queries counted as above. The probability that the verifier accepts some submitted tuple with $y\neq\StepCircuit^{t_m}(\State_0)$ is at most
+\begin{equation}
+\label{eq:proto:bound}
+ \frac53M\nu+\binom M2 2^{-256}\enspace.
+\end{equation}
+For the installed plans $\nu\leq 2^{-194.0466}$ if $\NumStep=16{,}384$ and $\nu\leq 2^{-194.0089}$ if $\NumStep=1{,}284$. The bound is therefore at most $2^{-128.1465}$ and $2^{-128.1295}$, respectively. In every configuration of \Cref{tab:impl:configs} it is at most $2^{-128.1295}$.
+\end{theorem}
+
+\parhead{Remarks}
+At $\NumStep=16{,}384$ the largest loss is the position test of the second switch tree of the plan for $4{,}096$ steps ($N_2=2^{20}$, $e_2=256$, $u_2=44$). At $\NumStep=1{,}284$ it is the fold $\beta_2$ of the plans for $64$ to $1{,}024$ steps ($N_2=2^{12}$, $e_2=16$). The largest loss without proof of work is about $2^{-224.35}$, at the out-of-domain point $a_1$ of the plan for $8{,}192$ steps. The margin is small: an unaccounted factor of $1.24$ on $\nu$ at $\NumStep=16{,}384$, or of $1.21$ at $\NumStep=1{,}284$, would raise the bound above $2^{-128}$. In the other configurations the largest loss is the same as at $\NumStep=16{,}384$ under a cap and as at $\NumStep=1{,}284$ for $\NumStep\leq 2^{12}$. For $\NumStep\geq 2^{16}$ without a cap it is the first fold of the plans for $65{,}536$ steps and more, with $m_1=11$ and $\nu\leq 2^{-194.0131}$, where the margin is again $1.21$. A single experiment that runs several configurations under one oracle must take $\nu$ over the union of their plans; for all configurations of \Cref{tab:impl:configs} together this gives $2^{-128.1295}$.
+
+The bound treats $\mathsf{SHA256}$ on framed inputs as a monolithic random oracle. If $\mathsf{SHA256}$ is instead modelled as the Merkle--Damg{\aa}rd iteration of an ideal compression function, the same accounting gives at best $2^{-127.5110}$ and $2^{-127.5001}$, counting only $M$ calls of the compression function, and both are above $2^{-128}$. Replacing the ideal oracle by $\mathsf{SHA256}$, which is also the step function, is a heuristic. The inputs of the two are disjoint (\Cref{sec:impl:argument}), but we do not give an argument for this instantiation.
+
+The bound holds for the fixed total budget $M_\star$. It is not of the form $(Q+1)/4^\Security$ of Equation~(6) of the paper, and in the convention that $Q/\epsilon\geq 2^\Security$ for every number $Q$ of queries and error $\epsilon$ it certifies only about $64$ bits. Perfect completeness is lost: the honest prover fails if some proof of work has no valid nonce below $2^{z+8}$, which happens with probability less than $2^{-365}$ per certificate.
+
+\input{proof}

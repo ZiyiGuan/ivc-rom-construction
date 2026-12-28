@@ -1,0 +1,41 @@
+{
+ "checker": "check_flock_prefix.py",
+ "independent_of": "chain/src/prefix.rs",
+ "n": 16384,
+ "every": 16384,
+ "min_hashes": 0,
+ "max_hashes": 0,
+ "opt": false,
+ "releases": 1,
+ "files_checked": 1,
+ "hashlib_final": "cff6a055443c520f3fe3b25c4a2e2bea7f1a5277cde9c99c8a91ad3325bf269f",
+ "param_id": "19808897ca3204c0c74149c1f71833d8a7a8999d854187eb42ebf418bc588ec5",
+ "verifier_logs": [
+  {
+   "log": "verify-steady.jsonl",
+   "releases": 1,
+   "complete": true
+  },
+  {
+   "log": "verify-follow.jsonl",
+   "releases": 1,
+   "complete": true
+  }
+ ],
+ "prover_log": true,
+ "failures": [],
+ "ok": true,
+ "per_release": [
+  {
+   "t": 1,
+   "hashes": 16384,
+   "n_proofs": 0,
+   "proved_hashes": 0,
+   "replay_hashes": 16384,
+   "bytes": 156,
+   "sha256": "3ee4759fcd0cc93e4c2776e9238355d683aa6201b7db12231cc510206414f35f",
+   "intervals": [],
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+cached     default  prover_s median  46.18 [46.25, 46.10]  default/this 1.00  rss  4738 MiB  sys  14.5 s  minor faults   9038975  Ginstr:u   1622  Gcycles:u   515
+cached     avx512   prover_s median  19.81 [19.83, 19.79]  default/this 2.33  rss  4312 MiB  sys   7.4 s  minor faults   4440239  Ginstr:u    385  Gcycles:u   200
+low-memory default  prover_s median  83.58 [83.76, 83.40]  default/this 1.00  rss   141 MiB  sys   5.7 s  minor faults     80643  Ginstr:u   3209  Gcycles:u   953
+low-memory avx512   prover_s median  48.29 [48.30, 48.28]  default/this 1.73  rss   141 MiB  sys   5.2 s  minor faults     72812  Ginstr:u   1073  Gcycles:u   458
+distinct outputs over all 2^14 runs (both binaries, both provers): 1 (must be 1)
+ALL_OK

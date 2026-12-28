@@ -1,0 +1,4 @@
+
+thread 'main' (169919) panicked at crates/flock-prover/src/tower/chain.rs:540:9:
+no FastAffine leaf at blocks_per_leaf = 2048 (m = 25): no affine ladder registered for (fast-affine, log_n=18, initial_k=6); add one to AFFINE_LADDERS after running scripts/affine_fold_params.py
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

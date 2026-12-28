@@ -1,0 +1,168 @@
+{
+ "experiment": "E1: Flock compiler with complete prefix proofs",
+ "start_utc": "2026-12-23T02:11:04Z",
+ "args": {
+  "n": [
+   16384
+  ],
+  "cutoff": [
+   "quarter",
+   "zero"
+  ],
+  "every": 16384,
+  "max_hashes": 0,
+  "reps": 3,
+  "threads": 4,
+  "cpus": "0-3",
+  "verify_reps": 1,
+  "fresh": "sample",
+  "fresh_reps": 3,
+  "replay_reps": 7,
+  "tamper_all": false,
+  "keep": "sample",
+  "timeout_s": null,
+  "out": "/home/ubuntu/results/ivc-followup-20261222/e7-flock-every16384"
+ },
+ "plan": [
+  {
+   "n": 16384,
+   "cutoff": "quarter",
+   "rep": 1
+  },
+  {
+   "n": 16384,
+   "cutoff": "zero",
+   "rep": 1
+  },
+  {
+   "n": 16384,
+   "cutoff": "zero",
+   "rep": 2
+  },
+  {
+   "n": 16384,
+   "cutoff": "quarter",
+   "rep": 2
+  },
+  {
+   "n": 16384,
+   "cutoff": "quarter",
+   "rep": 3
+  },
+  {
+   "n": 16384,
+   "cutoff": "zero",
+   "rep": 3
+  }
+ ],
+ "binary": {
+  "path": "baselines/flock/compiler/target-native/release/flock-chain",
+  "sha256": "cdbf1bae700045bc5611d31bdea6ea7c5d901adb8046ce9376c5049bddadb4f2",
+  "build_info": {
+   "debug_assertions": false,
+   "domain": "flock-sha256-chain-v1",
+   "env_PCS_TRACE": null,
+   "env_RAYON_NUM_THREADS": null,
+   "rayon_threads": 4,
+   "target_features": {
+    "avx2": true,
+    "avx512f": true,
+    "gfni": true,
+    "neon": false,
+    "pclmulqdq": true,
+    "sha": true,
+    "vpclmulqdq": true
+   }
+  },
+  "rustflags": "-C target-cpu=native (build.sh)",
+  "toolchain": "1.100.1 (build.sh)"
+ },
+ "sources_sha256": {
+  "compiler/chain/src/main.rs": "e15c9033e2e31240049cb91db66b8d6a6dbe14f1cd273e2fbb3aa22526113e59",
+  "compiler/chain/src/prefix.rs": "db681822e3257322ea04eeb52fea8192505c919bc108270f1a5179bea2d3bbdd",
+  "compiler/chain/Cargo.toml": "bac232aef634df1c611b3d8eaab2fda19490dcca39a8212348d6c085049f6e6c",
+  "compiler/chain/Cargo.lock": "daf31c7e5aa64956f4baa004f90d7d61934a2db8df662a1ea71245eb961daa17",
+  "build.sh": "b95e2324a253a53509e0db071b36f584dd2662998c8f1c8689adbea231dbe91b"
+ },
+ "harness_sha256": {
+  "flock_prefix.py": "c2aa8f0d1be3859cf5f3a1d9678c7c074ba50b245b0dae9d7164b6a707b1cfa1",
+  "check_flock_prefix.py": "8f10411fcd9d85b6a22278b7822d5775a64d2b13ac49d953c73dd8c34ebc942d",
+  "common.py": "4b312602a5cb6debd5d74e90d4fa03a76922daafa0b1f66fc5951d74170c103b"
+ },
+ "flock_upstream": {
+  "commit": "d5050a6baaccec3270c0609dd74c9f8d75dd5f24",
+  "dirty_files": []
+ },
+ "repo": {
+  "commit": "",
+  "dirty_files": []
+ },
+ "toolchain": {
+  "rustc_1_100_1": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo": "cargo 1.98.0 (797e8a9bc 2026-08-05)"
+ },
+ "machine": {
+  "platform": "linux",
+  "uname": "Linux redacted 7.0.0-1021-aws #22~24.04.1-Ubuntu SMP PREEMPT Wed Dec  2 14:32:18 UTC 2026 x86_64 x86_64",
+  "python": "3.12.3",
+  "nproc": 16,
+  "load_before": [
+   1.18212890625,
+   1.9912109375,
+   2.10498046875
+  ],
+  "utc": "2026-12-23T02:11:04Z",
+  "pinned_cpus": "0-3",
+  "cpu_model": "Intel(R) Xeon(R) Platinum 8488C",
+  "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  16\nOn-line CPU(s) list:                     0-15\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Xeon(R) Platinum 8488C\nCPU family:                              6\nModel:                                   143\nThread(s) per core:                      2\nCore(s) per socket:                      8\nSocket(s):                               1\nStepping:                                8\nBogoMIPS:                                4800.00\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq monitor ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd ida arat avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid cldemote movdiri movdir64b md_clear serialize amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               384 KiB (8 instances)\nL1i cache:                               256 KiB (8 instances)\nL2 cache:                                16 MiB (8 instances)\nL3 cache:                                105 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-15\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected",
+  "mem_total_mib": 63253,
+  "kernel": "7.0.0-1021-aws",
+  "os_release": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nVERSION_ID=\"24.04\"",
+  "thp": "always [madvise] never",
+  "governor": "",
+  "perf_version": "perf version 7.0.14",
+  "instance_type": "m7i.4xlarge",
+  "availability_zone": "us-east-1d",
+  "ami_id": "ami-0bc61800db4b2b4d5",
+  "other_load": "PID %CPU   RSS COMMAND\n  80034 42.8 18804 python3\n     15  0.0     0 rcu_sched\n  46359  0.0     0 kworker/u64:1-ipv6_addrconf\n  39817  0.0     0 kworker/u64:0-events_power_efficient\n      1  0.0 13744 systemd"
+ },
+ "notes": [
+  "Prefix files are verified in full before retention keeps a sample; their sizes and SHA-256 digests for every release are in updates.csv.",
+  "kind=measured: every value comes from these processes; derived ratios are computed before rounding (verify_over_replay, verify_final_over_replay).",
+  "latency_ms in publications.jsonl is the wait alone (its earlier meaning); release_latency_ms ends after the encoding."
+ ],
+ "end_utc": "2026-12-23T02:11:10Z",
+ "runs": [
+  {
+   "run_id": "flock-inc-n16384-cut4096-every16384-r1",
+   "status": "done",
+   "checks_ok": true
+  },
+  {
+   "run_id": "flock-inc-n16384-cut0-every16384-r1",
+   "status": "done",
+   "checks_ok": true
+  },
+  {
+   "run_id": "flock-inc-n16384-cut0-every16384-r2",
+   "status": "done",
+   "checks_ok": true
+  },
+  {
+   "run_id": "flock-inc-n16384-cut4096-every16384-r2",
+   "status": "done",
+   "checks_ok": true
+  },
+  {
+   "run_id": "flock-inc-n16384-cut4096-every16384-r3",
+   "status": "done",
+   "checks_ok": true
+  },
+  {
+   "run_id": "flock-inc-n16384-cut0-every16384-r3",
+   "status": "done",
+   "checks_ok": true
+  }
+ ],
+ "all_ok": true
+}

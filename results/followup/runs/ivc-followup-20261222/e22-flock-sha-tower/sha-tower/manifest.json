@@ -1,0 +1,70 @@
+{
+ "started_utc": "2026-12-23T06:01:15Z",
+ "label": "AWS m7i.4xlarge, RAYON_NUM_THREADS=4, taskset -c 0-3",
+ "args": {
+  "out": "/home/ubuntu/results/ivc-followup-20261222/e22-flock-sha-tower/sha-tower",
+  "work": "/home/ubuntu/scratch/sha-tower",
+  "leaves": [
+   8,
+   32
+  ],
+  "reps": 3,
+  "verify_reps": 5,
+  "threads": 4,
+  "taskset": "0-3",
+  "tamper_at": 8,
+  "blake3_leaves": [],
+  "blake3_reps": 1,
+  "blake3_control": true,
+  "label": "AWS m7i.4xlarge, RAYON_NUM_THREADS=4, taskset -c 0-3",
+  "toolchain": "1.100.1",
+  "allow_other_rustc": false,
+  "offline": false,
+  "jobs": "8",
+  "skip_build": false
+ },
+ "rev": "d5050a6baaccec3270c0609dd74c9f8d75dd5f24",
+ "upstream_before": {
+  "head": "d5050a6baaccec3270c0609dd74c9f8d75dd5f24",
+  "clean": true,
+  "status": ""
+ },
+ "machine": {
+  "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "utc": "2026-12-23T06:01:15Z",
+  "label": "AWS m7i.4xlarge, RAYON_NUM_THREADS=4, taskset -c 0-3",
+  "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  16\nOn-line CPU(s) list:                     0-15\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Xeon(R) Platinum 8488C\nCPU family:                              6\nModel:                                   143\nThread(s) per core:                      2\nCore(s) per socket:                      8\nSocket(s):                               1\nStepping:                                8\nBogoMIPS:                                4800.00\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq monitor ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd ida arat avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid cldemote movdiri movdir64b md_clear serialize amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               384 KiB (8 instances)\nL1i cache:                               256 KiB (8 instances)\nL2 cache:                                16 MiB (8 instances)\nL3 cache:                                105 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-15\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected",
+  "meminfo": "MemTotal:       64771444 kB\nMemFree:        53212552 kB\nMemAvailable:   62085280 kB",
+  "os_release": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"",
+  "top_processes": "PID %CPU   RSS     ELAPSED COMMAND\n 231355 40.0 19672       00:00 python3\n     15  0.0     0    04:54:43 rcu_sched\n 219571  0.0     0       17:29 kworker/u64:0-events_unbound\n 169225  0.0     0    01:00:16 kworker/u64:3-events_power_efficient\n 108262  0.0 49784    03:12:02 fwupd\n      1  0.0 13744    04:54:43 systemd\n     11  0.0     0    04:54:43 kworker/0:1-events\n    129  0.0     0    04:54:43 kworker/1:1-events\n 224940  0.0     0       11:09 kworker/u64:2-events_power_efficient\n    131  0.0     0    04:54:43 kworker/2:1-events\n    507  0.0     0    04:54:40 kworker/3:3-events",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "uptime": "06:01:15 up  4:54,  1 user,  load average: 1.12, 1.40, 1.61",
+  "nproc": 16
+ },
+ "patch": {
+  "path": "patches/sha256-tower.patch",
+  "sha256": "14dfdf3fd8fa2e94fb398c25c2d773c1a1a10f07bc2bd1beda14d48673fdcfbd"
+ },
+ "crate_main_rs_sha256": "f1a9682fe3a76381f22166e086c7cba00a9f955462acf620ae818bfbf948af6e",
+ "crate_cargo_lock_sha256": "5e91ebe38099eac4426172598c1e508adfd394e8e90151675ebb334fb62266ea",
+ "runner_sha256": "79a8455a50809370a372b2ef3038930c0ce290fd84fb86c10b3a6c9e65bf33d2",
+ "run_py_sha256": "c185179c39786938c626791d6601042e1d13d70c119656e4b98d1724508dfd8d",
+ "patch_tool": "GNU patch 2.7.6",
+ "usr_bin_time": true,
+ "chain": "h_0 = 32 zero bytes, h_{i+1} = SHA-256(h_i)",
+ "hashes_per_leaf": 512,
+ "binary_sha256": "9554e7b88594b10dffb39a75494bae41e02c4ab651acdc669c5078d7b665812a",
+ "builds": {
+  "sha_tower_build_wall_s": 33.243996143341064,
+  "matched_clean_build_wall_s": 35.33307218551636,
+  "matched_patched_build_wall_s": 3.071049213409424
+ },
+ "upstream_after": {
+  "head": "d5050a6baaccec3270c0609dd74c9f8d75dd5f24",
+  "clean": true,
+  "status": ""
+ },
+ "finished_utc": "2026-12-23T06:06:13Z"
+}

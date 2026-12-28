@@ -1,0 +1,138 @@
+{
+  "accepted": true,
+  "build": {
+    "debug_assertions": false,
+    "domain": "flock-blake3-chain-v1",
+    "env_PCS_TRACE": null,
+    "env_RAYON_NUM_THREADS": "4",
+    "hash": "blake3",
+    "rayon_threads": 4,
+    "target_features": {
+      "avx2": true,
+      "avx512f": true,
+      "gfni": true,
+      "neon": false,
+      "pclmulqdq": true,
+      "sha": true,
+      "vpclmulqdq": true
+    }
+  },
+  "file": "/home/ubuntu/results/ivc-followup-20261222/e10-flock-blake3/tower-aligned/flock-b3-inc-n16384-cut0-every1024-r2/prover/prefixes/pfx-0012.bin",
+  "mem_end": {
+    "process_peak_mib": 837.91015625,
+    "vmhwm_mib": 837.91015625,
+    "vmrss_mib": 630.578125
+  },
+  "mode": "verify-prefix",
+  "params": {
+    "every": 1024,
+    "format_version": 1,
+    "h0": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "max_hashes": 0,
+    "min_hashes": 0,
+    "opt": false,
+    "param_id": "6d18e55fd007651921ac459b56f27698a7176c89871690ae915bdcb38353070f",
+    "param_string": "flock-chain-prefix;version=1;domain=flock-blake3-chain-v1;flock=d5050a6baaccec3270c0609dd74c9f8d75dd5f24;pcs=ligerito-fast;statement=blake3-xof64-iterated-on-64-raw-bytes;schedule=dyadic-publications-ready-half-v1;every=1024;min_hashes=0;max_hashes=0;opt=0;h0=00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "schedule": "dyadic-publications-ready-half-v1"
+  },
+  "process_ms_to_here": 1600.1856480000001,
+  "read_ms": 0.35158500000000004,
+  "runs": [
+    {
+      "accepted": true,
+      "bytes": 763748,
+      "cached_components": 0,
+      "check_ms": 47.022929999999995,
+      "cover_ms": 0.009612,
+      "digest": "bd2b8347b0f12a7b2f2b85d277996178d26a9b6c033999f1f2cbceb9d3a41fff16e10dda1d06381cf36280dcb1ad411847e03a44b88490a7caec40ea2ebae81f",
+      "err": null,
+      "hashes": 12288,
+      "meta_bytes": 268,
+      "n_proofs": 2,
+      "n_states": 2,
+      "parse_ms": 0.001356,
+      "pieces": [
+        {
+          "cached": false,
+          "check_ms": 34.124522999999996,
+          "e": 8,
+          "hashes": 8192,
+          "nu": 13,
+          "proof_bytes": 399032,
+          "proved": true,
+          "s": 0,
+          "setup_ms": 1472.981672
+        },
+        {
+          "cached": false,
+          "check_ms": 12.898407,
+          "e": 10,
+          "hashes": 2048,
+          "nu": 11,
+          "proof_bytes": 364320,
+          "proved": true,
+          "s": 8,
+          "setup_ms": 78.986676
+        },
+        {
+          "e": 12,
+          "hashes": 2048,
+          "proved": false,
+          "replay_ms": 0.153437,
+          "s": 10
+        }
+      ],
+      "proof_bytes": 763352,
+      "proved_hashes": 10240,
+      "replay_hashes": 2048,
+      "replay_ms": 0.153437,
+      "setup_ms": 1551.9683479999999,
+      "stage": "done",
+      "state_bytes": 128,
+      "steady_ms": 47.29144500000007,
+      "t": 12,
+      "total_ms": 1599.259793
+    }
+  ],
+  "setup_log": [
+    {
+      "build_block_r1cs_ms": 1102.50143,
+      "csc_lincheck_circuit_ms": 289.619898,
+      "mem_after": {
+        "process_peak_mib": 627.3984375,
+        "vmhwm_mib": 627.3984375,
+        "vmrss_mib": 627.3984375
+      },
+      "mem_before": {
+        "process_peak_mib": 4.4921875,
+        "vmhwm_mib": 4.4921875,
+        "vmrss_mib": 4.48828125
+      },
+      "nu0": 11,
+      "what": "block_r1cs"
+    },
+    {
+      "digest_ms": 80.625473,
+      "mem_after": {
+        "process_peak_mib": 835.73828125,
+        "vmhwm_mib": 835.73828125,
+        "vmrss_mib": 628.17578125
+      },
+      "new_ms": 0.010657,
+      "nu": 13,
+      "what": "registry"
+    },
+    {
+      "digest_ms": 78.827314,
+      "mem_after": {
+        "process_peak_mib": 837.91015625,
+        "vmhwm_mib": 837.91015625,
+        "vmrss_mib": 630.36328125
+      },
+      "new_ms": 0.067523,
+      "nu": 11,
+      "what": "registry"
+    }
+  ],
+  "sha256": "47f25fe676a1a12346f8a4cfafbb1598dac1cb3ab75dc1f76616dbfd60f05b6b"
+}

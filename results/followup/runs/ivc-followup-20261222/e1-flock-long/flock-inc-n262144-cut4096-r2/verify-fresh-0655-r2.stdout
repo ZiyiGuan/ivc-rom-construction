@@ -1,0 +1,148 @@
+{
+  "accepted": true,
+  "build": {
+    "debug_assertions": false,
+    "domain": "flock-sha256-chain-v1",
+    "env_PCS_TRACE": null,
+    "env_RAYON_NUM_THREADS": "4",
+    "rayon_threads": 4,
+    "target_features": {
+      "avx2": true,
+      "avx512f": true,
+      "gfni": true,
+      "neon": false,
+      "pclmulqdq": true,
+      "sha": true,
+      "vpclmulqdq": true
+    }
+  },
+  "file": "/home/ubuntu/results/ivc-followup-20261222/e1-flock-long/flock-inc-n262144-cut4096-r2/prover/prefixes/pfx-0655.bin",
+  "mem_end": {
+    "process_peak_mib": 809.78515625,
+    "vmhwm_mib": 809.78515625,
+    "vmrss_mib": 592.8984375
+  },
+  "mode": "verify-prefix",
+  "params": {
+    "every": 100,
+    "format_version": 1,
+    "h0": "0000000000000000000000000000000000000000000000000000000000000000",
+    "max_hashes": 0,
+    "min_hashes": 4096,
+    "opt": false,
+    "param_id": "72d74343fc8bdfc0a14906dcd41bcbcc0eb03c203176a9bbeb3d7e40130e4884",
+    "param_string": "flock-chain-prefix;version=1;domain=flock-sha256-chain-v1;flock=d5050a6baaccec3270c0609dd74c9f8d75dd5f24;pcs=ligerito-fast;statement=sha256-iterated-on-32-raw-bytes;schedule=dyadic-publications-ready-half-v1;every=100;min_hashes=4096;max_hashes=0;opt=0;h0=0000000000000000000000000000000000000000000000000000000000000000",
+    "schedule": "dyadic-publications-ready-half-v1"
+  },
+  "process_ms_to_here": 1091.173714,
+  "read_ms": 0.510131,
+  "runs": [
+    {
+      "accepted": true,
+      "bytes": 1216956,
+      "cached_components": 0,
+      "check_ms": 94.77883,
+      "cover_ms": 0.007886,
+      "digest": "b8d901e8ade7dd48d07b1ab920a12ef318a439ff8b019d2d3fdbe83783d8a868",
+      "err": null,
+      "hashes": 65500,
+      "meta_bytes": 228,
+      "n_proofs": 3,
+      "n_states": 3,
+      "parse_ms": 0.0012950000000000001,
+      "pieces": [
+        {
+          "cached": false,
+          "check_ms": 46.763912,
+          "e": 256,
+          "hashes": 25600,
+          "nu": 15,
+          "proof_bytes": 443984,
+          "proved": true,
+          "s": 0,
+          "setup_ms": 915.524659
+        },
+        {
+          "cached": false,
+          "check_ms": 31.412447000000004,
+          "e": 512,
+          "hashes": 25600,
+          "nu": 15,
+          "proof_bytes": 443984,
+          "proved": true,
+          "s": 256,
+          "setup_ms": 0.000766
+        },
+        {
+          "cached": false,
+          "check_ms": 16.602471,
+          "e": 576,
+          "hashes": 6400,
+          "nu": 13,
+          "proof_bytes": 328664,
+          "proved": true,
+          "s": 512,
+          "setup_ms": 79.057531
+        },
+        {
+          "e": 655,
+          "hashes": 7900,
+          "proved": false,
+          "replay_ms": 0.378084,
+          "s": 576
+        }
+      ],
+      "proof_bytes": 1216632,
+      "proved_hashes": 57600,
+      "replay_hashes": 7900,
+      "replay_ms": 0.378084,
+      "setup_ms": 994.5829560000001,
+      "stage": "done",
+      "state_bytes": 96,
+      "steady_ms": 95.37379299999986,
+      "t": 655,
+      "total_ms": 1089.956749
+    }
+  ],
+  "setup_log": [
+    {
+      "build_block_r1cs_ms": 541.833956,
+      "csc_lincheck_circuit_ms": 291.813142,
+      "mem_after": {
+        "process_peak_mib": 586.00390625,
+        "vmhwm_mib": 586.00390625,
+        "vmrss_mib": 586.00390625
+      },
+      "mem_before": {
+        "process_peak_mib": 4.953125,
+        "vmhwm_mib": 4.953125,
+        "vmrss_mib": 4.94921875
+      },
+      "nu0": 8,
+      "what": "block_r1cs"
+    },
+    {
+      "digest_ms": 81.638267,
+      "mem_after": {
+        "process_peak_mib": 807.51171875,
+        "vmhwm_mib": 807.51171875,
+        "vmrss_mib": 587.16796875
+      },
+      "new_ms": 0.005747,
+      "nu": 15,
+      "what": "registry"
+    },
+    {
+      "digest_ms": 78.966687,
+      "mem_after": {
+        "process_peak_mib": 809.78515625,
+        "vmhwm_mib": 809.78515625,
+        "vmrss_mib": 590.421875
+      },
+      "new_ms": 0.0021739999999999997,
+      "nu": 13,
+      "what": "registry"
+    }
+  ],
+  "sha256": "bbecf7eef3c66d8fa1e342f1a443e8261fb15fb25977848049ef02d9cf4e9728"
+}

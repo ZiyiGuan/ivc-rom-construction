@@ -1,0 +1,99 @@
+{
+  "n": 1700,
+  "batch": 100,
+  "k": 23,
+  "config": "std",
+  "threads": 4,
+  "order": [
+    "direct"
+  ],
+  "scheduled_chunks": 85,
+  "scheduled_publications": 17,
+  "digest": "91fd545776fa989632c98eeb8c1019f187d14346e2c5d5eb8908f9918a8b12a5",
+  "python": "3.12.3",
+  "max_chunks": null,
+  "direct": {
+    "process_wall_s": 293.1391006539998,
+    "complete": true,
+    "chunks": 85,
+    "hashes": 1700,
+    "degree_bits": 15,
+    "padded_rows": 32768,
+    "rows_before_padding": 32310,
+    "gates_before_build": 32239,
+    "num_public_inputs": 17,
+    "gate_types": 13,
+    "vk_sha256": "884e4f2820c24eba78c0f30b4524c955ec48132e7cdacb182e6d852f12c61be7",
+    "setup": {
+      "build_ms": 2557.982122,
+      "total_ms": 2557.985438
+    },
+    "inputs_ms": {
+      "median": 0.0036279999999999997,
+      "p95": 0.0054589999999999994,
+      "max": 0.013543000000000001,
+      "total": 0.32645500000000005
+    },
+    "witness_ms": {
+      "median": 134.697639,
+      "p95": 137.073194,
+      "max": 137.985255,
+      "total": 11461.984203000002
+    },
+    "prove_ms": {
+      "median": 3273.993233,
+      "p95": 3303.709993,
+      "max": 3357.7986260000002,
+      "total": 278545.54621299997
+    },
+    "chunk_ms": {
+      "median": 3408.6614759999998,
+      "p95": 3438.7698769999997,
+      "max": 3491.770566,
+      "total": 290008.54029200005
+    },
+    "publication_ms": {
+      "median": 17061.994301000002,
+      "p95": 17128.821839,
+      "max": 17128.821839,
+      "total": 290008.540292
+    },
+    "in_process_verify_ms": {
+      "median": 5.0307770000000005,
+      "p95": 5.137390000000001,
+      "max": 5.309806,
+      "total": 428.40419299999996
+    },
+    "prove_total_ms_with_base": 290008.54029200005,
+    "proof_bytes_all_chunks": 12990380,
+    "proof_bytes_per_chunk_min_max": [
+      152828,
+      152828
+    ],
+    "final_prefix_proof_bytes": 12990380,
+    "rss_after_build_mib": 613.48828125,
+    "peak_rss_mib": 1063.23046875,
+    "fresh_verification": {
+      "verified": true,
+      "verify_ms": [
+        415.739239,
+        412.314699,
+        409.95236600000004
+      ],
+      "read_ms": [
+        5.929811,
+        5.554053,
+        5.630519
+      ],
+      "vk_load_ms": [
+        0.028591000000000002,
+        0.022905,
+        0.026599
+      ],
+      "per_chunk_ms_median": 4.873245,
+      "proof_bytes_total": 12990380,
+      "negative_all_rejected": true,
+      "negative_cases": 14
+    }
+  }
+}

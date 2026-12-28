@@ -1,0 +1,5 @@
+100 of 1284, step 334.42 ms, proved 0.33 s, checked 13.79 ms, 1 certs, 36 replay, []
+400 of 1284, step 1111.67 ms, proved 2.78 s, checked 27.99 ms, 2 certs, 80 replay, [[256, 128, 16, 32]]
+800 of 1284, step 837.08 ms, proved 6.53 s, checked 41.84 ms, 3 certs, 32 replay, [[512, 256, 32, 128]]
+1200 of 1284, step 1338.61 ms, proved 11.21 s, checked 41.90 ms, 3 certs, 48 replay, [[0, 1024, 176, 512]]
+1284 of 1284, step 1573.15 ms, proved 12.78 s, checked 55.86 ms, 4 certs, 68 replay, [[1152, 128, 4, 32], [1024, 256, 4, 128], [0, 1024, 260, 512]]

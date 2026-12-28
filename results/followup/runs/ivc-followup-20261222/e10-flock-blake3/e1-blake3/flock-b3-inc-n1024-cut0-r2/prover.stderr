@@ -1,0 +1,7 @@
+[incremental] proved (0, 2] k=1 hashes=200 deadline=3 132.0 ms bytes=256976
+[incremental] proved (2, 4] k=1 hashes=200 deadline=5 28.4 ms bytes=256976
+[incremental] proved (0, 4] k=2 hashes=400 deadline=6 115.8 ms bytes=274344
+[incremental] proved (4, 6] k=1 hashes=200 deadline=7 31.3 ms bytes=256976
+[incremental] proved (6, 8] k=1 hashes=200 deadline=9 25.8 ms bytes=256976
+[incremental] proved (4, 8] k=2 hashes=400 deadline=10 26.7 ms bytes=274344
+[incremental] proved (8, 10] k=1 hashes=200 deadline=11 28.5 ms bytes=256976

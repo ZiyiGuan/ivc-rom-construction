@@ -1,0 +1,40 @@
+{
+ "same_bytes": {
+  "16384": {
+   "runs": 6,
+   "distinct": 1,
+   "ok": true,
+   "provers": [
+    "cached",
+    "low-memory"
+   ]
+  }
+ },
+ "runs": {
+  "ours-cached-g20-n16384-r1": {
+   "checks_ok": true,
+   "error": null
+  },
+  "ours-lowmem-g20-n16384-r1": {
+   "checks_ok": true,
+   "error": null
+  },
+  "ours-lowmem-g20-n16384-r2": {
+   "checks_ok": true,
+   "error": null
+  },
+  "ours-cached-g20-n16384-r2": {
+   "checks_ok": true,
+   "error": null
+  },
+  "ours-cached-g20-n16384-r3": {
+   "checks_ok": true,
+   "error": null
+  },
+  "ours-lowmem-g20-n16384-r3": {
+   "checks_ok": true,
+   "error": null
+  }
+ },
+ "all_ok": true
+}

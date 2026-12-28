@@ -1,0 +1,6 @@
+SHA256 N=4096, B=100, 41 updates, (2539469, 10538) constraints, mode fold-only, setup 25.35s
+SHA256 1000 of 4096, folds 19.986s
+SHA256 2000 of 4096, folds 46.266s
+SHA256 3000 of 4096, folds 72.698s
+SHA256 4000 of 4096, folds 99.746s
+Released update 41 (4096 hashes): recursive 163456888 bytes, fold 2.728s, compress 0.000s, encode 0.179s, write 0.044s

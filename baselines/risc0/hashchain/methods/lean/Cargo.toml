@@ -1,0 +1,11 @@
+[package]
+name = "hashchain-lean"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+[dependencies]
+risc0-zkvm = { version = "=3.2.0", default-features = false }
+# Direct use of the SHA-256 accelerator syscall (compression in place, no heap allocation).
+risc0-zkvm-platform = { version = "=2.2.3", default-features = false }

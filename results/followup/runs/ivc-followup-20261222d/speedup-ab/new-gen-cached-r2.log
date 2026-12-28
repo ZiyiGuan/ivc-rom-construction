@@ -1,0 +1,4 @@
+[1/1] n=16384 cached rep=1
+   done checks_ok=True prover_s 17.2504 maxrss 4306.4 MiB verify 27.98 ms 
+n=16384 cached     runs=1 prover_s median 17.25 maxrss median 4306.4 MiB verify median 27.98 ms
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/new-gen-cached-r2", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["cached"]}}}

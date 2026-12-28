@@ -1,0 +1,8 @@
+{
+  "domain": "flock-blake3-chain-v1",
+  "h_end": "40486efb19964f4d46a8cc6dbe02fabe72ca9b0b9b9f3d959dcabce81b522e2e0323a927269fb545c7aa88f3db73f16873fd89bf84a4352a68e3acfce8564690",
+  "h_start": "fe181f39babfb29c8f84b19708f82964ccf7570870728fb45bb82f865522b40f26ef1257ed73b52df3a60642a71f6318c83810d64d5cdec8891b7d352a48cb79",
+  "n": 200,
+  "opt": false,
+  "proof_file": "int-0098-0100.bin"
+}

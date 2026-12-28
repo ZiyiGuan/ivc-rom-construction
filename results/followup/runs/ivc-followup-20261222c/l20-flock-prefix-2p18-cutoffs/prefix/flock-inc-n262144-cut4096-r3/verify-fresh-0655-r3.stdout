@@ -1,0 +1,148 @@
+{
+  "accepted": true,
+  "build": {
+    "debug_assertions": false,
+    "domain": "flock-sha256-chain-v1",
+    "env_PCS_TRACE": null,
+    "env_RAYON_NUM_THREADS": "4",
+    "rayon_threads": 4,
+    "target_features": {
+      "avx2": true,
+      "avx512f": true,
+      "gfni": true,
+      "neon": false,
+      "pclmulqdq": true,
+      "sha": true,
+      "vpclmulqdq": true
+    }
+  },
+  "file": "/home/ubuntu/results/ivc-followup-20261222c/l20-flock-prefix-2p18-cutoffs/prefix/flock-inc-n262144-cut4096-r3/prover/prefixes/pfx-0655.bin",
+  "mem_end": {
+    "process_peak_mib": 809.51171875,
+    "vmhwm_mib": 809.51171875,
+    "vmrss_mib": 592.6875
+  },
+  "mode": "verify-prefix",
+  "params": {
+    "every": 100,
+    "format_version": 1,
+    "h0": "0000000000000000000000000000000000000000000000000000000000000000",
+    "max_hashes": 0,
+    "min_hashes": 4096,
+    "opt": false,
+    "param_id": "72d74343fc8bdfc0a14906dcd41bcbcc0eb03c203176a9bbeb3d7e40130e4884",
+    "param_string": "flock-chain-prefix;version=1;domain=flock-sha256-chain-v1;flock=d5050a6baaccec3270c0609dd74c9f8d75dd5f24;pcs=ligerito-fast;statement=sha256-iterated-on-32-raw-bytes;schedule=dyadic-publications-ready-half-v1;every=100;min_hashes=4096;max_hashes=0;opt=0;h0=0000000000000000000000000000000000000000000000000000000000000000",
+    "schedule": "dyadic-publications-ready-half-v1"
+  },
+  "process_ms_to_here": 1120.7667059999999,
+  "read_ms": 0.520291,
+  "runs": [
+    {
+      "accepted": true,
+      "bytes": 1216956,
+      "cached_components": 0,
+      "check_ms": 98.46438699999999,
+      "cover_ms": 0.006376,
+      "digest": "b8d901e8ade7dd48d07b1ab920a12ef318a439ff8b019d2d3fdbe83783d8a868",
+      "err": null,
+      "hashes": 65500,
+      "meta_bytes": 228,
+      "n_proofs": 3,
+      "n_states": 3,
+      "parse_ms": 0.001232,
+      "pieces": [
+        {
+          "cached": false,
+          "check_ms": 50.659959,
+          "e": 256,
+          "hashes": 25600,
+          "nu": 15,
+          "proof_bytes": 443984,
+          "proved": true,
+          "s": 0,
+          "setup_ms": 938.12863
+        },
+        {
+          "cached": false,
+          "check_ms": 30.951033,
+          "e": 512,
+          "hashes": 25600,
+          "nu": 15,
+          "proof_bytes": 443984,
+          "proved": true,
+          "s": 256,
+          "setup_ms": 0.000767
+        },
+        {
+          "cached": false,
+          "check_ms": 16.853395,
+          "e": 576,
+          "hashes": 6400,
+          "nu": 13,
+          "proof_bytes": 328664,
+          "proved": true,
+          "s": 512,
+          "setup_ms": 82.292354
+        },
+        {
+          "e": 655,
+          "hashes": 7900,
+          "proved": false,
+          "replay_ms": 0.428093,
+          "s": 576
+        }
+      ],
+      "proof_bytes": 1216632,
+      "proved_hashes": 57600,
+      "replay_hashes": 7900,
+      "replay_ms": 0.428093,
+      "setup_ms": 1020.4217510000001,
+      "stage": "done",
+      "state_bytes": 96,
+      "steady_ms": 99.03537599999981,
+      "t": 655,
+      "total_ms": 1119.457127
+    }
+  ],
+  "setup_log": [
+    {
+      "build_block_r1cs_ms": 555.356297,
+      "csc_lincheck_circuit_ms": 297.102297,
+      "mem_after": {
+        "process_peak_mib": 585.421875,
+        "vmhwm_mib": 585.421875,
+        "vmrss_mib": 585.421875
+      },
+      "mem_before": {
+        "process_peak_mib": 4.828125,
+        "vmhwm_mib": 4.828125,
+        "vmrss_mib": 4.82421875
+      },
+      "nu0": 8,
+      "what": "block_r1cs"
+    },
+    {
+      "digest_ms": 85.43818999999999,
+      "mem_after": {
+        "process_peak_mib": 807.078125,
+        "vmhwm_mib": 807.078125,
+        "vmrss_mib": 586.7109375
+      },
+      "new_ms": 0.008298999999999999,
+      "nu": 15,
+      "what": "registry"
+    },
+    {
+      "digest_ms": 82.205633,
+      "mem_after": {
+        "process_peak_mib": 809.51171875,
+        "vmhwm_mib": 809.51171875,
+        "vmrss_mib": 590.2109375
+      },
+      "new_ms": 0.002129,
+      "nu": 13,
+      "what": "registry"
+    }
+  ],
+  "sha256": "bbecf7eef3c66d8fa1e342f1a443e8261fb15fb25977848049ef02d9cf4e9728"
+}

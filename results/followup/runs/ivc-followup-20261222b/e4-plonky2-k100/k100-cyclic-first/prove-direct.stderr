@@ -1,0 +1,24 @@
+plonky2 chunks: circuit=direct n=2000 batch=100 config=std k=100 workers=4
+direct circuit: 2^18 rows (140130 gates before build, 140239 before padding), 17 public inputs, setup 22.9s
+direct publication   1:   100 hashes, 1 chunks, 28.05s, 180184 proof bytes for the prefix, 2d7695a887c45cb61a80757127afd676bd16341a5e1cf0f8cb6962e5fca42517
+direct publication   2:   200 hashes, 1 chunks, 27.64s, 360368 proof bytes for the prefix, 1115c4445b6e885f4e252a62b22f3332d93cffb385e87efcb750cb1a4513d836
+direct publication   3:   300 hashes, 1 chunks, 27.61s, 540552 proof bytes for the prefix, 7f3d43ae9cb555192e60c2f12eb7bbd3550ad4c613463a25f5a58d9d39bbaeb6
+direct publication   4:   400 hashes, 1 chunks, 27.72s, 720736 proof bytes for the prefix, d2115d6aa3621f323f2b6647f2873e4628e28dc84e0533740d8981e9e59a293e
+direct publication   5:   500 hashes, 1 chunks, 27.63s, 900920 proof bytes for the prefix, cd1c775ddf6d0408e6441cccdcdcde7a772347bcfcc8920343e732e919ff1565
+direct publication   6:   600 hashes, 1 chunks, 27.58s, 1081104 proof bytes for the prefix, 771f8a751729f10bf705a86cd924518022dc689a65855f746cc5de16a740ac88
+direct publication   7:   700 hashes, 1 chunks, 27.65s, 1261288 proof bytes for the prefix, e03c7df83b91bfcbb3e2e51291813c7aef77ff5d996a0ab0347db9476f1210cc
+direct publication   8:   800 hashes, 1 chunks, 27.69s, 1441472 proof bytes for the prefix, acab39d6de9a73bd06a469225d81a1c37e3b8a06e43339d1ec60c34914d14c33
+direct publication   9:   900 hashes, 1 chunks, 27.63s, 1621656 proof bytes for the prefix, ca3b4b6d41d02acd1e8fb05240bcc11e340c2db8d328e14f62540816c7b379a3
+direct publication  10:  1000 hashes, 1 chunks, 27.53s, 1801840 proof bytes for the prefix, 36c1cb4f826ae42ceba848227e0c5f786178ca9dceca6772e5d728d09c30a2f6
+direct publication  11:  1100 hashes, 1 chunks, 27.53s, 1982024 proof bytes for the prefix, 2d7773201482571dcb3a8f4d66dcfb19877e37005f46b3030164fe1587cc92f6
+direct publication  12:  1200 hashes, 1 chunks, 27.58s, 2162208 proof bytes for the prefix, f22cf564f333d7567e51dbede0c94b51e344ecfd79bf69884b19a0b05ed8524a
+direct publication  13:  1300 hashes, 1 chunks, 27.68s, 2342392 proof bytes for the prefix, 8e14455905f3eeeeea4bba34d615b8c404d696c32244b1b98e60225ad84a9f0f
+direct publication  14:  1400 hashes, 1 chunks, 27.65s, 2522576 proof bytes for the prefix, 879d43d51809f98a9984af6da41a7b5ab15b13d2886e51d86d0e470943d03a12
+direct publication  15:  1500 hashes, 1 chunks, 27.68s, 2702760 proof bytes for the prefix, 9d4d1940b5c0c6d09c10add9631806f9df9467884d3e9ce4a147113e27f5c02a
+direct publication  16:  1600 hashes, 1 chunks, 27.60s, 2882944 proof bytes for the prefix, 94c9ed5a6defeedaf0ceca4b608250becda0bcd0d46036d4820a4e34994961c8
+direct publication  17:  1700 hashes, 1 chunks, 27.79s, 3063128 proof bytes for the prefix, 91fd545776fa989632c98eeb8c1019f187d14346e2c5d5eb8908f9918a8b12a5
+direct publication  18:  1800 hashes, 1 chunks, 27.67s, 3243312 proof bytes for the prefix, be806326b31499d0676bc616d8eaaa31d3bff13b4478c54fee03394c729d83a7
+direct publication  19:  1900 hashes, 1 chunks, 27.55s, 3423496 proof bytes for the prefix, 3587f2c2592f3656c10d4389e4a25c58050aae9e7697aaa370897722974b78d5
+direct publication  20:  2000 hashes, 1 chunks, 27.71s, 3603680 proof bytes for the prefix, 4aa241482140ae279432edae9365b656b054a9598a28b670340b72545068c117
+direct: 20 chunks, median witness 773 ms + proving 26870 ms, total 553.2s; 3603680 proof bytes in all
+peak RSS 8758 MiB

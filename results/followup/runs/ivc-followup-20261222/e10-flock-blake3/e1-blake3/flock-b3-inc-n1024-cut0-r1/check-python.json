@@ -1,0 +1,229 @@
+{
+ "checker": "check_flock_prefix.py",
+ "independent_of": "chain/src/prefix.rs",
+ "chain": "blake3",
+ "n": 1024,
+ "every": 100,
+ "min_hashes": 0,
+ "max_hashes": 0,
+ "opt": false,
+ "releases": 11,
+ "files_checked": 11,
+ "hashlib_final": "4c30cfc5f22a7a9488c20bd16ce02c01e45601ee4dd9a9bb87abf7a4fae0d98aa06587fac5ec70c1e684d0f3cd9916cd2c5a8f23e638a34b847d60c0259974c9",
+ "param_id": "d38f86f74a3d4a16eef8ab8b0d8bb951892565783791c2af62bd694e51ba18a1",
+ "verifier_logs": [
+  {
+   "log": "verify-steady.jsonl",
+   "releases": 11,
+   "complete": true
+  },
+  {
+   "log": "verify-follow.jsonl",
+   "releases": 11,
+   "complete": true
+  }
+ ],
+ "prover_log": true,
+ "failures": [],
+ "ok": true,
+ "per_release": [
+  {
+   "t": 1,
+   "hashes": 100,
+   "n_proofs": 0,
+   "proved_hashes": 0,
+   "replay_hashes": 100,
+   "bytes": 220,
+   "sha256": "dafeee0574f1237e64bcde0f14a5bea2ef2c77ce2c4e440b226a3d7c7a88c38b",
+   "intervals": [],
+   "ok": true
+  },
+  {
+   "t": 2,
+   "hashes": 200,
+   "n_proofs": 0,
+   "proved_hashes": 0,
+   "replay_hashes": 200,
+   "bytes": 220,
+   "sha256": "94282360f9e07732e8c8a4fc24aa74e2f23a7dad9ba918fc01d5fc7774a3666e",
+   "intervals": [],
+   "ok": true
+  },
+  {
+   "t": 3,
+   "hashes": 300,
+   "n_proofs": 1,
+   "proved_hashes": 200,
+   "replay_hashes": 100,
+   "bytes": 257284,
+   "sha256": "6c1a29213b6b7835fd622edea3e3545bf5268bba44252fbf000a8ad8b8ecfcb3",
+   "intervals": [
+    [
+     0,
+     2
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "t": 4,
+   "hashes": 400,
+   "n_proofs": 1,
+   "proved_hashes": 200,
+   "replay_hashes": 200,
+   "bytes": 257284,
+   "sha256": "ef14f0e56013c3fc49c98758f43d369181f004615bc60e1376a9f2eb700a11c7",
+   "intervals": [
+    [
+     0,
+     2
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "t": 5,
+   "hashes": 500,
+   "n_proofs": 2,
+   "proved_hashes": 400,
+   "replay_hashes": 100,
+   "bytes": 514348,
+   "sha256": "933165c6aab3238c0a540f4b3f1af12dcf0dda068de8fcaf6a0d71ab1c832048",
+   "intervals": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "t": 6,
+   "hashes": 600,
+   "n_proofs": 1,
+   "proved_hashes": 400,
+   "replay_hashes": 200,
+   "bytes": 274652,
+   "sha256": "a1cc6d62f7172850e71d5702192cbe4f42d86baee90453599e21e724fc8e760a",
+   "intervals": [
+    [
+     0,
+     4
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "t": 7,
+   "hashes": 700,
+   "n_proofs": 2,
+   "proved_hashes": 600,
+   "replay_hashes": 100,
+   "bytes": 531716,
+   "sha256": "011bfd6f9fc5dcfcace4b8e34cad7c941f13973f1e8e901d53dbc79855abb0f5",
+   "intervals": [
+    [
+     0,
+     4
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "t": 8,
+   "hashes": 800,
+   "n_proofs": 2,
+   "proved_hashes": 600,
+   "replay_hashes": 200,
+   "bytes": 531716,
+   "sha256": "64a8db64b028d16dd20b14673533b94f828d0688e879ca6842e7842e74545256",
+   "intervals": [
+    [
+     0,
+     4
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "t": 9,
+   "hashes": 900,
+   "n_proofs": 3,
+   "proved_hashes": 800,
+   "replay_hashes": 100,
+   "bytes": 788780,
+   "sha256": "41e42c328c87c22b196811c7956a4e1b9dc63eb775a51a840112c52e5075511e",
+   "intervals": [
+    [
+     0,
+     4
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     6,
+     8
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "t": 10,
+   "hashes": 1000,
+   "n_proofs": 2,
+   "proved_hashes": 800,
+   "replay_hashes": 200,
+   "bytes": 549084,
+   "sha256": "ca7734c2a263e0e10c520afd4019b498b9a10f91e8c33b0c0e63b4c1b74b44c1",
+   "intervals": [
+    [
+     0,
+     4
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "t": 11,
+   "hashes": 1024,
+   "n_proofs": 3,
+   "proved_hashes": 1000,
+   "replay_hashes": 24,
+   "bytes": 806148,
+   "sha256": "8a4ea3c3d221683d75a933647ebf57ab89ff730c3f6f0453acf6974773aabdcc",
+   "intervals": [
+    [
+     0,
+     4
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     8,
+     10
+    ]
+   ],
+   "ok": true
+  }
+ ]
+}

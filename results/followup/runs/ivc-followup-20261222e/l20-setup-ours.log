@@ -1,0 +1,79 @@
+/home/ubuntu/art2.tar.gz: OK
+/home/ubuntu/l20-ours-pkg.tar.gz: OK
+prover/hashchain/src/bin/background_sha256.rs: OK
+results/followup/ours_ivc.py: OK
++ cd prover/hashchain
++ cargo build --release --locked -j 12 --features hw-sha,heap --bin background_sha256 --bin replay_sha256
+   Compiling autocfg v1.5.2
+   Compiling version_check v0.9.5
+   Compiling proc-macro2 v1.0.107
+   Compiling typenum v1.20.1
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling zerocopy v0.8.66
+   Compiling rand_core v0.6.4
+   Compiling crossbeam-utils v0.8.23
+   Compiling crossbeam-epoch v0.9.21
+   Compiling find-msvc-tools v0.1.18
+   Compiling crossbeam-deque v0.8.8
+   Compiling cfg-if v1.0.5
+   Compiling shlex v2.0.1
+   Compiling cpufeatures v0.3.2
+   Compiling rayon-core v1.13.0
+   Compiling zmij v1.0.23
+   Compiling once_cell v1.21.4
+   Compiling serde_core v1.0.230
+   Compiling cc v1.14.0
+   Compiling allocator-api2 v0.2.22
+   Compiling generic-array v0.14.7
+   Compiling ahash v0.8.17
+   Compiling zeroize v1.9.2
+   Compiling either v1.19.0
+   Compiling num-traits v0.2.19
+   Compiling serde_json v1.0.157
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling cpufeatures v0.2.17
+   Compiling hashbrown v0.17.2
+   Compiling syn v2.0.119
+   Compiling syn v3.0.10
+   Compiling keccak v0.1.6
+   Compiling num-integer v0.1.47
+   Compiling hybrid-array v0.4.16
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling num-bigint v0.4.8
+   Compiling digest v0.10.7
+   Compiling sha3 v0.10.9
+   Compiling block-buffer v0.12.2
+   Compiling crypto-common v0.2.2
+   Compiling sha2-asm v0.6.4
+   Compiling rayon v1.12.0
+   Compiling sha2 v0.10.9
+   Compiling enum-ordinalize-derive v4.4.2
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.3
+   Compiling enum-ordinalize v4.4.2
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_chacha v0.3.1
+   Compiling rand v0.8.8
+   Compiling ark-serialize-derive v0.6.0
+   Compiling ark-ff-macros v0.6.0
+   Compiling educe v0.6.0
+   Compiling ark-ff-asm v0.6.0
+   Compiling ark-std v0.6.0
+   Compiling ark-serialize v0.6.0
+   Compiling ark-ff v0.6.0
+   Compiling ark-poly v0.6.0
+   Compiling ivc17 v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/prover)
+   Compiling ivc17-hashchain v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/prover/hashchain)
+    Finished `release` profile [optimized] target(s) in 50.75s
++ sha256sum prover/hashchain/target/release/background_sha256
++ python3 -IB scripts/run.py --fixtures
+native-paired-bcgm-g20 Verified saved presentation at 16384 in 32.10 ms. Passed 9 negative checks.
+native-t128 Verified saved presentation at 16384 in 29.62 ms. Passed 9 negative checks.
++ set +x
+[1/1] n=16384 low-memory rep=1
+   done checks_ok=True prover_s 82.6817 maxrss 132.3 MiB verify 31.66 ms 
+n=16384 low-memory runs=1 prover_s median 82.68 maxrss median 132.3 MiB verify median 31.66 ms
+{"out": "/home/ubuntu/results/ivc-followup-20261222e/l20-setup-ours/check-2p14", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["low-memory"]}}}

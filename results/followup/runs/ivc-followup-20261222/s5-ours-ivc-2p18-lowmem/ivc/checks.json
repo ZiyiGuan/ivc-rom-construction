@@ -1,0 +1,23 @@
+{
+ "same_bytes": {
+  "262144": {
+   "runs": 2,
+   "distinct": 1,
+   "ok": true,
+   "provers": [
+    "low-memory"
+   ]
+  }
+ },
+ "runs": {
+  "ours-lowmem-g20-cap8192-n262144-r1": {
+   "checks_ok": true,
+   "error": null
+  },
+  "ours-lowmem-g20-cap8192-n262144-r2": {
+   "checks_ok": true,
+   "error": null
+  }
+ },
+ "all_ok": true
+}

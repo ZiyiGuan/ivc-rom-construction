@@ -1,0 +1,46 @@
+{
+  "build": {
+    "debug_assertions": false,
+    "domain": "flock-sha256-chain-v1",
+    "env_PCS_TRACE": null,
+    "env_RAYON_NUM_THREADS": null,
+    "rayon_threads": 4,
+    "target_features": {
+      "avx2": true,
+      "avx512f": true,
+      "gfni": true,
+      "neon": false,
+      "pclmulqdq": true,
+      "sha": true,
+      "vpclmulqdq": true
+    }
+  },
+  "digest": "cff6a055443c520f3fe3b25c4a2e2bea7f1a5277cde9c99c8a91ad3325bf269f",
+  "every": 16384,
+  "full_ms_median": 0.782175,
+  "full_ms_runs": [
+    0.8181729999999999,
+    0.771891,
+    0.757982,
+    0.782175,
+    0.7851130000000001,
+    0.7977890000000001,
+    0.771607
+  ],
+  "h0": "0000000000000000000000000000000000000000000000000000000000000000",
+  "mode": "replay",
+  "n": 16384,
+  "ns_per_hash": 47.74017333984375,
+  "releases": [
+    {
+      "digest": "cff6a055443c520f3fe3b25c4a2e2bea7f1a5277cde9c99c8a91ad3325bf269f",
+      "hashes": 16384,
+      "new_hashes": 16384,
+      "new_ms": 0.789126,
+      "prefix_ms": 0.773606,
+      "t": 1
+    }
+  ],
+  "reps": 7,
+  "sha256_impl": "sha2 crate 0.10 (runtime CPU feature detection), as linked into the verifier"
+}

@@ -1,0 +1,233 @@
+Large SHA-256 leaves for the recursion tower ("compile, then recurse once"), for
+baselines/flock/recursive/big-leaf/run_big_leaf.py.
+Applies ON TOP OF baselines/flock/recursive/patches/sha256-tower.patch (SHA-256 1364a631...),
+against Flock d5050a6baaccec3270c0609dd74c9f8d75dd5f24, to an exported copy (patch -p1), never
+to baselines/flock/upstream.
+  * flock-core affine.rs: three AFFINE_LADDERS entries, (Fast, 20, 6), (Fast, 22, 5) and
+    (Fast, 24, 6), the leaves of 2^12, 2^14 and 2^16 hashes (m 27, 29, 31). Each was certified
+    with upstream scripts/affine_fold_params.py at its defaults; see big-leaf/README.md.
+    Leaves of 2^17 and 2^18 hashes (m 32, 33) use the registered (Fast, 25, 6), (Fast, 26, 6).
+  * tower/driver.rs: wall time per phase (leaf, first-level node, base, spine node), printed
+    to stderr as one TOWER_PHASE_TIMES line per tower when that variable is set. Timing only:
+    no proof byte changes (checked: 512-hash leaves, K = 8, same root bundle as stage 1).
+No other source change. One test is adjusted: the flock-core unit test
+  slim_affine_ladder_is_registered asserted that (FastAffine, 22, 5) is unregistered, which the new
+  (Fast, 22, 5) entry makes false; it now checks the lookup by value, and a new test pins the three
+  entries. Test code only (cfg(test)): binaries and proof bytes are unchanged.
+The tower code, its assertions and the stage 1 binding tag are untouched.
+
+diff -ruN a/crates/flock-core/src/pcs/ligerito/affine.rs b/crates/flock-core/src/pcs/ligerito/affine.rs
+--- a/crates/flock-core/src/pcs/ligerito/affine.rs
++++ b/crates/flock-core/src/pcs/ligerito/affine.rs
+@@ -213,6 +213,21 @@
+         &[4, 5, 5, 5, 6],
+     ),
+     ((LigeritoProfile::Slim, 22, 5), &[2, 4, 6, 8], &[4, 5, 5, 5]),
++    // BIG-LEAF PORT (baselines/flock/recursive/big-leaf,
++    // not upstream): three more Fast shapes for the SHA-256 tower's large
++    // leaves (2^12, 2^14 and 2^16 hashes = m 27, 29, 31). Each was
++    // certified round by round by `scripts/affine_fold_params.py` at its
++    // defaults (128-bit field, per-round target 128 bits, max m 40) on the
++    // NATIVE levels of the ladder (`level_shapes` over `native_ks`), the
++    // same check that reproduces every entry above; the fold bits are the
++    // per-level maxima it reports. m27 (native columns 14, 10, 6): at rate
++    // 1/32 the 2^6-column level has no certificate for rounds 2-4, at 1/64
++    // it needs 5 bits. m29 keeps the embedded m29 Fast initial_k = 5
++    // (native columns 17, 13, 9, 5); its last level's fourth round needs 6
++    // bits. m31 (native columns 18, 14, 10, 6).
++    ((LigeritoProfile::Fast, 20, 6), &[1, 3, 6], &[4, 5, 5]),
++    ((LigeritoProfile::Fast, 22, 5), &[1, 3, 5, 7], &[4, 5, 5, 6]),
++    ((LigeritoProfile::Fast, 24, 6), &[1, 3, 5, 7], &[4, 5, 5, 5]),
+ ];
+ 
+ /// The configs of an affine profile at a shape, or an error if none is
+@@ -2447,11 +2462,71 @@
+         assert_eq!(cfg.recursive_ks, [4, 4, 4]);
+         assert_eq!(cfg.recursive_log_msg_cols, [13, 9, 5]);
+         assert_eq!(cfg.fold_grinding_bits, [4, 5, 5, 5]);
+-        assert!(super::affine_ladder_for(super::LigeritoProfile::FastAffine, 22, 5).is_err());
++        // BIG-LEAF PORT: (Fast, 22, 5) is now registered (the 2^14-hash SHA-256
++        // leaf), so the lookup's profile-specificity is checked by value: the
++        // FastAffine ladder at (22, 5) is the Fast one, not the Slim outer's.
++        let (fast, _) = super::affine_ladder_for(super::LigeritoProfile::FastAffine, 22, 5)
++            .expect("m29 fast-affine (big-leaf port)");
++        assert_eq!(fast.log_inv_rates, [1, 3, 5, 7]);
++        assert_eq!(fast.fold_grinding_bits, [4, 5, 5, 6]);
+         assert!(super::affine_ladder_for(super::LigeritoProfile::SlimAffine, 25, 6).is_err());
+     }
+ 
++    /// BIG-LEAF PORT: the three added Fast entries as `affine_ladder_for`
++    /// builds them (native columns, Johnson query counts, fold bits from
++    /// `scripts/affine_fold_params.py`, batch grindings at each level's rate).
+     #[test]
++    fn big_leaf_fast_affine_ladders_are_registered() {
++        use super::LigeritoProfile::FastAffine;
++        type Row = (
++            usize,
++            usize,
++            &'static [usize],
++            &'static [usize],
++            &'static [usize],
++            &'static [usize],
++            &'static [usize],
++            &'static [usize],
++        );
++        let rows: [Row; 3] = [
++            (20, 6, &[1, 3, 6], &[10, 6], &[244, 79, 41], &[4, 5, 5], &[6, 7, 8], &[9, 9, 11]),
++            (
++                22,
++                5,
++                &[1, 3, 5, 7],
++                &[13, 9, 5],
++                &[244, 79, 48, 36],
++                &[4, 5, 5, 6],
++                &[6, 7, 8, 9],
++                &[9, 9, 10, 11],
++            ),
++            (
++                24,
++                6,
++                &[1, 3, 5, 7],
++                &[14, 10, 6],
++                &[244, 79, 48, 36],
++                &[4, 5, 5, 5],
++                &[6, 7, 8, 9],
++                &[9, 9, 10, 11],
++            ),
++        ];
++        for (log_n, k, rates, cols, queries, fold, claim, consistency) in rows {
++            let (cfg, _) = super::affine_ladder_for(FastAffine, log_n, k).expect("registered");
++            assert_eq!(cfg.log_inv_rates, rates, "({log_n}, {k}) rates");
++            assert_eq!(cfg.recursive_ks.len() + 1, rates.len(), "({log_n}, {k}) levels");
++            assert_eq!(cfg.recursive_log_msg_cols, cols, "({log_n}, {k}) columns");
++            assert_eq!(cfg.queries, queries, "({log_n}, {k}) queries");
++            assert_eq!(cfg.fold_grinding_bits, fold, "({log_n}, {k}) fold bits");
++            assert_eq!(cfg.claim_batch_grinding_bits, claim, "({log_n}, {k}) claim batch");
++            assert_eq!(
++                cfg.consistency_batch_grinding_bits, consistency,
++                "({log_n}, {k}) consistency batch"
++            );
++        }
++    }
++
++    #[test]
+     fn tampered_proofs_reject() {
+         let fx = fixture(1);
+         let one = F128::ONE;
+diff -ruN a/crates/flock-prover/src/tower/driver.rs b/crates/flock-prover/src/tower/driver.rs
+--- a/crates/flock-prover/src/tower/driver.rs
++++ b/crates/flock-prover/src/tower/driver.rs
+@@ -20,6 +20,8 @@
+ //! verify.
+ 
+ use std::thread::{ScopedJoinHandle, scope};
++// BIG-LEAF PORT: per-phase wall times for `TOWER_PHASE_TIMES=1` (stderr only).
++use std::time::Instant;
+ 
+ use flock_core::{
+     aggregate::Accumulator, circuit::Circuit, lincheck::LincheckCircuit, matrix_fold::MatrixClaim,
+@@ -212,6 +214,14 @@
+              n_leaves must be even and >= 4, got {n_leaves}"
+         );
+         assert_leaf_supported(cfg, blocks_per_leaf);
++        // BIG-LEAF PORT: wall time per phase, printed to stderr at the end
++        // when `TOWER_PHASE_TIMES` is set. Timing only: nothing here feeds a
++        // proof, so the root bytes are those of the untimed build.
++        let t_tower = Instant::now();
++        let mut ph_walk_wait: Vec<f64> = Vec::with_capacity(n_leaves);
++        let mut ph_leaf: Vec<f64> = Vec::with_capacity(n_leaves);
++        let mut ph_fl: Vec<f64> = Vec::with_capacity(n_leaves / 2);
++        let ms = |t: Instant| t.elapsed().as_secs_f64() * 1e3;
+         // ---- LEAVES + FIRST LEVEL, interleaved: prove a segment pair
+         // (each segment starts at the last h_end), fold it into its FL,
+         // drop the pair ----
+@@ -227,25 +237,31 @@
+             let mut even: Option<ChainProof> = None;
+             let mut h = h_start;
+             for i in 0..n_leaves {
++                let t_wait = Instant::now();
+                 let walk = match ahead.take() {
+                     Some(t) => t.join().expect("the chain walk thread"),
+                     None => walk_chain(cfg, h_start, blocks_per_leaf),
+                 };
++                ph_walk_wait.push(ms(t_wait));
+                 if i + 1 < n_leaves {
+                     let h_next = walk.h_end;
+                     ahead = Some(s.spawn(move || walk_chain(cfg, h_next, blocks_per_leaf)));
+                 }
++                let t_leaf = Instant::now();
+                 let cp = prove_chain_walk(cfg, checks, walk);
++                ph_leaf.push(ms(t_leaf));
+                 match even.take() {
+                     None => even = Some(cp),
+                     Some(cp0) => {
+                         h = cp.h_end;
++                        let t_fl = Instant::now();
+                         fls.push(build_first_level_node_k(
+                             cfg,
+                             checks,
+                             &shapes.fl,
+                             &[&cp0, &cp],
+                         ));
++                        ph_fl.push(ms(t_fl));
+                         // Leaf 0 survives as the lane's chain-side material
+                         // owner (one shape for every leaf); every other leaf
+                         // drops here.
+@@ -275,6 +291,7 @@
+         // ---- THE BASE: fresh-only over the LAST two FLs (the spine
+         // grows by prepending, so the base covers the chain's tail) ----
+         let k = fls.len();
++        let t_base = Instant::now();
+         let base = build_node_outer_with(
+             cfg,
+             checks,
+@@ -293,6 +310,8 @@
+             }),
+             None,
+         );
++        let ph_base = ms(t_base);
++        let mut ph_spine: Vec<f64> = Vec::with_capacity(k.saturating_sub(2));
+ 
+         // ---- THE SPINE: prepend the next-earlier FL, level by level ----
+         let (base, root) = if k == 2 {
+@@ -302,6 +321,7 @@
+             for i in (0..k - 2).rev() {
+                 let prev = cur.as_ref().unwrap_or(&base);
+                 let prev_lane = prev.lane_acc.clone().expect("the lane rides every level");
++                let t_node = Instant::now();
+                 let n = build_node_outer_with(
+                     cfg,
+                     checks,
+@@ -333,6 +353,7 @@
+                         "the spine converged and must stay converged"
+                     );
+                 }
++                ph_spine.push(ms(t_node));
+                 cur = Some(n); // the folded spine node drops here
+             }
+             (
+@@ -341,6 +362,24 @@
+             )
+         };
+ 
++        if std::env::var_os("TOWER_PHASE_TIMES").is_some() {
++            let list = |v: &[f64]| {
++                v.iter()
++                    .map(|x| format!("{x:.3}"))
++                    .collect::<Vec<_>>()
++                    .join(",")
++            };
++            eprintln!(
++                "TOWER_PHASE_TIMES {{\"n_leaves\":{n_leaves},\"blocks_per_leaf\":{blocks_per_leaf},\
++                 \"self_checks\":\"{checks:?}\",\"total_ms\":{:.3},\"walk_wait_ms\":[{}],\
++                 \"leaf_ms\":[{}],\"fl_ms\":[{}],\"base_ms\":{ph_base:.3},\"spine_ms\":[{}]}}",
++                ms(t_tower),
++                list(&ph_walk_wait),
++                list(&ph_leaf),
++                list(&ph_fl),
++                list(&ph_spine),
++            );
++        }
+         let fl = fls.into_iter().next().expect("FL 0");
+         Tower {
+             cfg,

@@ -1,0 +1,5 @@
+results/followup/ours_ivc.py: OK
+[1/1] n=1048576 cached rep=1
+   done checks_ok=True prover_s 4169.2841 maxrss 5380.1 MiB verify 1864.6 ms 
+n=1048576 cached     runs=1 prover_s median 4169.28 maxrss median 5380.1 MiB verify median 1864.60 ms
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/l20-ours-cached-2p20/ivc", "runs": 1, "all_ok": true, "same_bytes": {"1048576": {"runs": 1, "distinct": 1, "ok": true, "provers": ["cached"]}}}

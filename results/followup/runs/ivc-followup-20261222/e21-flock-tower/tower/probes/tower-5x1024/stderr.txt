@@ -1,0 +1,4 @@
+
+thread 'main' (169793) panicked at crates/flock-prover/src/tower/driver.rs:205:9:
+the tower pairs leaves into 2-ary FLs and roots at a node: n_leaves must be even and >= 4, got 5
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

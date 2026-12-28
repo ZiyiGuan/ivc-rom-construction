@@ -1,0 +1,267 @@
+{
+  "all_as_expected": true,
+  "cases": {
+    "bad_magic": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "bad magic: not a FLOCKPFX prefix proof",
+      "expect": "reject",
+      "stage": "parse"
+    },
+    "bitflip_in_proof": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "interval (0, 1024]: PcsOpen(Ligerito)",
+      "expect": "reject",
+      "stage": "proof"
+    },
+    "extra_interval": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "intervals (0,1024] (1024,2048] (2048,2304] (2304,2432] (2432,2496] (2496,2560] (2496,2560] differ from the schedule's (0,1024] (1024,2048] (2048,2304] (2304,2432] (2432,2496] (2496,2560]",
+      "expect": "reject",
+      "stage": "schedule"
+    },
+    "misaligned_interval_end": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "intervals (0,1023] (1024,2048] (2048,2304] (2304,2432] (2432,2496] (2496,2560] differ from the schedule's (0,1024] (1024,2048] (2048,2304] (2304,2432] (2432,2496] (2496,2560]",
+      "expect": "reject",
+      "stage": "schedule"
+    },
+    "missing_all_intervals": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "intervals  differ from the schedule's (0,1024] (1024,2048] (2048,2304] (2304,2432] (2432,2496] (2496,2560]",
+      "expect": "reject",
+      "stage": "schedule"
+    },
+    "missing_first_interval": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "intervals (1024,2048] (2048,2304] (2304,2432] (2432,2496] (2496,2560] differ from the schedule's (0,1024] (1024,2048] (2048,2304] (2304,2432] (2432,2496] (2496,2560]",
+      "expect": "reject",
+      "stage": "schedule"
+    },
+    "missing_last_interval": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "intervals (0,1024] (1024,2048] (2048,2304] (2304,2432] (2432,2496] differ from the schedule's (0,1024] (1024,2048] (2048,2304] (2304,2432] (2432,2496] (2496,2560]",
+      "expect": "reject",
+      "stage": "schedule"
+    },
+    "other_parameters_consistent_id": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "made for [flock-chain-prefix;version=1;domain=flock-sha256-chain-v1;flock=d5050a6baaccec3270c0609dd74c9f8d75dd5f24;pcs=ligerito-fast;statement=sha256-iterated-on-32-raw-bytes;schedule=dyadic-publications-ready-half-v1;every=100;min_hashes=4097;max_hashes=0;opt=0;h0=0000000000000000000000000000000000000000000000000000000000000000], verifier expects [flock-chain-prefix;version=1;domain=flock-sha256-chain-v1;flock=d5050a6baaccec3270c0609dd74c9f8d75dd5f24;pcs=ligerito-fast;statement=sha256-iterated-on-32-raw-bytes;schedule=dyadic-publications-ready-half-v1;every=100;min_hashes=4096;max_hashes=0;opt=0;h0=0000000000000000000000000000000000000000000000000000000000000000]",
+      "expect": "reject",
+      "stage": "params"
+    },
+    "reordered_intervals": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "intervals (1024,2048] (0,1024] (2048,2304] (2304,2432] (2432,2496] (2496,2560] differ from the schedule's (0,1024] (1024,2048] (2048,2304] (2304,2432] (2432,2496] (2496,2560]",
+      "expect": "reject",
+      "stage": "schedule"
+    },
+    "swapped_component_proofs": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "interval (0, 1024]: Zerocheck(InvalidGrindingNonce { which: \"initial\" })",
+      "expect": "reject",
+      "stage": "proof"
+    },
+    "trailing_byte_in_component": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "interval (0, 1024]: deserialize: Slice had bytes remaining after deserialization",
+      "expect": "reject",
+      "stage": "proof"
+    },
+    "trailing_byte_in_file": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "1 bytes after the last proof",
+      "expect": "reject",
+      "stage": "parse"
+    },
+    "truncated_component": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "interval (0, 1024]: deserialize: io error: unexpected end of file",
+      "expect": "reject",
+      "stage": "proof"
+    },
+    "truncated_file_before_interval_list": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "truncated at byte 148: n_intervals needs 4 bytes, 2 left",
+      "expect": "reject",
+      "stage": "parse"
+    },
+    "truncated_file_first_proof": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "truncated: proof 0 claims 499760 bytes, 249880 left",
+      "expect": "reject",
+      "stage": "parse"
+    },
+    "truncated_file_header": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "truncated at byte 68: h0 needs 32 bytes, 6 left",
+      "expect": "reject",
+      "stage": "parse"
+    },
+    "truncated_file_interval_list": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "truncated: 6 intervals need at least 144 more bytes, 8 left",
+      "expect": "reject",
+      "stage": "parse"
+    },
+    "truncated_file_last_byte": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "truncated: proof 5 claims 328664 bytes, 328663 left",
+      "expect": "reject",
+      "stage": "parse"
+    },
+    "unknown_flag": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "unknown flags 0x2",
+      "expect": "reject",
+      "stage": "params"
+    },
+    "unsupported_version": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "unsupported format version 2",
+      "expect": "reject",
+      "stage": "parse"
+    },
+    "untampered": {
+      "accepted": true,
+      "as_expected": true,
+      "err": null,
+      "expect": "accept",
+      "stage": "done"
+    },
+    "untampered_after": {
+      "accepted": true,
+      "as_expected": true,
+      "err": null,
+      "expect": "accept",
+      "stage": "done"
+    },
+    "verifier_other_every": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "made for [flock-chain-prefix;version=1;domain=flock-sha256-chain-v1;flock=d5050a6baaccec3270c0609dd74c9f8d75dd5f24;pcs=ligerito-fast;statement=sha256-iterated-on-32-raw-bytes;schedule=dyadic-publications-ready-half-v1;every=100;min_hashes=4096;max_hashes=0;opt=0;h0=0000000000000000000000000000000000000000000000000000000000000000], verifier expects [flock-chain-prefix;version=1;domain=flock-sha256-chain-v1;flock=d5050a6baaccec3270c0609dd74c9f8d75dd5f24;pcs=ligerito-fast;statement=sha256-iterated-on-32-raw-bytes;schedule=dyadic-publications-ready-half-v1;every=101;min_hashes=4096;max_hashes=0;opt=0;h0=0000000000000000000000000000000000000000000000000000000000000000]",
+      "expect": "reject",
+      "stage": "params"
+    },
+    "verifier_other_h0": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "made for [flock-chain-prefix;version=1;domain=flock-sha256-chain-v1;flock=d5050a6baaccec3270c0609dd74c9f8d75dd5f24;pcs=ligerito-fast;statement=sha256-iterated-on-32-raw-bytes;schedule=dyadic-publications-ready-half-v1;every=100;min_hashes=4096;max_hashes=0;opt=0;h0=0000000000000000000000000000000000000000000000000000000000000000], verifier expects [flock-chain-prefix;version=1;domain=flock-sha256-chain-v1;flock=d5050a6baaccec3270c0609dd74c9f8d75dd5f24;pcs=ligerito-fast;statement=sha256-iterated-on-32-raw-bytes;schedule=dyadic-publications-ready-half-v1;every=100;min_hashes=4096;max_hashes=0;opt=0;h0=8000000000000000000000000000000000000000000000000000000000000000]",
+      "expect": "reject",
+      "stage": "params"
+    },
+    "verifier_other_max_hashes": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "made for [flock-chain-prefix;version=1;domain=flock-sha256-chain-v1;flock=d5050a6baaccec3270c0609dd74c9f8d75dd5f24;pcs=ligerito-fast;statement=sha256-iterated-on-32-raw-bytes;schedule=dyadic-publications-ready-half-v1;every=100;min_hashes=4096;max_hashes=0;opt=0;h0=0000000000000000000000000000000000000000000000000000000000000000], verifier expects [flock-chain-prefix;version=1;domain=flock-sha256-chain-v1;flock=d5050a6baaccec3270c0609dd74c9f8d75dd5f24;pcs=ligerito-fast;statement=sha256-iterated-on-32-raw-bytes;schedule=dyadic-publications-ready-half-v1;every=100;min_hashes=4096;max_hashes=1073741824;opt=0;h0=0000000000000000000000000000000000000000000000000000000000000000]",
+      "expect": "reject",
+      "stage": "params"
+    },
+    "verifier_other_min_hashes": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "made for [flock-chain-prefix;version=1;domain=flock-sha256-chain-v1;flock=d5050a6baaccec3270c0609dd74c9f8d75dd5f24;pcs=ligerito-fast;statement=sha256-iterated-on-32-raw-bytes;schedule=dyadic-publications-ready-half-v1;every=100;min_hashes=4096;max_hashes=0;opt=0;h0=0000000000000000000000000000000000000000000000000000000000000000], verifier expects [flock-chain-prefix;version=1;domain=flock-sha256-chain-v1;flock=d5050a6baaccec3270c0609dd74c9f8d75dd5f24;pcs=ligerito-fast;statement=sha256-iterated-on-32-raw-bytes;schedule=dyadic-publications-ready-half-v1;every=100;min_hashes=4097;max_hashes=0;opt=0;h0=0000000000000000000000000000000000000000000000000000000000000000]",
+      "expect": "reject",
+      "stage": "params"
+    },
+    "verifier_other_opt": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "made for [flock-chain-prefix;version=1;domain=flock-sha256-chain-v1;flock=d5050a6baaccec3270c0609dd74c9f8d75dd5f24;pcs=ligerito-fast;statement=sha256-iterated-on-32-raw-bytes;schedule=dyadic-publications-ready-half-v1;every=100;min_hashes=4096;max_hashes=0;opt=0;h0=0000000000000000000000000000000000000000000000000000000000000000], verifier expects [flock-chain-prefix;version=1;domain=flock-sha256-chain-v1;flock=d5050a6baaccec3270c0609dd74c9f8d75dd5f24;pcs=ligerito-fast;statement=sha256-iterated-on-32-raw-bytes;schedule=dyadic-publications-ready-half-v1;every=100;min_hashes=4096;max_hashes=0;opt=1;h0=0000000000000000000000000000000000000000000000000000000000000000]",
+      "expect": "reject",
+      "stage": "params"
+    },
+    "wrong_boundary_state": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "interval (0, 1024]: Zerocheck(InvalidGrindingNonce { which: \"initial\" })",
+      "expect": "reject",
+      "stage": "proof"
+    },
+    "wrong_count_minus_one": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "the chain does not reach the claimed digest",
+      "expect": "reject",
+      "stage": "endpoint"
+    },
+    "wrong_count_next_release": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "the chain does not reach the claimed digest",
+      "expect": "reject",
+      "stage": "endpoint"
+    },
+    "wrong_count_plus_one": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "the chain does not reach the claimed digest",
+      "expect": "reject",
+      "stage": "endpoint"
+    },
+    "wrong_endpoint": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "the chain does not reach the claimed digest",
+      "expect": "reject",
+      "stage": "endpoint"
+    },
+    "wrong_initial_state": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "made for [flock-chain-prefix;version=1;domain=flock-sha256-chain-v1;flock=d5050a6baaccec3270c0609dd74c9f8d75dd5f24;pcs=ligerito-fast;statement=sha256-iterated-on-32-raw-bytes;schedule=dyadic-publications-ready-half-v1;every=100;min_hashes=4096;max_hashes=0;opt=0;h0=8000000000000000000000000000000000000000000000000000000000000000], verifier expects [flock-chain-prefix;version=1;domain=flock-sha256-chain-v1;flock=d5050a6baaccec3270c0609dd74c9f8d75dd5f24;pcs=ligerito-fast;statement=sha256-iterated-on-32-raw-bytes;schedule=dyadic-publications-ready-half-v1;every=100;min_hashes=4096;max_hashes=0;opt=0;h0=0000000000000000000000000000000000000000000000000000000000000000]",
+      "expect": "reject",
+      "stage": "params"
+    },
+    "wrong_param_id": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "param_id does not match the parameters",
+      "expect": "reject",
+      "stage": "params"
+    },
+    "wrong_release_number": {
+      "accepted": false,
+      "as_expected": true,
+      "err": "262144 hashes cannot end publication 2623 when publications end every 100 hashes",
+      "expect": "reject",
+      "stage": "schedule"
+    }
+  },
+  "file": "/home/ubuntu/results/ivc-followup-20261222c/l20-flock-prefix-2p18-cutoffs/prefix/flock-inc-n262144-cut4096-r1/prover/prefixes/pfx-2622.bin",
+  "hashes": 262144,
+  "mode": "prefix-tamper",
+  "n_intervals": 6,
+  "params": {
+    "every": 100,
+    "format_version": 1,
+    "h0": "0000000000000000000000000000000000000000000000000000000000000000",
+    "max_hashes": 0,
+    "min_hashes": 4096,
+    "opt": false,
+    "param_id": "72d74343fc8bdfc0a14906dcd41bcbcc0eb03c203176a9bbeb3d7e40130e4884",
+    "param_string": "flock-chain-prefix;version=1;domain=flock-sha256-chain-v1;flock=d5050a6baaccec3270c0609dd74c9f8d75dd5f24;pcs=ligerito-fast;statement=sha256-iterated-on-32-raw-bytes;schedule=dyadic-publications-ready-half-v1;every=100;min_hashes=4096;max_hashes=0;opt=0;h0=0000000000000000000000000000000000000000000000000000000000000000",
+    "schedule": "dyadic-publications-ready-half-v1"
+  },
+  "skipped_not_applicable": [],
+  "t": 2622
+}

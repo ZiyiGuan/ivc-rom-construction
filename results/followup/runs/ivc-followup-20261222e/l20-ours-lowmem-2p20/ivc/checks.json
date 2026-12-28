@@ -1,0 +1,30 @@
+{
+ "same_bytes": {
+  "1048576": {
+   "runs": 1,
+   "distinct": 1,
+   "ok": true,
+   "provers": [
+    "low-memory"
+   ]
+  }
+ },
+ "runs": {
+  "ours-lowmem-g20-cap8192-n1048576-r1": {
+   "checks_ok": true,
+   "error": null
+  }
+ },
+ "all_ok": true,
+ "provisional_reference": {
+  "1048576": {
+   "public_bytes": 19828791,
+   "negative_checks": 9,
+   "updates": 10486,
+   "presentation_sha256": "ad0607fadd8a5b8972d3f12503382ca0f794396dec2d6b8606101915a143d848",
+   "publications_sha256": "a20f6c89205ccea2533a3ea44275fbe82ab7bb5e8903dccc73bd84f10b19c425",
+   "publication_bytes_sum": 103569046129,
+   "from_run": "ours-lowmem-g20-cap8192-n1048576-r1"
+  }
+ }
+}

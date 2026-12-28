@@ -1,0 +1,19 @@
+[1/9] n=262144 cutoff=quarter rep=1
+   done checks_ok=True prover 26.41s final 2470060 B
+[2/9] n=262144 cutoff=16384 rep=1
+   done checks_ok=True prover 14.23s final 1443828 B
+[3/9] n=262144 cutoff=65536 rep=1
+   done checks_ok=True prover 5.56s final 999788 B
+[4/9] n=262144 cutoff=16384 rep=2
+   done checks_ok=True prover 14.58s final 1443828 B
+[5/9] n=262144 cutoff=65536 rep=2
+   done checks_ok=True prover 5.50s final 999788 B
+[6/9] n=262144 cutoff=quarter rep=2
+   done checks_ok=True prover 26.46s final 2470060 B
+[7/9] n=262144 cutoff=65536 rep=3
+   done checks_ok=True prover 5.54s final 999788 B
+[8/9] n=262144 cutoff=quarter rep=3
+   done checks_ok=True prover 26.87s final 2470060 B
+[9/9] n=262144 cutoff=16384 rep=3
+   done checks_ok=True prover 14.41s final 1443828 B
+{"out": "/home/ubuntu/results/ivc-followup-20261222c/l20-flock-prefix-2p18-cutoffs/prefix", "runs": 9, "all_ok": true}

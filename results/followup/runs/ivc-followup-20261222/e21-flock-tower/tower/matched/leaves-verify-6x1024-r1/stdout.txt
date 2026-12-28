@@ -1,0 +1,232 @@
+{
+  "blocks_per_leaf": 1024,
+  "build": {
+    "debug_assertions": false,
+    "env_RAYON_NUM_THREADS": "4",
+    "env_TOWER_LEAF_ZC": null,
+    "env_TOWER_OUTER_ZC": null,
+    "leaf_zerocheck": "rs",
+    "neon": false,
+    "os": "linux",
+    "rayon_threads": 4,
+    "target_arch": "x86_64"
+  },
+  "bytes": 1674832,
+  "cmd": "leaves-verify",
+  "leaf": {
+    "blocks_per_leaf": 1024,
+    "circuit_digest": "f7a065447042245cccc573887e714d1a9f754583a7d0f120c9753e51d6037fa3",
+    "dense_m": 24,
+    "log_batch_size": 6,
+    "nu": 10,
+    "num_lanes": 46,
+    "pcs_prover_config_ok": true,
+    "profile": "fast-affine",
+    "registry_digest": "c2a387fffa3d06ccf25e341c2faa4e5d9b62015fc3f74a8364206ff08abb24a3",
+    "setup_ms": {
+      "block_r1cs_ms": 0.41550400000000004,
+      "csc_lincheck_ms": 278.81971799999997,
+      "shape_ms": 1094.313562
+    },
+    "zerocheck": "rs"
+  },
+  "maxrss_bytes": 702783488,
+  "maxrss_bytes_after_setup": 702783488,
+  "read_s": 0.000580896,
+  "runs": [
+    {
+      "detail": {
+        "bytes": 1674832,
+        "n_leaves": 6,
+        "parse_ms": 0.327899,
+        "per_leaf_verify_ms": [
+          28.197861,
+          10.160015,
+          10.167556,
+          10.087227,
+          9.970716,
+          10.052745999999999
+        ],
+        "statement": {
+          "h_end": "a4e416861fe8b512549fd2ffc87a666cb96e6832770088c769b3e701cf74fbfbc0de4d968686d3e0b4aadea082a4f2fb4d55c45b16ce0265e690f19ff652c2a7",
+          "h_start": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "n_blocks": 6144
+        },
+        "total_ms": 78.966685
+      },
+      "verify_s": 0.079010063
+    },
+    {
+      "detail": {
+        "bytes": 1674832,
+        "n_leaves": 6,
+        "parse_ms": 0.296378,
+        "per_leaf_verify_ms": [
+          9.962206,
+          9.846157,
+          9.800839,
+          10.05657,
+          9.983341999999999,
+          10.074632999999999
+        ],
+        "statement": {
+          "h_end": "a4e416861fe8b512549fd2ffc87a666cb96e6832770088c769b3e701cf74fbfbc0de4d968686d3e0b4aadea082a4f2fb4d55c45b16ce0265e690f19ff652c2a7",
+          "h_start": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "n_blocks": 6144
+        },
+        "total_ms": 60.021919
+      },
+      "verify_s": 0.060069238
+    },
+    {
+      "detail": {
+        "bytes": 1674832,
+        "n_leaves": 6,
+        "parse_ms": 0.295843,
+        "per_leaf_verify_ms": [
+          9.963804999999999,
+          9.960808,
+          10.016727,
+          10.436428,
+          9.976225999999999,
+          9.939646999999999
+        ],
+        "statement": {
+          "h_end": "a4e416861fe8b512549fd2ffc87a666cb96e6832770088c769b3e701cf74fbfbc0de4d968686d3e0b4aadea082a4f2fb4d55c45b16ce0265e690f19ff652c2a7",
+          "h_start": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "n_blocks": 6144
+        },
+        "total_ms": 60.591548
+      },
+      "verify_s": 0.060638424
+    },
+    {
+      "detail": {
+        "bytes": 1674832,
+        "n_leaves": 6,
+        "parse_ms": 0.295419,
+        "per_leaf_verify_ms": [
+          10.298557,
+          10.186877,
+          9.936075,
+          9.970612000000001,
+          10.171251,
+          9.992799
+        ],
+        "statement": {
+          "h_end": "a4e416861fe8b512549fd2ffc87a666cb96e6832770088c769b3e701cf74fbfbc0de4d968686d3e0b4aadea082a4f2fb4d55c45b16ce0265e690f19ff652c2a7",
+          "h_start": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "n_blocks": 6144
+        },
+        "total_ms": 60.853607
+      },
+      "verify_s": 0.060870721
+    },
+    {
+      "detail": {
+        "bytes": 1674832,
+        "n_leaves": 6,
+        "parse_ms": 0.29444,
+        "per_leaf_verify_ms": [
+          10.159459,
+          10.351357,
+          10.216139,
+          10.077945,
+          10.648907000000001,
+          10.091303
+        ],
+        "statement": {
+          "h_end": "a4e416861fe8b512549fd2ffc87a666cb96e6832770088c769b3e701cf74fbfbc0de4d968686d3e0b4aadea082a4f2fb4d55c45b16ce0265e690f19ff652c2a7",
+          "h_start": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "n_blocks": 6144
+        },
+        "total_ms": 61.841691
+      },
+      "verify_s": 0.061892646
+    }
+  ],
+  "setup_s": 1.373552119,
+  "statement": {
+    "h_end": "a4e416861fe8b512549fd2ffc87a666cb96e6832770088c769b3e701cf74fbfbc0de4d968686d3e0b4aadea082a4f2fb4d55c45b16ce0265e690f19ff652c2a7",
+    "h_start": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "n_blocks": 6144
+  },
+  "tamper": {
+    "all_rejected": true,
+    "cases": [
+      {
+        "case": "interior boundary state h_1 flipped",
+        "error": "leaf 0: Zerocheck(InvalidGrindingNonce { which: \"initial\" })",
+        "ms": 1.354784,
+        "rejected": true
+      },
+      {
+        "case": "final state flipped, claim open",
+        "error": "leaf 5: Zerocheck(InvalidGrindingNonce { which: \"initial\" })",
+        "ms": 51.254531,
+        "rejected": true
+      },
+      {
+        "case": "initial state flipped",
+        "error": "leaf 0: Zerocheck(InvalidGrindingNonce { which: \"initial\" })",
+        "ms": 0.7690419999999999,
+        "rejected": true
+      },
+      {
+        "case": "leaf proofs 0 and 1 swapped",
+        "error": "leaf 0: Zerocheck(InvalidGrindingNonce { which: \"initial\" })",
+        "ms": 0.714214,
+        "rejected": true
+      },
+      {
+        "case": "last leaf dropped (claim kept)",
+        "error": "statement: h_end differs from the claim",
+        "ms": 51.323625,
+        "rejected": true
+      },
+      {
+        "case": "leaf 1 removed, states closed up",
+        "error": "leaf 0: Zerocheck(InvalidGrindingNonce { which: \"initial\" })",
+        "ms": 0.8110959999999999,
+        "rejected": true
+      },
+      {
+        "case": "leaf 1 appended again",
+        "error": "leaf 6: Zerocheck(InvalidGrindingNonce { which: \"initial\" })",
+        "ms": 60.971194,
+        "rejected": true
+      },
+      {
+        "case": "proof byte flipped mid leaf 1",
+        "error": "leaf 1: PcsOpen(Ligerito)",
+        "ms": 19.795869,
+        "rejected": true
+      },
+      {
+        "case": "truncated by one byte",
+        "error": "truncated at byte 1395780",
+        "ms": 0.19311,
+        "rejected": true
+      },
+      {
+        "case": "honest list, wrong claimed count",
+        "error": "statement: count 6144 differs from the claim 7168",
+        "ms": 60.179991,
+        "rejected": true
+      },
+      {
+        "case": "honest list, wrong claimed h_end",
+        "error": "statement: h_end differs from the claim",
+        "ms": 61.016065000000005,
+        "rejected": true
+      }
+    ]
+  },
+  "verify_s": [
+    0.079010063,
+    0.060069238,
+    0.060638424,
+    0.060870721,
+    0.061892646
+  ]
+}

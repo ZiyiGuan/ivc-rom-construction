@@ -1,0 +1,10 @@
+B=    10:  1639 publications (last 4 hashes)  prove 39.72 s  prover 40.05 s  self-verify 17.60 s  bytes 174955509  longest update 3235.7 ms  final verify 28.29 ms
+B=   100:   164 publications (last 84 hashes)  prove 39.57 s  prover 39.88 s  self-verify 1.77 s  bytes 17622114  longest update 3227.4 ms  final verify 28.21 ms
+B=  1000:    17 publications (last 384 hashes)  prove 39.58 s  prover 39.90 s  self-verify 0.20 s  bytes 1989545  longest update 10156.2 ms  final verify 28.30 ms
+B= 16384:     1 publications (last 16384 hashes)  prove 39.59 s  prover 39.88 s  self-verify 0.03 s  bytes 284175  longest update 39594.5 ms  final verify 28.17 ms
+Same final proof 6f5af31c418c69b91a6ddece96ca93704db7b7d810003110ef16a4b6311182e7 at every cadence; 201 common prefixes agree (state, certificates, replay, size).
+B=    10:  1639 publications (last 4 hashes)  prove 71.30 s  prover 71.61 s  self-verify 17.62 s  bytes 174955509  longest update 5079.7 ms  final verify 28.18 ms
+B=   100:   164 publications (last 84 hashes)  prove 70.22 s  prover 70.50 s  self-verify 1.78 s  bytes 17622114  longest update 10793.7 ms  final verify 28.27 ms
+B=  1000:    17 publications (last 384 hashes)  prove 70.35 s  prover 70.63 s  self-verify 0.20 s  bytes 1989545  longest update 25998.2 ms  final verify 28.14 ms
+B= 16384:     1 publications (last 16384 hashes)  prove 69.69 s  prover 69.94 s  self-verify 0.03 s  bytes 284175  longest update 69687.2 ms  final verify 28.37 ms
+Same final proof 6f5af31c418c69b91a6ddece96ca93704db7b7d810003110ef16a4b6311182e7 at every cadence; 201 common prefixes agree (state, certificates, replay, size).

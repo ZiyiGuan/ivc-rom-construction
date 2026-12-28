@@ -1,0 +1,35 @@
+test fast::tests::transpose_and_forward ... ok
+test local::fast::tests::top_input_matches_arkworks ... ok
+test local::grouped::tests::grid_messages_match_direct_sums ... ok
+test local::grouped::tests::schedules_cover_every_round ... ok
+test local::grouped::tests::packed_kernels_match_scalar ... ok
+test machine::cut_starts_tests::early_exit_keeps_the_retained_trace ... ok
+test machine::kept_tests::kept_input_equals_restored_input ... ok
+test machine::packed_trace_tests::signed_cell_round_trip ... ok
+test ntt::tests::coset_rows_match_arkworks ... ok
+test ntt::tests::stage_twiddles ... ok
+test local::fast::tests::fast_wire_matches_arkworks ... ok
+test simd::tests::arithmetic_matches_gl ... ok
+test simd::tests::base_grids_match_gl ... ok
+test simd::tests::block_sums_match_gl ... ok
+test simd::tests::gather_and_spread ... ok
+test simd::tests::grids_match_gl ... ok
+test simd::tests::instructions_match_the_model ... ok
+test simd::tests::longest_layer_rows_match_gl ... ok
+test simd::tests::moments_match_gl ... ok
+test simd::tests::scaled_sums_and_loads_match_gl ... ok
+test simd::tests::rounds_and_folds_match_gl ... ok
+test local::fast::tests::packed_passes_match_scalar ... ok
+test ntt::tests::packed_cosets_match_scalar ... ok
+test machine::packed_trace_tests::deep_packed_trace_matches_dense ... ok
+test machine::tests::wrong_transition_with_consistent_authentication ... ok
+test result: ok. 104 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 9.29s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.77s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.78s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

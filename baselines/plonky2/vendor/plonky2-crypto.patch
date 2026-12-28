@@ -1,0 +1,360 @@
+diff -ru vendor-src/wisdomroot/plonky2-crypto-d57970bd3e1ec8b7821b71b7b4fb4f8f4773b4dd/src/nonnative/gadgets/biguint.rs vendor/plonky2-crypto/src/nonnative/gadgets/biguint.rs
+--- vendor-src/wisdomroot/plonky2-crypto-d57970bd3e1ec8b7821b71b7b4fb4f8f4773b4dd/src/nonnative/gadgets/biguint.rs	2025-06-06 03:12:07
++++ vendor/plonky2-crypto/src/nonnative/gadgets/biguint.rs	2026-12-18 12:11:42
+@@ -465,7 +465,7 @@
+     }
+ 
+     fn id(&self) -> String {
+-        todo!()
++        format!("{self:?}")
+     }
+ 
+     fn serialize(&self, _dst: &mut Vec<u8>, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<()> {
+diff -ru vendor-src/wisdomroot/plonky2-crypto-d57970bd3e1ec8b7821b71b7b4fb4f8f4773b4dd/src/u32/gadgets/arithmetic_u32.rs vendor/plonky2-crypto/src/u32/gadgets/arithmetic_u32.rs
+--- vendor-src/wisdomroot/plonky2-crypto-d57970bd3e1ec8b7821b71b7b4fb4f8f4773b4dd/src/u32/gadgets/arithmetic_u32.rs	2025-06-06 03:12:07
++++ vendor/plonky2-crypto/src/u32/gadgets/arithmetic_u32.rs	2026-12-18 12:11:42
+@@ -263,7 +263,7 @@
+     }
+ 
+     fn id(&self) -> String {
+-        todo!()
++        format!("{self:?}")
+     }
+ 
+     fn serialize(&self, _dst: &mut Vec<u8>, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<()> {
+diff -ru vendor-src/wisdomroot/plonky2-crypto-d57970bd3e1ec8b7821b71b7b4fb4f8f4773b4dd/src/u32/gates/add_many_u32.rs vendor/plonky2-crypto/src/u32/gates/add_many_u32.rs
+--- vendor-src/wisdomroot/plonky2-crypto-d57970bd3e1ec8b7821b71b7b4fb4f8f4773b4dd/src/u32/gates/add_many_u32.rs	2025-06-06 03:12:07
++++ vendor/plonky2-crypto/src/u32/gates/add_many_u32.rs	2026-12-18 12:11:35
+@@ -272,14 +272,18 @@
+         self.num_ops * (3 + Self::num_limbs())
+     }
+ 
+-    fn serialize(&self, _dst: &mut Vec<u8>, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<()> {
+-        todo!()
++    fn serialize(&self, dst: &mut Vec<u8>, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<()> {
++        plonky2::util::serialization::Write::write_usize(dst, self.num_addends)?;
++        plonky2::util::serialization::Write::write_usize(dst, self.num_ops)?;
++        Ok(())
+     }
+ 
+-    fn deserialize(_src: &mut plonky2::util::serialization::Buffer, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<Self>
++    fn deserialize(src: &mut plonky2::util::serialization::Buffer, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<Self>
+     where
+         Self: Sized {
+-        todo!()
++        let num_addends = plonky2::util::serialization::Read::read_usize(src)?;
++        let num_ops = plonky2::util::serialization::Read::read_usize(src)?;
++        Ok(Self { num_addends, num_ops, _phantom: core::marker::PhantomData })
+     }
+ }
+ 
+@@ -357,7 +361,7 @@
+     }
+ 
+     fn id(&self) -> String {
+-        todo!()
++        format!("{self:?}")
+     }
+ 
+     fn serialize(&self, _dst: &mut Vec<u8>, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<()> {
+diff -ru vendor-src/wisdomroot/plonky2-crypto-d57970bd3e1ec8b7821b71b7b4fb4f8f4773b4dd/src/u32/gates/arithmetic_u32.rs vendor/plonky2-crypto/src/u32/gates/arithmetic_u32.rs
+--- vendor-src/wisdomroot/plonky2-crypto-d57970bd3e1ec8b7821b71b7b4fb4f8f4773b4dd/src/u32/gates/arithmetic_u32.rs	2025-06-06 03:12:07
++++ vendor/plonky2-crypto/src/u32/gates/arithmetic_u32.rs	2026-12-18 12:11:35
+@@ -277,14 +277,16 @@
+         self.num_ops * (4 + Self::num_limbs())
+     }
+ 
+-    fn serialize(&self, _dst: &mut Vec<u8>, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<()> {
+-        todo!()
++    fn serialize(&self, dst: &mut Vec<u8>, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<()> {
++        plonky2::util::serialization::Write::write_usize(dst, self.num_ops)?;
++        Ok(())
+     }
+ 
+-    fn deserialize(_src: &mut plonky2::util::serialization::Buffer, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<Self>
++    fn deserialize(src: &mut plonky2::util::serialization::Buffer, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<Self>
+     where
+         Self: Sized {
+-        todo!()
++        let num_ops = plonky2::util::serialization::Read::read_usize(src)?;
++        Ok(Self { num_ops, _phantom: core::marker::PhantomData })
+     }
+ }
+ 
+@@ -429,7 +431,7 @@
+     }
+ 
+     fn id(&self) -> String {
+-        todo!()
++        format!("{self:?}")
+     }
+ 
+     fn serialize(&self, _dst: &mut Vec<u8>, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<()> {
+diff -ru vendor-src/wisdomroot/plonky2-crypto-d57970bd3e1ec8b7821b71b7b4fb4f8f4773b4dd/src/u32/gates/comparison.rs vendor/plonky2-crypto/src/u32/gates/comparison.rs
+--- vendor-src/wisdomroot/plonky2-crypto-d57970bd3e1ec8b7821b71b7b4fb4f8f4773b4dd/src/u32/gates/comparison.rs	2025-06-06 03:12:07
++++ vendor/plonky2-crypto/src/u32/gates/comparison.rs	2026-12-18 12:11:35
+@@ -315,14 +315,18 @@
+         6 + 5 * self.num_chunks + self.chunk_bits()
+     }
+ 
+-    fn serialize(&self, _dst: &mut Vec<u8>, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<()> {
+-        todo!()
++    fn serialize(&self, dst: &mut Vec<u8>, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<()> {
++        plonky2::util::serialization::Write::write_usize(dst, self.num_bits)?;
++        plonky2::util::serialization::Write::write_usize(dst, self.num_chunks)?;
++        Ok(())
+     }
+ 
+-    fn deserialize(_src: &mut plonky2::util::serialization::Buffer, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<Self>
++    fn deserialize(src: &mut plonky2::util::serialization::Buffer, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<Self>
+     where
+         Self: Sized {
+-        todo!()
++        let num_bits = plonky2::util::serialization::Read::read_usize(src)?;
++        let num_chunks = plonky2::util::serialization::Read::read_usize(src)?;
++        Ok(Self { num_bits, num_chunks, _phantom: core::marker::PhantomData })
+     }
+ }
+ 
+@@ -530,7 +534,7 @@
+     }
+ 
+     fn id(&self) -> String {
+-        todo!()
++        format!("{self:?}")
+     }
+ 
+     fn serialize(&self, _dst: &mut Vec<u8>, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<()> {
+diff -ru vendor-src/wisdomroot/plonky2-crypto-d57970bd3e1ec8b7821b71b7b4fb4f8f4773b4dd/src/u32/gates/interleave_u32.rs vendor/plonky2-crypto/src/u32/gates/interleave_u32.rs
+--- vendor-src/wisdomroot/plonky2-crypto-d57970bd3e1ec8b7821b71b7b4fb4f8f4773b4dd/src/u32/gates/interleave_u32.rs	2025-06-06 03:12:07
++++ vendor/plonky2-crypto/src/u32/gates/interleave_u32.rs	2026-12-18 12:11:35
+@@ -219,14 +219,16 @@
+         self.num_ops * (Self::NUM_BITS + 1 + 1)
+     }
+ 
+-    fn serialize(&self, _dst: &mut Vec<u8>, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<()> {
+-        todo!()
++    fn serialize(&self, dst: &mut Vec<u8>, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<()> {
++        plonky2::util::serialization::Write::write_usize(dst, self.num_ops)?;
++        Ok(())
+     }
+ 
+-    fn deserialize(_src: &mut plonky2::util::serialization::Buffer, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<Self>
++    fn deserialize(src: &mut plonky2::util::serialization::Buffer, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<Self>
+     where
+         Self: Sized {
+-        todo!()
++        let num_ops = plonky2::util::serialization::Read::read_usize(src)?;
++        Ok(Self { num_ops })
+     }
+ }
+ 
+@@ -315,7 +317,7 @@
+     }
+ 
+     fn id(&self) -> String {
+-        todo!()
++        format!("{self:?}")
+     }
+ 
+     fn serialize(&self, _dst: &mut Vec<u8>, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<()> {
+diff -ru vendor-src/wisdomroot/plonky2-crypto-d57970bd3e1ec8b7821b71b7b4fb4f8f4773b4dd/src/u32/gates/range_check_u32.rs vendor/plonky2-crypto/src/u32/gates/range_check_u32.rs
+--- vendor-src/wisdomroot/plonky2-crypto-d57970bd3e1ec8b7821b71b7b4fb4f8f4773b4dd/src/u32/gates/range_check_u32.rs	2025-06-06 03:12:07
++++ vendor/plonky2-crypto/src/u32/gates/range_check_u32.rs	2026-12-18 12:11:35
+@@ -164,14 +164,16 @@
+         self.num_input_limbs * (1 + self.aux_limbs_per_input_limb())
+     }
+ 
+-    fn serialize(&self, _dst: &mut Vec<u8>, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<()> {
+-        todo!()
++    fn serialize(&self, dst: &mut Vec<u8>, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<()> {
++        plonky2::util::serialization::Write::write_usize(dst, self.num_input_limbs)?;
++        Ok(())
+     }
+ 
+-    fn deserialize(_src: &mut plonky2::util::serialization::Buffer, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<Self>
++    fn deserialize(src: &mut plonky2::util::serialization::Buffer, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<Self>
+     where
+         Self: Sized {
+-        todo!()
++        let num_input_limbs = plonky2::util::serialization::Read::read_usize(src)?;
++        Ok(Self { num_input_limbs, _phantom: core::marker::PhantomData })
+     }
+ }
+ 
+@@ -218,7 +220,7 @@
+     }
+ 
+     fn id(&self) -> String {
+-        todo!()
++        format!("{self:?}")
+     }
+ 
+     fn serialize(&self, _dst: &mut Vec<u8>, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<()> {
+diff -ru vendor-src/wisdomroot/plonky2-crypto-d57970bd3e1ec8b7821b71b7b4fb4f8f4773b4dd/src/u32/gates/subtraction_u32.rs vendor/plonky2-crypto/src/u32/gates/subtraction_u32.rs
+--- vendor-src/wisdomroot/plonky2-crypto-d57970bd3e1ec8b7821b71b7b4fb4f8f4773b4dd/src/u32/gates/subtraction_u32.rs	2025-06-06 03:12:07
++++ vendor/plonky2-crypto/src/u32/gates/subtraction_u32.rs	2026-12-18 12:11:35
+@@ -223,14 +223,16 @@
+         self.num_ops * (3 + Self::num_limbs())
+     }
+ 
+-    fn serialize(&self, _dst: &mut Vec<u8>, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<()> {
+-        todo!()
++    fn serialize(&self, dst: &mut Vec<u8>, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<()> {
++        plonky2::util::serialization::Write::write_usize(dst, self.num_ops)?;
++        Ok(())
+     }
+ 
+-    fn deserialize(_src: &mut plonky2::util::serialization::Buffer, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<Self>
++    fn deserialize(src: &mut plonky2::util::serialization::Buffer, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<Self>
+     where
+         Self: Sized {
+-        todo!()
++        let num_ops = plonky2::util::serialization::Read::read_usize(src)?;
++        Ok(Self { num_ops, _phantom: core::marker::PhantomData })
+     }
+ }
+ 
+@@ -347,7 +349,7 @@
+     }
+ 
+     fn id(&self) -> String {
+-        todo!()
++        format!("{self:?}")
+     }
+ 
+     fn serialize(&self, _dst: &mut Vec<u8>, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<()> {
+diff -ru vendor-src/wisdomroot/plonky2-crypto-d57970bd3e1ec8b7821b71b7b4fb4f8f4773b4dd/src/u32/gates/uninterleave_to_b32.rs vendor/plonky2-crypto/src/u32/gates/uninterleave_to_b32.rs
+--- vendor-src/wisdomroot/plonky2-crypto-d57970bd3e1ec8b7821b71b7b4fb4f8f4773b4dd/src/u32/gates/uninterleave_to_b32.rs	2025-06-06 03:12:07
++++ vendor/plonky2-crypto/src/u32/gates/uninterleave_to_b32.rs	2026-12-18 12:11:35
+@@ -135,6 +135,9 @@
+             constraints.push(computed_x_evens - x_evens);
+             constraints.push(computed_x_odds - x_odds);
+ 
++            // Check 4 (added): the top two-bit slot is not 0b11, which makes the 64-bit decomposition canonical.
++            constraints.push(bits[0] * bits[1]);
++
+             // Check 3: Range check the targets in the decomposition
+             for bit in bits.iter() {
+                 constraints.push(
+@@ -188,6 +191,9 @@
+             constraints.push(builder.sub_extension(computed_x_evens, x_evens));
+             constraints.push(builder.sub_extension(computed_x_odds, x_odds));
+ 
++            // Check 4 (added): the top two-bit slot is not 0b11, which makes the 64-bit decomposition canonical.
++            constraints.push(builder.mul_extension(bits[0], bits[1]));
++
+             // Check 3: Range check the targets in the decomposition
+             for bit in bits {
+                 constraints.push({
+@@ -253,17 +259,19 @@
+     }
+ 
+     fn num_constraints(&self) -> usize {
+-        self.num_ops * (Self::NUM_BITS + 1 + 2)
++        self.num_ops * (Self::NUM_BITS + 1 + 2 + 1)
+     }
+ 
+-    fn serialize(&self, _dst: &mut Vec<u8>, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<()> {
+-        todo!()
++    fn serialize(&self, dst: &mut Vec<u8>, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<()> {
++        plonky2::util::serialization::Write::write_usize(dst, self.num_ops)?;
++        Ok(())
+     }
+ 
+-    fn deserialize(_src: &mut plonky2::util::serialization::Buffer, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<Self>
++    fn deserialize(src: &mut plonky2::util::serialization::Buffer, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<Self>
+     where
+         Self: Sized {
+-        todo!()
++        let num_ops = plonky2::util::serialization::Read::read_usize(src)?;
++        Ok(Self { num_ops })
+     }
+ }
+ 
+@@ -305,6 +313,9 @@
+             yield_constr.one(computed_x_evens - x_evens);
+             yield_constr.one(computed_x_odds - x_odds);
+ 
++            // Check 4 (added): the top two-bit slot is not 0b11, which makes the 64-bit decomposition canonical.
++            yield_constr.one(bits[0] * bits[1]);
++
+             // Check 3: Range check the targets in the decomposition
+             let constraints_iter = bits.iter().map(|&bit| {
+                 (0..Self::B)
+@@ -371,7 +382,7 @@
+     }
+ 
+     fn id(&self) -> String {
+-        todo!()
++        format!("{self:?}")
+     }
+ 
+     fn serialize(&self, _dst: &mut Vec<u8>, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<()> {
+diff -ru vendor-src/wisdomroot/plonky2-crypto-d57970bd3e1ec8b7821b71b7b4fb4f8f4773b4dd/src/u32/gates/uninterleave_to_u32.rs vendor/plonky2-crypto/src/u32/gates/uninterleave_to_u32.rs
+--- vendor-src/wisdomroot/plonky2-crypto-d57970bd3e1ec8b7821b71b7b4fb4f8f4773b4dd/src/u32/gates/uninterleave_to_u32.rs	2025-06-06 03:12:07
++++ vendor/plonky2-crypto/src/u32/gates/uninterleave_to_u32.rs	2026-12-18 12:11:35
+@@ -130,6 +130,9 @@
+             constraints.push(computed_x_evens - x_evens);
+             constraints.push(computed_x_odds - x_odds);
+ 
++            // Check 4 (added): the top two-bit slot is not 0b11, which makes the 64-bit decomposition canonical.
++            constraints.push(bits[0] * bits[1]);
++
+             // Check 3: Range check the targets in the decomposition
+             for bit in bits.iter() {
+                 constraints.push(
+@@ -183,6 +186,9 @@
+             constraints.push(builder.sub_extension(computed_x_evens, x_evens));
+             constraints.push(builder.sub_extension(computed_x_odds, x_odds));
+ 
++            // Check 4 (added): the top two-bit slot is not 0b11, which makes the 64-bit decomposition canonical.
++            constraints.push(builder.mul_extension(bits[0], bits[1]));
++
+             // Check 3: Range check the targets in the decomposition
+             for bit in bits {
+                 constraints.push({
+@@ -248,17 +254,19 @@
+     }
+ 
+     fn num_constraints(&self) -> usize {
+-        self.num_ops * (Self::NUM_BITS + 1 + 2)
++        self.num_ops * (Self::NUM_BITS + 1 + 2 + 1)
+     }
+ 
+-    fn serialize(&self, _dst: &mut Vec<u8>, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<()> {
+-        todo!()
++    fn serialize(&self, dst: &mut Vec<u8>, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<()> {
++        plonky2::util::serialization::Write::write_usize(dst, self.num_ops)?;
++        Ok(())
+     }
+ 
+-    fn deserialize(_src: &mut plonky2::util::serialization::Buffer, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<Self>
++    fn deserialize(src: &mut plonky2::util::serialization::Buffer, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<Self>
+     where
+         Self: Sized {
+-        todo!()
++        let num_ops = plonky2::util::serialization::Read::read_usize(src)?;
++        Ok(Self { num_ops })
+     }
+ }
+ 
+@@ -300,6 +308,9 @@
+             yield_constr.one(computed_x_evens - x_evens);
+             yield_constr.one(computed_x_odds - x_odds);
+ 
++            // Check 4 (added): the top two-bit slot is not 0b11, which makes the 64-bit decomposition canonical.
++            yield_constr.one(bits[0] * bits[1]);
++
+             // Check 3: Range check the targets in the decomposition
+             let constraints_iter = bits.iter().map(|&bit| {
+                 (0..Self::B)
+@@ -366,7 +377,7 @@
+     }
+ 
+     fn id(&self) -> String {
+-        todo!()
++        format!("{self:?}")
+     }
+ 
+     fn serialize(&self, _dst: &mut Vec<u8>, _common_data: &plonky2::plonk::circuit_data::CommonCircuitData<F, D>) -> plonky2::util::serialization::IoResult<()> {

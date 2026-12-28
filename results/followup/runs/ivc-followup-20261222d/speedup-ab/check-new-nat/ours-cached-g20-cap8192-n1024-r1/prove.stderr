@@ -1,0 +1,4 @@
+100 of 1024, step 0.05 ms, proved 0.00 s, checked 0.01 ms, 0 certs, 100 replay, []
+400 of 1024, step 317.32 ms, proved 0.34 s, checked 14.13 ms, 1 certs, 144 replay, []
+800 of 1024, step 2.31 ms, proved 0.87 s, checked 14.33 ms, 1 certs, 288 replay, [[512, 256, 32, 128]]
+1024 of 1024, step 0.26 ms, proved 1.29 s, checked 28.17 ms, 2 certs, 256 replay, [[512, 512, 0, 128], [0, 1024, 0, 512]]

@@ -1,0 +1,56 @@
+package contents match SHA256SUMS
+driver: the package's copy differs from (or there is no) /home/ubuntu/art/ivc-rom-artifact/baselines/flock/compiler/chain; the package's copy is used
+built 11:17:40Z
+identity: codeword byte-identical to base (prove 1024 4096 16384 65536; final 262144)
+identity: zerocheck byte-identical to base (prove 1024 4096 16384 65536; final 262144)
+identity: both byte-identical to base (prove 1024 4096 16384 65536; final 262144)
+base verify 1024 accepted
+base verify 4096 accepted
+base verify 16384 accepted
+base verify 65536 accepted
+base verify-prefix 262144 accepted
+codeword verify 1024 accepted
+codeword verify 4096 accepted
+codeword verify 16384 accepted
+codeword verify 65536 accepted
+codeword verify-prefix 262144 accepted
+zerocheck verify 1024 accepted
+zerocheck verify 4096 accepted
+zerocheck verify 16384 accepted
+zerocheck verify 65536 accepted
+zerocheck verify-prefix 262144 accepted
+both verify 1024 accepted
+both verify 4096 accepted
+both verify 16384 accepted
+both verify 65536 accepted
+both verify-prefix 262144 accepted
+identity done 11:18:54Z
+measurements done 11:40:14Z
+medians of 3 runs (wall s; driver process peak MiB; prove_ms or released_ms); ratios to base
+prove n=262144 cap=- base      wall 5.73 s  peak 11022 MiB  ms 4334  runs 3  (x1.000 wall, x1.000 peak)
+prove n=262144 cap=- codeword  wall 6.34 s  peak 9422 MiB  ms 5023  runs 3  (x1.106 wall, x0.855 peak)
+prove n=262144 cap=- zerocheck wall 5.71 s  peak 7813 MiB  ms 4325  runs 3  (x0.997 wall, x0.709 peak)
+prove n=262144 cap=- both      wall 6.34 s  peak 6249 MiB  ms 4983  runs 3  (x1.106 wall, x0.567 peak)
+  outputs IDENTICAL across variants
+prove n=1048576 cap=- base      wall 20.01 s  peak 42206 MiB  ms 17473  runs 3  (x1.000 wall, x1.000 peak)
+prove n=1048576 cap=- codeword  wall 22.36 s  peak 35958 MiB  ms 19909  runs 3  (x1.117 wall, x0.852 peak)
+prove n=1048576 cap=- zerocheck wall 20.06 s  peak 29085 MiB  ms 17429  runs 3  (x1.002 wall, x0.689 peak)
+prove n=1048576 cap=- both      wall 22.47 s  peak 22764 MiB  ms 20014  runs 3  (x1.123 wall, x0.539 peak)
+  outputs IDENTICAL across variants
+final n=1048576 cap=0 base      wall 21.75 s  peak 21048 MiB  ms 21415  runs 3  (x1.000 wall, x1.000 peak)
+final n=1048576 cap=0 codeword  wall 24.29 s  peak 16645 MiB  ms 24081  runs 3  (x1.117 wall, x0.791 peak)
+final n=1048576 cap=0 zerocheck wall 21.70 s  peak 16020 MiB  ms 21528  runs 3  (x0.998 wall, x0.761 peak)
+final n=1048576 cap=0 both      wall 24.20 s  peak 12290 MiB  ms 24041  runs 3  (x1.113 wall, x0.584 peak)
+  outputs IDENTICAL across variants
+final n=1048576 cap=102400 base      wall 20.89 s  peak 6288 MiB  ms 20720  runs 3  (x1.000 wall, x1.000 peak)
+final n=1048576 cap=102400 codeword  wall 24.36 s  peak 5010 MiB  ms 24254  runs 3  (x1.166 wall, x0.797 peak)
+final n=1048576 cap=102400 zerocheck wall 20.61 s  peak 4875 MiB  ms 20448  runs 3  (x0.987 wall, x0.775 peak)
+final n=1048576 cap=102400 both      wall 23.62 s  peak 3826 MiB  ms 23524  runs 3  (x1.131 wall, x0.608 peak)
+  outputs IDENTICAL across variants
+final n=1048576 cap=25600 base      wall 22.36 s  peak 2069 MiB  ms 22242  runs 3  (x1.000 wall, x1.000 peak)
+final n=1048576 cap=25600 codeword  wall 25.06 s  peak 1743 MiB  ms 24963  runs 3  (x1.121 wall, x0.843 peak)
+final n=1048576 cap=25600 zerocheck wall 21.69 s  peak 1721 MiB  ms 21589  runs 3  (x0.970 wall, x0.832 peak)
+final n=1048576 cap=25600 both      wall 24.24 s  peak 1454 MiB  ms 24158  runs 3  (x1.084 wall, x0.703 peak)
+  outputs IDENTICAL across variants
+FAILED OR DIFFERENT: 0
+ALL OK 11:40:14Z

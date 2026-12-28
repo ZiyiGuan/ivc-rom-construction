@@ -1,0 +1,144 @@
+{
+  "accepted": 10486,
+  "build": {
+    "debug_assertions": false,
+    "domain": "flock-sha256-chain-v1",
+    "env_PCS_TRACE": null,
+    "env_RAYON_NUM_THREADS": "4",
+    "rayon_threads": 4,
+    "target_features": {
+      "avx2": true,
+      "avx512f": true,
+      "gfni": true,
+      "neon": false,
+      "pclmulqdq": true,
+      "sha": true,
+      "vpclmulqdq": true
+    }
+  },
+  "bytes_total": 27703051088,
+  "check_ms_total_first_rep": 24755.450107000055,
+  "components_cached": 318,
+  "dir": "/home/ubuntu/results/ivc-followup-20261222c/l20-flock-prefix-2p20/prefix/flock-inc-n1048576-cut4096-r1/prover/prefixes",
+  "files": 10486,
+  "follow": true,
+  "mem_end": {
+    "process_peak_mib": 955.640625,
+    "vmhwm_mib": 955.640625,
+    "vmrss_mib": 714.35546875
+  },
+  "mode": "verify-prefixes",
+  "params": {
+    "every": 100,
+    "format_version": 1,
+    "h0": "0000000000000000000000000000000000000000000000000000000000000000",
+    "max_hashes": 0,
+    "min_hashes": 4096,
+    "opt": false,
+    "param_id": "72d74343fc8bdfc0a14906dcd41bcbcc0eb03c203176a9bbeb3d7e40130e4884",
+    "param_string": "flock-chain-prefix;version=1;domain=flock-sha256-chain-v1;flock=d5050a6baaccec3270c0609dd74c9f8d75dd5f24;pcs=ligerito-fast;statement=sha256-iterated-on-32-raw-bytes;schedule=dyadic-publications-ready-half-v1;every=100;min_hashes=4096;max_hashes=0;opt=0;h0=0000000000000000000000000000000000000000000000000000000000000000",
+    "schedule": "dyadic-publications-ready-half-v1"
+  },
+  "process_ms_to_here": 49523.913242,
+  "read_ms_total": 3643.617801999997,
+  "rejected": [],
+  "replay_ms_total_first_rep": 3329.5180440000104,
+  "reps": 1,
+  "setup_log": [
+    {
+      "build_block_r1cs_ms": 555.738157,
+      "csc_lincheck_circuit_ms": 300.272851,
+      "mem_after": {
+        "process_peak_mib": 587.17578125,
+        "vmhwm_mib": 587.17578125,
+        "vmrss_mib": 587.17578125
+      },
+      "mem_before": {
+        "process_peak_mib": 7.09375,
+        "vmhwm_mib": 7.09375,
+        "vmrss_mib": 7.09375
+      },
+      "nu0": 8,
+      "what": "block_r1cs"
+    },
+    {
+      "digest_ms": 81.30027600000001,
+      "mem_after": {
+        "process_peak_mib": 808.3984375,
+        "vmhwm_mib": 808.3984375,
+        "vmrss_mib": 588.0546875
+      },
+      "new_ms": 0.017921,
+      "nu": 13,
+      "what": "registry"
+    },
+    {
+      "digest_ms": 85.48772100000001,
+      "mem_after": {
+        "process_peak_mib": 810.484375,
+        "vmhwm_mib": 810.484375,
+        "vmrss_mib": 591.08203125
+      },
+      "new_ms": 0.0026079999999999996,
+      "nu": 14,
+      "what": "registry"
+    },
+    {
+      "digest_ms": 80.03408300000001,
+      "mem_after": {
+        "process_peak_mib": 810.97265625,
+        "vmhwm_mib": 810.97265625,
+        "vmrss_mib": 591.58203125
+      },
+      "new_ms": 0.0024609999999999996,
+      "nu": 15,
+      "what": "registry"
+    },
+    {
+      "digest_ms": 87.553691,
+      "mem_after": {
+        "process_peak_mib": 815.7109375,
+        "vmhwm_mib": 815.7109375,
+        "vmrss_mib": 595.74609375
+      },
+      "new_ms": 0.002881,
+      "nu": 16,
+      "what": "registry"
+    },
+    {
+      "digest_ms": 81.454582,
+      "mem_after": {
+        "process_peak_mib": 819.56640625,
+        "vmhwm_mib": 819.56640625,
+        "vmrss_mib": 599.52734375
+      },
+      "new_ms": 0.002715,
+      "nu": 19,
+      "what": "registry"
+    },
+    {
+      "digest_ms": 84.015979,
+      "mem_after": {
+        "process_peak_mib": 955.640625,
+        "vmhwm_mib": 955.640625,
+        "vmrss_mib": 735.75
+      },
+      "new_ms": 0.0024679999999999997,
+      "nu": 18,
+      "what": "registry"
+    },
+    {
+      "digest_ms": 79.855971,
+      "mem_after": {
+        "process_peak_mib": 955.640625,
+        "vmhwm_mib": 955.640625,
+        "vmrss_mib": 687.59765625
+      },
+      "new_ms": 0.002368,
+      "nu": 17,
+      "what": "registry"
+    }
+  ],
+  "setup_ms_total": 1440.1528190000147,
+  "steady_ms_total_first_rep": 28231.45131199995
+}

@@ -1,0 +1,57 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{fullpage,times,amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,float,enumitem}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage[margin=4mm,small,labelfont=bf]{caption}
+\usepackage[backend=bibtex8,style=alphabetic,maxnames=8,maxbibnames=19,maxalphanames=6,sorting=anyt]{biblatex}
+\addbibresource{references.bib}
+\renewcommand*{\bibfont}{\small}
+\setlength{\bibitemsep}{3pt plus 1pt minus 0.5pt}
+\usepackage[hidelinks,pdftitle={Implementing IVC for iterated SHA-256}]{hyperref}
+\usepackage[capitalise]{cleveref}
+\setlist[itemize]{leftmargin=*}
+\setlist[enumerate]{leftmargin=*}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{definition}[theorem]{Definition}
+\crefname{claim}{Claim}{Claims}
+\newcommand{\parhead}[1]{\par\smallskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\defemph}[1]{\textbf{\emph{#1}}}
+\newcommand{\abs}[1]{\left\lvert{#1}\right\rvert}
+\newcommand{\Security}{\lambda}
+\newcommand{\concat}{\mathbin\Vert}
+\newcommand{\ROInstance}{f}
+\newcommand{\State}{z}
+\newcommand{\NumStep}{T}
+\newcommand{\IVCProof}{\pi}
+\newcommand{\StepCircuit}{C}
+\newcommand{\Field}{\mathbb{F}}
+\newcommand{\SpanProof}{\sigma}
+\newcommand{\Presentation}[1]{\mathcal{I}_{#1}}
+\newcommand{\SpanBudget}{B}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Implementing IVC for iterated SHA-256\par}
+\medskip
+Supplement to \emph{Incrementally Verifiable Computation in the Random Oracle Model}
+\end{center}
+
+\noindent
+We implement incrementally verifiable computation (IVC) for iterated SHA-256.
+\Cref{sec:impl} describes our experiments with two SNARGs, our own and Flock, and gives additional comparisons with Nova, Plonky2 and two zkVMs.
+\Cref{sec:impl:protocol} specifies our SNARG and gives a concrete soundness analysis for its use in IVC in the random oracle model.
+References to the paper use the numbering of the version that accompanies this supplement.
+
+\setcounter{tocdepth}{3}
+\tableofcontents
+\clearpage
+\appendix
+\crefalias{section}{appendix}
+\input{measurements}
+\clearpage
+\input{protocol}
+\printbibliography[heading=bibintoc]
+\end{document}

@@ -1,0 +1,11 @@
+[incremental] proved (0, 2] k=1 hashes=2048 deadline=3 146.3 ms bytes=364320
+[incremental] proved (2, 4] k=1 hashes=2048 deadline=5 38.1 ms bytes=364320
+[incremental] proved (0, 4] k=2 hashes=4096 deadline=6 151.5 ms bytes=381528
+[incremental] proved (4, 6] k=1 hashes=2048 deadline=7 34.4 ms bytes=364320
+[incremental] proved (6, 8] k=1 hashes=2048 deadline=9 33.4 ms bytes=364320
+[incremental] proved (4, 8] k=2 hashes=4096 deadline=10 53.8 ms bytes=381528
+[incremental] proved (8, 10] k=1 hashes=2048 deadline=11 40.4 ms bytes=364320
+[incremental] proved (0, 8] k=3 hashes=8192 deadline=12 183.5 ms bytes=399032
+[incremental] proved (10, 12] k=1 hashes=2048 deadline=13 32.8 ms bytes=364320
+[incremental] proved (8, 12] k=2 hashes=4096 deadline=14 53.2 ms bytes=381528
+[incremental] proved (12, 14] k=1 hashes=2048 deadline=15 39.0 ms bytes=364320

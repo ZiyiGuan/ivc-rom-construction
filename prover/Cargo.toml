@@ -1,0 +1,53 @@
+[package]
+name = "ivc17"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+ark-ff = "=0.6.0"
+ark-poly = "=0.6.0"
+# sha2 0.11 picks the ARMv8 SHA-256 instructions (or SHA-NI on x86) at run
+# time through cpufeatures, in pure Rust: hardware SHA-256 by default, with
+# no C compiler and the software backend as fallback. src/grind.rs uses its
+# raw compression function (block_api::compress256). Bytes never depend on
+# the backend.
+sha2 = { version = "0.11.3", default-features = false }
+rayon = "1.12.0"
+
+[profile.release]
+debug = 0
+codegen-units = 1
+
+[features]
+meter = []
+# The cubic extension F_p[U]/(U^3 - 7) instead of the quartic one: 24-byte
+# extension elements, scalars reduced modulo p^3 and header version words
+# with the degree in bits 16..24 (src/field.rs). Off by default; the default
+# build is the quartic protocol, byte for byte.
+cubic = []
+# Kept so that existing build commands still work: with sha2 0.11 the
+# hardware backend is the default, so this feature changes nothing here.
+# (In the hashchain crate it still selects sha2 0.10's asm backend for the
+# native SHA-256 workload itself, which is outside the proof system.)
+hw-sha = []
+# Packed Goldilocks kernels on AVX-512F + AVX-512 IFMA (src/simd.rs) for the
+# hot loops: the wire sumcheck (src/local/fast.rs, src/local/grouped.rs), the
+# coset FFTs (src/ntt.rs), the batched layer evaluation (src/fast.rs,
+# src/machine.rs), with buffer reuse between layers. Off by default: without
+# it the crate compiles the same machine code as before this feature (only
+# the source line numbers in panic messages moved), under
+# #![forbid(unsafe_code)]. With it the crate adds unsafe code in one module,
+# src/simd/avx512.rs (the intrinsics; the rest stays under
+# #![deny(unsafe_code)]). The CPU is checked at run time: without AVX-512F and
+# IFMA (or in a cubic build) every caller runs its scalar code. Proofs are
+# byte-identical either way. Measured on AWS m7i.4xlarge (Sapphire Rapids),
+# 2^14 SHA-256 steps, with this feature enabled: prover 2.33x faster
+# cached, 1.73x low-memory (two runs per configuration in
+# results/followup/runs/ivc-followup-20261222f/avx-feature). Build in
+# hashchain/: cargo build --release --features hw-sha,heap,avx512
+avx512 = []
+# Tests only: run the packed kernels of src/simd.rs on a software model of
+# the AVX-512 instructions, on any CPU. The same bytes, slowly. Implies
+# avx512.
+simd-model = ["avx512"]

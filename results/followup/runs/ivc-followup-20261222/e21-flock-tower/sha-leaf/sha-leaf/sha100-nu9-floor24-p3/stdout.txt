@@ -1,0 +1,77 @@
+{
+  "circuit_digest": "77231990b3d63d817018cfbc7a39f2759d9faa8b74f92116bdf6cab0615cd29d",
+  "cmd": "sha-leaf",
+  "dense_m": 24,
+  "dense_m_unfloored": 22,
+  "floor": 24,
+  "h_end_be": "2d7695a887c45cb61a80757127afd676bd16341a5e1cf0f8cb6962e5fca42517",
+  "h_start_be": "0000000000000000000000000000000000000000000000000000000000000000",
+  "hashes": 100,
+  "log_batch_size": 6,
+  "log_n": 17,
+  "maxrss_bytes": 1066229760,
+  "n_public": 8,
+  "nu": 9,
+  "num_lanes": 10,
+  "profile": "fast-affine",
+  "proof_bytes": 136740,
+  "rayon_threads": 4,
+  "registered": true,
+  "registry_digest": "4bdef776482bf053b59da3967c7df897cb851dd5f313bb004b23b6ae500c1143",
+  "runs": [
+    {
+      "prove_ms": 61.467518999999996,
+      "verify_ms": 11.658794,
+      "walk_ms": 0.053737,
+      "witgen_ms": 3.097616
+    },
+    {
+      "prove_ms": 41.52365,
+      "verify_ms": 11.012158,
+      "walk_ms": 0.1032,
+      "witgen_ms": 1.452262
+    },
+    {
+      "prove_ms": 43.24462,
+      "verify_ms": 10.699622000000002,
+      "walk_ms": 0.093632,
+      "witgen_ms": 0.984544
+    },
+    {
+      "prove_ms": 41.516876,
+      "verify_ms": 14.382895,
+      "walk_ms": 0.051831,
+      "witgen_ms": 1.09293
+    },
+    {
+      "prove_ms": 38.756181,
+      "verify_ms": 11.372264,
+      "walk_ms": 0.057887,
+      "witgen_ms": 1.108043
+    }
+  ],
+  "setup_ms": {
+    "block_r1cs_and_lincheck_ms": 837.5477999999999,
+    "shape_ms": 632.2719020000001
+  },
+  "tamper": {
+    "flipped_proof_byte": {
+      "error": "PcsOpen(Ligerito)",
+      "rejected": true
+    },
+    "wrong_fixed_iv_word": {
+      "error": "CircuitMismatch",
+      "rejected": true
+    },
+    "wrong_h_end": {
+      "error": "Zerocheck(InvalidGrindingNonce { which: \"initial\" })",
+      "rejected": true
+    },
+    "wrong_h_start": {
+      "error": "Zerocheck(InvalidGrindingNonce { which: \"initial\" })",
+      "rejected": true
+    }
+  },
+  "tamper_all_rejected": true,
+  "zerocheck": "rs"
+}

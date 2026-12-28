@@ -1,0 +1,14 @@
+   4096 cached     setup     90.5 ms  prove     11.11 s  verify   14.03 ms  129059 B  heap 3831989361  RSS 3856379904
+   4096 low-memory setup     93.8 ms  prove     20.42 s  verify   14.12 ms  129059 B  heap 66950926  RSS 102105088
+  16384 cached     setup     92.1 ms  prove     26.35 s  verify   16.24 ms  255324 B  heap 4343925367  RSS 4444160000
+  16384 low-memory setup     87.9 ms  prove     41.57 s  verify   16.30 ms  255324 B  heap 112596657  RSS 147972096
+  65536 cached     setup     90.6 ms  prove    134.66 s  verify   16.00 ms  273193 B  heap 15641680424  RSS 16041852928
+  65536 low-memory setup     89.8 ms  prove    181.49 s  verify   15.98 ms  273193 B  heap 331381580  RSS 373239808
+   1024 cached     setup     90.3 ms  prove      1.99 s  verify   15.04 ms  284687 B  heap 812135381  RSS 833298432
+   1024 low-memory setup     90.9 ms  prove      3.21 s  verify   15.06 ms  284687 B  heap 66950926  RSS 71516160
+model native-paired-bcgm-g20-cap4096 N=16384 cached: spans {4096: 3} -> 33.32 s; one proof of N 26.35 s; IVC measured -
+model native-paired-bcgm-g20-cap4096 N=65536 cached: spans {4096: 15} -> 166.58 s; one proof of N 134.66 s; IVC measured -
+model native-paired-bcgm-g20-cap4096 N=262144 cached: spans {4096: 63} -> 699.65 s; one proof of N -; IVC measured -
+model native-paired-bcgm-g20-cap4096 N=16384 low-memory: spans {4096: 3} -> 61.26 s; one proof of N 41.57 s; IVC measured -
+model native-paired-bcgm-g20-cap4096 N=65536 low-memory: spans {4096: 15} -> 306.29 s; one proof of N 181.49 s; IVC measured -
+model native-paired-bcgm-g20-cap4096 N=262144 low-memory: spans {4096: 63} -> 1286.40 s; one proof of N -; IVC measured -

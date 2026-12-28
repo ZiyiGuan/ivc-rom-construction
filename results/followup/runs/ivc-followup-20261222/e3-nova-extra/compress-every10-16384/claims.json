@@ -1,0 +1,151 @@
+{
+  "backend": "bn254-hyperkzg",
+  "batch": 100,
+  "compress_every": 10,
+  "folds": 164,
+  "mode": "compress-every",
+  "n": 16384,
+  "pp_digest": "8b0e389b9c5e4ddf586f71640b14caa4183cd08c808daa18d4f3b857b6da6e00",
+  "proofs": [
+    {
+      "bytes": 15552,
+      "digest": "36c1cb4f826ae42ceba848227e0c5f786178ca9dceca6772e5d728d09c30a2f6",
+      "file": "proofs/1000.bin",
+      "hashes": 1000,
+      "kind": "compressed",
+      "update": 10
+    },
+    {
+      "bytes": 15552,
+      "digest": "4aa241482140ae279432edae9365b656b054a9598a28b670340b72545068c117",
+      "file": "proofs/2000.bin",
+      "hashes": 2000,
+      "kind": "compressed",
+      "update": 20
+    },
+    {
+      "bytes": 15552,
+      "digest": "ab410df22884a685cd50d3c24d0e7020366eec5143a77071ec9c5b768ec594fa",
+      "file": "proofs/3000.bin",
+      "hashes": 3000,
+      "kind": "compressed",
+      "update": 30
+    },
+    {
+      "bytes": 15552,
+      "digest": "e41edf43e0f4f7cc8103f71ca384cbf1db6ac8111feb250810ff159075963dfb",
+      "file": "proofs/4000.bin",
+      "hashes": 4000,
+      "kind": "compressed",
+      "update": 40
+    },
+    {
+      "bytes": 15552,
+      "digest": "d6ed2a206e8556e00135cff9eab76d963efa8f99859e2bdd5b7ea8687dbc2902",
+      "file": "proofs/5000.bin",
+      "hashes": 5000,
+      "kind": "compressed",
+      "update": 50
+    },
+    {
+      "bytes": 15552,
+      "digest": "a6f5666f52a4ad10995024af7385049b1f2a5dd180d20de5a03568c55acc14ce",
+      "file": "proofs/6000.bin",
+      "hashes": 6000,
+      "kind": "compressed",
+      "update": 60
+    },
+    {
+      "bytes": 15552,
+      "digest": "4cf1816746ab4d0e9452f9c1b71eb8f0e4b82153d2aa3c97ab005058e86a0b19",
+      "file": "proofs/7000.bin",
+      "hashes": 7000,
+      "kind": "compressed",
+      "update": 70
+    },
+    {
+      "bytes": 15552,
+      "digest": "ca968985077ee12a38122de8cec760a5259bac2c4ba289d5d057f0005bf6b566",
+      "file": "proofs/8000.bin",
+      "hashes": 8000,
+      "kind": "compressed",
+      "update": 80
+    },
+    {
+      "bytes": 15552,
+      "digest": "efc1f246c3b094b77ae7667bd3f848097848d4bf49d2496d2b6e4e05516db146",
+      "file": "proofs/9000.bin",
+      "hashes": 9000,
+      "kind": "compressed",
+      "update": 90
+    },
+    {
+      "bytes": 15552,
+      "digest": "52e5e409cf0bfc76eb1b0d2c4ba4366afd7ec10e3620bc7751782f2ddecea19f",
+      "file": "proofs/10000.bin",
+      "hashes": 10000,
+      "kind": "compressed",
+      "update": 100
+    },
+    {
+      "bytes": 15552,
+      "digest": "95b63a6a34dc2bf48ed4c0fd0bc6e992b96069859155d7ced8cf20d252b03d8b",
+      "file": "proofs/11000.bin",
+      "hashes": 11000,
+      "kind": "compressed",
+      "update": 110
+    },
+    {
+      "bytes": 15552,
+      "digest": "48b4335d2cb0256d52f34603bde631e95236fbbbc99602088d7973987f7d96a6",
+      "file": "proofs/12000.bin",
+      "hashes": 12000,
+      "kind": "compressed",
+      "update": 120
+    },
+    {
+      "bytes": 15552,
+      "digest": "7fd50988132f96dd65e94282e0aa5a96dc0a46e59d39dce376ee59b0da14e3da",
+      "file": "proofs/13000.bin",
+      "hashes": 13000,
+      "kind": "compressed",
+      "update": 130
+    },
+    {
+      "bytes": 15552,
+      "digest": "3f5eaa7e6d8a87d867e96856c84078d80e4e7f94dd3ae894b8ed316ad65f37e4",
+      "file": "proofs/14000.bin",
+      "hashes": 14000,
+      "kind": "compressed",
+      "update": 140
+    },
+    {
+      "bytes": 15552,
+      "digest": "2ad2d68c3055ff4bb42fd60786c6e7576b8de5aefe049e6b329b0b7618e639bf",
+      "file": "proofs/15000.bin",
+      "hashes": 15000,
+      "kind": "compressed",
+      "update": 150
+    },
+    {
+      "bytes": 15552,
+      "digest": "4207f55b997e5ab204d370853cd01f0bd22fc0eb0843b752a72291a095339eaf",
+      "file": "proofs/16000.bin",
+      "hashes": 16000,
+      "kind": "compressed",
+      "update": 160
+    },
+    {
+      "bytes": 15552,
+      "digest": "cff6a055443c520f3fe3b25c4a2e2bea7f1a5277cde9c99c8a91ad3325bf269f",
+      "file": "proofs/16384.bin",
+      "hashes": 16384,
+      "kind": "compressed",
+      "update": 164
+    }
+  ],
+  "schema": "nova_sha256_modes/1",
+  "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+  "system": "nova_sha256",
+  "verifier_material": "vk.bin"
+}

@@ -1,0 +1,6 @@
+test.sh OK
+A1 level lambda = 128.31688728315381301025788792115353026830025456602244027198294368713164180341616
+  level 128.3168 holds: True
+  level 128.3169 holds: False
+  level 128.3 holds: True
+Checked both figures. Wrote 142 groups and 5 cutoff estimates to /home/ubuntu/art2/ivc-rom-artifact/results/out.

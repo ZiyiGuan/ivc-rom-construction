@@ -1,0 +1,1351 @@
+{
+  "build": {
+    "debug_assertions": false,
+    "domain": "flock-sha256-chain-v1",
+    "env_PCS_TRACE": null,
+    "env_RAYON_NUM_THREADS": null,
+    "hash": "sha256",
+    "rayon_threads": 4,
+    "target_features": {
+      "avx2": true,
+      "avx512f": true,
+      "gfni": true,
+      "neon": false,
+      "pclmulqdq": true,
+      "sha": true,
+      "vpclmulqdq": true
+    }
+  },
+  "digest": "cff6a055443c520f3fe3b25c4a2e2bea7f1a5277cde9c99c8a91ad3325bf269f",
+  "every": 100,
+  "full_ms_median": 0.765039,
+  "full_ms_runs": [
+    0.765039,
+    0.764093,
+    0.8034020000000001,
+    0.826308,
+    0.776525,
+    0.764854,
+    0.7639600000000001
+  ],
+  "h0": "0000000000000000000000000000000000000000000000000000000000000000",
+  "mode": "replay",
+  "n": 16384,
+  "ns_per_hash": 46.69427490234375,
+  "releases": [
+    {
+      "digest": "2d7695a887c45cb61a80757127afd676bd16341a5e1cf0f8cb6962e5fca42517",
+      "hashes": 100,
+      "new_hashes": 100,
+      "new_ms": 0.004634,
+      "prefix_ms": 0.004639,
+      "t": 1
+    },
+    {
+      "digest": "1115c4445b6e885f4e252a62b22f3332d93cffb385e87efcb750cb1a4513d836",
+      "hashes": 200,
+      "new_hashes": 100,
+      "new_ms": 0.004758,
+      "prefix_ms": 0.009247,
+      "t": 2
+    },
+    {
+      "digest": "7f3d43ae9cb555192e60c2f12eb7bbd3550ad4c613463a25f5a58d9d39bbaeb6",
+      "hashes": 300,
+      "new_hashes": 100,
+      "new_ms": 0.005503,
+      "prefix_ms": 0.016454,
+      "t": 3
+    },
+    {
+      "digest": "d2115d6aa3621f323f2b6647f2873e4628e28dc84e0533740d8981e9e59a293e",
+      "hashes": 400,
+      "new_hashes": 100,
+      "new_ms": 0.005503,
+      "prefix_ms": 0.021925,
+      "t": 4
+    },
+    {
+      "digest": "cd1c775ddf6d0408e6441cccdcdcde7a772347bcfcc8920343e732e919ff1565",
+      "hashes": 500,
+      "new_hashes": 100,
+      "new_ms": 0.0055049999999999995,
+      "prefix_ms": 0.027418,
+      "t": 5
+    },
+    {
+      "digest": "771f8a751729f10bf705a86cd924518022dc689a65855f746cc5de16a740ac88",
+      "hashes": 600,
+      "new_hashes": 100,
+      "new_ms": 0.004633,
+      "prefix_ms": 0.032867999999999994,
+      "t": 6
+    },
+    {
+      "digest": "e03c7df83b91bfcbb3e2e51291813c7aef77ff5d996a0ab0347db9476f1210cc",
+      "hashes": 700,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.032296,
+      "t": 7
+    },
+    {
+      "digest": "acab39d6de9a73bd06a469225d81a1c37e3b8a06e43339d1ec60c34914d14c33",
+      "hashes": 800,
+      "new_hashes": 100,
+      "new_ms": 0.004763,
+      "prefix_ms": 0.036902,
+      "t": 8
+    },
+    {
+      "digest": "ca3b4b6d41d02acd1e8fb05240bcc11e340c2db8d328e14f62540816c7b379a3",
+      "hashes": 900,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.041513,
+      "t": 9
+    },
+    {
+      "digest": "36c1cb4f826ae42ceba848227e0c5f786178ca9dceca6772e5d728d09c30a2f6",
+      "hashes": 1000,
+      "new_hashes": 100,
+      "new_ms": 0.004634,
+      "prefix_ms": 0.046121,
+      "t": 10
+    },
+    {
+      "digest": "2d7773201482571dcb3a8f4d66dcfb19877e37005f46b3030164fe1587cc92f6",
+      "hashes": 1100,
+      "new_hashes": 100,
+      "new_ms": 0.00476,
+      "prefix_ms": 0.05074,
+      "t": 11
+    },
+    {
+      "digest": "f22cf564f333d7567e51dbede0c94b51e344ecfd79bf69884b19a0b05ed8524a",
+      "hashes": 1200,
+      "new_hashes": 100,
+      "new_ms": 0.004758999999999999,
+      "prefix_ms": 0.056842000000000004,
+      "t": 12
+    },
+    {
+      "digest": "8e14455905f3eeeeea4bba34d615b8c404d696c32244b1b98e60225ad84a9f0f",
+      "hashes": 1300,
+      "new_hashes": 100,
+      "new_ms": 0.004762000000000001,
+      "prefix_ms": 0.061573,
+      "t": 13
+    },
+    {
+      "digest": "879d43d51809f98a9984af6da41a7b5ab15b13d2886e51d86d0e470943d03a12",
+      "hashes": 1400,
+      "new_hashes": 100,
+      "new_ms": 0.004758999999999999,
+      "prefix_ms": 0.066309,
+      "t": 14
+    },
+    {
+      "digest": "9d4d1940b5c0c6d09c10add9631806f9df9467884d3e9ce4a147113e27f5c02a",
+      "hashes": 1500,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.077151,
+      "t": 15
+    },
+    {
+      "digest": "94c9ed5a6defeedaf0ceca4b608250becda0bcd0d46036d4820a4e34994961c8",
+      "hashes": 1600,
+      "new_hashes": 100,
+      "new_ms": 0.004634,
+      "prefix_ms": 0.07378,
+      "t": 16
+    },
+    {
+      "digest": "91fd545776fa989632c98eeb8c1019f187d14346e2c5d5eb8908f9918a8b12a5",
+      "hashes": 1700,
+      "new_hashes": 100,
+      "new_ms": 0.004637,
+      "prefix_ms": 0.078391,
+      "t": 17
+    },
+    {
+      "digest": "be806326b31499d0676bc616d8eaaa31d3bff13b4478c54fee03394c729d83a7",
+      "hashes": 1800,
+      "new_hashes": 100,
+      "new_ms": 0.004634,
+      "prefix_ms": 0.083008,
+      "t": 18
+    },
+    {
+      "digest": "3587f2c2592f3656c10d4389e4a25c58050aae9e7697aaa370897722974b78d5",
+      "hashes": 1900,
+      "new_hashes": 100,
+      "new_ms": 0.004633,
+      "prefix_ms": 0.087605,
+      "t": 19
+    },
+    {
+      "digest": "4aa241482140ae279432edae9365b656b054a9598a28b670340b72545068c117",
+      "hashes": 2000,
+      "new_hashes": 100,
+      "new_ms": 0.004634,
+      "prefix_ms": 0.09221800000000001,
+      "t": 20
+    },
+    {
+      "digest": "3dda4ab2cfcef0bd313c4f0a343f06a3bfc117b47fcdfc97b9b42733ea720aed",
+      "hashes": 2100,
+      "new_hashes": 100,
+      "new_ms": 0.0055049999999999995,
+      "prefix_ms": 0.096891,
+      "t": 21
+    },
+    {
+      "digest": "ac8db1b3f67acce057c0488f6e12c35bcc7e7eba2433d7ccb47403d20ab68304",
+      "hashes": 2200,
+      "new_hashes": 100,
+      "new_ms": 0.004634,
+      "prefix_ms": 0.101451,
+      "t": 22
+    },
+    {
+      "digest": "d6b0edbd66c3b1fd6591a4d7184cd2a25e0173f68e717e26c700bc7d077fe43e",
+      "hashes": 2300,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.106045,
+      "t": 23
+    },
+    {
+      "digest": "e190a2d251fc49ba989c970f8e376af2caac70222d41b8f9641d5f2f63f8d628",
+      "hashes": 2400,
+      "new_hashes": 100,
+      "new_ms": 0.00476,
+      "prefix_ms": 0.113654,
+      "t": 24
+    },
+    {
+      "digest": "cd6a906bd5c2f2310204628ea3d30a5acd285c5f0e90d93b9644503158e2a530",
+      "hashes": 2500,
+      "new_hashes": 100,
+      "new_ms": 0.004761,
+      "prefix_ms": 0.118396,
+      "t": 25
+    },
+    {
+      "digest": "4da98a8cb0612c1656632583b546fb97963010f7367f2069740a98ac5d41c132",
+      "hashes": 2600,
+      "new_hashes": 100,
+      "new_ms": 0.004633,
+      "prefix_ms": 0.122297,
+      "t": 26
+    },
+    {
+      "digest": "a8a6dd1b135a23c2318e29a59d67ca296d0308f3eee8b38cce9f90c05325d18f",
+      "hashes": 2700,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.12448400000000001,
+      "t": 27
+    },
+    {
+      "digest": "16bd26e4c77ecc2d3e42079bafb58e30e1bef09d0bf2fcb8c674f902c60cb9ad",
+      "hashes": 2800,
+      "new_hashes": 100,
+      "new_ms": 0.004761,
+      "prefix_ms": 0.13221899999999998,
+      "t": 28
+    },
+    {
+      "digest": "f6886225198cadb7dd8192828ee1c55439fcb175f7ea168dc233e70b94359828",
+      "hashes": 2900,
+      "new_hashes": 100,
+      "new_ms": 0.004762000000000001,
+      "prefix_ms": 0.137319,
+      "t": 29
+    },
+    {
+      "digest": "ab410df22884a685cd50d3c24d0e7020366eec5143a77071ec9c5b768ec594fa",
+      "hashes": 3000,
+      "new_hashes": 100,
+      "new_ms": 0.004761,
+      "prefix_ms": 0.13954,
+      "t": 30
+    },
+    {
+      "digest": "7e3f1cd9ae11e5c2a311528e40874b57d7d6b0a998c512e127476ba82884629e",
+      "hashes": 3100,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.142928,
+      "t": 31
+    },
+    {
+      "digest": "511149b58639a75e149b81dcb3e8cb56507f8f374435b8ecc08d2f30d019952a",
+      "hashes": 3200,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.147535,
+      "t": 32
+    },
+    {
+      "digest": "4a7bf48afeb99c026830f2b96138a6fdab06beba096f9aed728fa82affbb51ef",
+      "hashes": 3300,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.152157,
+      "t": 33
+    },
+    {
+      "digest": "a6537fd426ab2091b71d5283c4f69c08ab8e590eb3f17dc6269fe32ba1e6650a",
+      "hashes": 3400,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.18131,
+      "t": 34
+    },
+    {
+      "digest": "ed200f8bb328b9b1c5472d6445e3f49f3b5474b8cbe9728dd9ab5a87a6ed5c7b",
+      "hashes": 3500,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.161363,
+      "t": 35
+    },
+    {
+      "digest": "d68fea8b8342db1de47ddb91e1b066453df131530224fff240822e01bafe26c4",
+      "hashes": 3600,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.165991,
+      "t": 36
+    },
+    {
+      "digest": "b0032fefa2875e3c6fc3ef1523283946d073e28b39561c88019b5d8dfd9ff3df",
+      "hashes": 3700,
+      "new_hashes": 100,
+      "new_ms": 0.004634,
+      "prefix_ms": 0.17775700000000003,
+      "t": 37
+    },
+    {
+      "digest": "bdda478a800485787370ed725492ea92cddf28e71c049054692565be5d7ea70e",
+      "hashes": 3800,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.175184,
+      "t": 38
+    },
+    {
+      "digest": "97e041270fba28e334eb6521d0649118999bd4eb148e01c80978809163821a1f",
+      "hashes": 3900,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.179796,
+      "t": 39
+    },
+    {
+      "digest": "e41edf43e0f4f7cc8103f71ca384cbf1db6ac8111feb250810ff159075963dfb",
+      "hashes": 4000,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.19175099999999998,
+      "t": 40
+    },
+    {
+      "digest": "b462af3a6957d74cdf84a5850ef40285e224098d1d9de03531716805cbe5fac4",
+      "hashes": 4100,
+      "new_hashes": 100,
+      "new_ms": 0.004761,
+      "prefix_ms": 0.18903,
+      "t": 41
+    },
+    {
+      "digest": "cc7b8bc7ad89d7dba6266f7a282d1b39cbbd0ea34cd0bf6984697202be9f0faa",
+      "hashes": 4200,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.193638,
+      "t": 42
+    },
+    {
+      "digest": "1bc019dec9a338f6e1c852eceeca7be15a57b550c821bc64c4d62c26ec127842",
+      "hashes": 4300,
+      "new_hashes": 100,
+      "new_ms": 0.004634,
+      "prefix_ms": 0.21122,
+      "t": 43
+    },
+    {
+      "digest": "84a0dbc1d06b7e94e17220f4897b850a5fd26b3b55e7ae6963e9020bc03d6434",
+      "hashes": 4400,
+      "new_hashes": 100,
+      "new_ms": 0.004638000000000001,
+      "prefix_ms": 0.202855,
+      "t": 44
+    },
+    {
+      "digest": "88675ab9468f33540bd3524349a082222aff2cb7db176c79e99e24e940170984",
+      "hashes": 4500,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.207452,
+      "t": 45
+    },
+    {
+      "digest": "13ac1921e23ffaaf700ac54eb13d66502a906c100cf473f4b1249d30a0d915d8",
+      "hashes": 4600,
+      "new_hashes": 100,
+      "new_ms": 0.004761,
+      "prefix_ms": 0.224763,
+      "t": 46
+    },
+    {
+      "digest": "32c0dc905e267da0b524a27d82ba4e10d1cf953a102dffe15d453af596cdc6e1",
+      "hashes": 4700,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.222536,
+      "t": 47
+    },
+    {
+      "digest": "394897877e4c9ddc693c4e8c8ba499326f711e24374ff809bc9ff2da6b639cdd",
+      "hashes": 4800,
+      "new_hashes": 100,
+      "new_ms": 0.00476,
+      "prefix_ms": 0.229793,
+      "t": 48
+    },
+    {
+      "digest": "3908ef5ad735322a75c86d8769ab3b4df5a6a3c42010ea5c33f1d3f5850a657c",
+      "hashes": 4900,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.23197800000000002,
+      "t": 49
+    },
+    {
+      "digest": "d6ed2a206e8556e00135cff9eab76d963efa8f99859e2bdd5b7ea8687dbc2902",
+      "hashes": 5000,
+      "new_hashes": 100,
+      "new_ms": 0.0055049999999999995,
+      "prefix_ms": 0.230492,
+      "t": 50
+    },
+    {
+      "digest": "525668b234a5b8b6aee5a9ba5dcdb2bf5064077ca7302e8c998c0d85ed74aee4",
+      "hashes": 5100,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.235122,
+      "t": 51
+    },
+    {
+      "digest": "38a79c311813cd8bb551b0a2a8f84ab24c999b7f3bf89299ff1ee2345f6f69c1",
+      "hashes": 5200,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.239732,
+      "t": 52
+    },
+    {
+      "digest": "8c913889d6e81c967c41f60dfc86f69c4cae61e1b6facfa2261a5a539cacde0b",
+      "hashes": 5300,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.251326,
+      "t": 53
+    },
+    {
+      "digest": "90324a0deecd11e5963b569203afe5eea9a2d0aa91ad2e1610aeec8210439ac2",
+      "hashes": 5400,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.248966,
+      "t": 54
+    },
+    {
+      "digest": "2e8a1ffe54dd9468e7487dc594317f035aad39852b9dd04dd6763b0af3d15d6d",
+      "hashes": 5500,
+      "new_hashes": 100,
+      "new_ms": 0.004761,
+      "prefix_ms": 0.27094,
+      "t": 55
+    },
+    {
+      "digest": "cd633fd525b3cb11362eac59bfe04d1942241c6b11f2460ab6a6c270349deaa9",
+      "hashes": 5600,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.25820200000000004,
+      "t": 56
+    },
+    {
+      "digest": "371aec715bcd268e35e6e0010d4c5e9466645d5c0e16fc5a2c402674fbf51d15",
+      "hashes": 5700,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.266438,
+      "t": 57
+    },
+    {
+      "digest": "497e43275d09c42170ebb05e436ac217dd7b1828a6af748b0d8359b4233f234d",
+      "hashes": 5800,
+      "new_hashes": 100,
+      "new_ms": 0.004761,
+      "prefix_ms": 0.27463200000000004,
+      "t": 58
+    },
+    {
+      "digest": "f7b2ab3f74e087395641476dc1dced5a0ca759f6a5f6dae1557a4955b38038d3",
+      "hashes": 5900,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.27931100000000003,
+      "t": 59
+    },
+    {
+      "digest": "a6f5666f52a4ad10995024af7385049b1f2a5dd180d20de5a03568c55acc14ce",
+      "hashes": 6000,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.276598,
+      "t": 60
+    },
+    {
+      "digest": "4e4545e8146562bf0ca81b187408cfe3e0e2aaba1e762f2dc6c884d7ab0e9d08",
+      "hashes": 6100,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.28122899999999995,
+      "t": 61
+    },
+    {
+      "digest": "0a69241b6e9ce35cbb824fdf2f4fff55afcf3f00f0aec4e73ec0a614cb433e03",
+      "hashes": 6200,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.288595,
+      "t": 62
+    },
+    {
+      "digest": "058e6b66edeb355e230e688e70bb2d9d7733210aae8221f9bd1239a4dd2eb177",
+      "hashes": 6300,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.298281,
+      "t": 63
+    },
+    {
+      "digest": "dcb2ebd0cdf3be1247202ea18403927729ced3a99a282f39ab185a61a89cf9eb",
+      "hashes": 6400,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.307725,
+      "t": 64
+    },
+    {
+      "digest": "3b67936b60fd98f1cf3a7fbb41f056ef8ec2e25c2efe18add7ae1927ea080f0a",
+      "hashes": 6500,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.299643,
+      "t": 65
+    },
+    {
+      "digest": "dec4dacb629941cd08c7a799eb1fc74d8cf59db2ba7cd1ebfb225838aa933fc0",
+      "hashes": 6600,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.304251,
+      "t": 66
+    },
+    {
+      "digest": "654359387d99bcec773b71ff48fd4026a50d99abe61e384a7247cf431ec637ff",
+      "hashes": 6700,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.308905,
+      "t": 67
+    },
+    {
+      "digest": "92b0fc0860ea4fa313db0dc770fbb7ff495edaa3874f081c1dbf72302e813966",
+      "hashes": 6800,
+      "new_hashes": 100,
+      "new_ms": 0.00503,
+      "prefix_ms": 0.314337,
+      "t": 68
+    },
+    {
+      "digest": "c4997cd8a14b2ac15ef2be225d213e1a5ac0490d294c11cd4897a3afffce1508",
+      "hashes": 6900,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.325466,
+      "t": 69
+    },
+    {
+      "digest": "4cf1816746ab4d0e9452f9c1b71eb8f0e4b82153d2aa3c97ab005058e86a0b19",
+      "hashes": 7000,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.32548,
+      "t": 70
+    },
+    {
+      "digest": "2a1f86430bbc3e93187445f43f4275676736cefab1ef64d09c996b59f403f04d",
+      "hashes": 7100,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.327359,
+      "t": 71
+    },
+    {
+      "digest": "7f15e45e1731d2c55bf26229e88d87b7905386e0378ffe539770f0261e354208",
+      "hashes": 7200,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.331914,
+      "t": 72
+    },
+    {
+      "digest": "8f608033e0d009c585061b6788e00229c93864734a408f83380f1374634368cd",
+      "hashes": 7300,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.345638,
+      "t": 73
+    },
+    {
+      "digest": "ebc8194c050526913ec07b27eff7aa7298e405417426be0eb78401464e3f6df7",
+      "hashes": 7400,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.341119,
+      "t": 74
+    },
+    {
+      "digest": "5a132ebdbb9584cb3f4332f038db2fa5dcfa820ee2879becaa1d9f226bbb0e63",
+      "hashes": 7500,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.345756,
+      "t": 75
+    },
+    {
+      "digest": "a53f8f832e7f353d45bdb557e7fd35a86bcb92de9189b2c2c57a7419cc317892",
+      "hashes": 7600,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.350361,
+      "t": 76
+    },
+    {
+      "digest": "c68224444e7b114e3a0d0d3f417a7a3621272a2b248f97d57ef25be3cc6a9770",
+      "hashes": 7700,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.364568,
+      "t": 77
+    },
+    {
+      "digest": "c516e9434798334fb11dd18b3b25cab01ecb8c36f9e4f3b62514bb2c45dbf3bf",
+      "hashes": 7800,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.359574,
+      "t": 78
+    },
+    {
+      "digest": "56a6bceed3a2d5d7671a28d03cba980051d03705f19b2fb2695c39a05fa4adf1",
+      "hashes": 7900,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.364191,
+      "t": 79
+    },
+    {
+      "digest": "ca968985077ee12a38122de8cec760a5259bac2c4ba289d5d057f0005bf6b566",
+      "hashes": 8000,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.375627,
+      "t": 80
+    },
+    {
+      "digest": "8cebc757f349a358526486c990ad1f72d70cb1079fa5affb54280227c1280d41",
+      "hashes": 8100,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.380849,
+      "t": 81
+    },
+    {
+      "digest": "3e5be2283333ed9445ad5cb7d4afdfc27149ba4e5b31c85a49afd556787e4a0c",
+      "hashes": 8200,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.37802199999999997,
+      "t": 82
+    },
+    {
+      "digest": "4e532f9e03b73ac5c31e6a4098f770a897994fad540cd77fc28235398e318345",
+      "hashes": 8300,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.382637,
+      "t": 83
+    },
+    {
+      "digest": "486524f9c51c766e4f89467a45630e0235c6c3fff229b145f7bc4cb2a8f2e215",
+      "hashes": 8400,
+      "new_hashes": 100,
+      "new_ms": 0.004637,
+      "prefix_ms": 0.3977,
+      "t": 84
+    },
+    {
+      "digest": "7fed3a10415e45951ee627e6b476e1414c95aa86d3142fb79144a59bac98d6b5",
+      "hashes": 8500,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.391936,
+      "t": 85
+    },
+    {
+      "digest": "4e01a1981583b7bb50cd4aefe605894b82652eaaec07ecd7a9593dbb8c34cec4",
+      "hashes": 8600,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.39644,
+      "t": 86
+    },
+    {
+      "digest": "081282f8199cba3b21aa7b61bf4c29551b355bb4f134cb8068cd92681e82f48a",
+      "hashes": 8700,
+      "new_hashes": 100,
+      "new_ms": 0.00476,
+      "prefix_ms": 0.40842100000000003,
+      "t": 87
+    },
+    {
+      "digest": "5d4608ec5049f97c5b710a014cd806b860ae144217f6ed62105b5054fe13494e",
+      "hashes": 8800,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.416591,
+      "t": 88
+    },
+    {
+      "digest": "bee3eb5c41175a50b5bd24a069547ad89be903b36ea9d9805ed35b8a5cb621d5",
+      "hashes": 8900,
+      "new_hashes": 100,
+      "new_ms": 0.004909,
+      "prefix_ms": 0.417417,
+      "t": 89
+    },
+    {
+      "digest": "efc1f246c3b094b77ae7667bd3f848097848d4bf49d2496d2b6e4e05516db146",
+      "hashes": 9000,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.423883,
+      "t": 90
+    },
+    {
+      "digest": "9bfc6d3d037789713ed7e82793586ab7cabd2bb42374ea2889743581f3a8e618",
+      "hashes": 9100,
+      "new_hashes": 100,
+      "new_ms": 0.004634,
+      "prefix_ms": 0.427831,
+      "t": 91
+    },
+    {
+      "digest": "6d1de393df240b3689eaa217b6ccd886b74267f3aa75accc93911bea880b84c6",
+      "hashes": 9200,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.435564,
+      "t": 92
+    },
+    {
+      "digest": "948ff421945166125b32e0fb9be4ad4cd27726dbc1a1dba67b4452cf9fb9730a",
+      "hashes": 9300,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.43812799999999996,
+      "t": 93
+    },
+    {
+      "digest": "0a7f462a8bb6cf6527ca8d59072cc850837a50661ed278da5cebf10979c428cf",
+      "hashes": 9400,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.44501399999999997,
+      "t": 94
+    },
+    {
+      "digest": "403483f390e0ef5a0e7104e4222069e07cf699d05167c3f65ead0af3bda3957a",
+      "hashes": 9500,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.444807,
+      "t": 95
+    },
+    {
+      "digest": "408f03a3a94b7b90beb288287c967c371caff0be31527c8ebf09413a04bef3ff",
+      "hashes": 9600,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.45406,
+      "t": 96
+    },
+    {
+      "digest": "5d4565027abdc499138ab0b89577f3bb12dab5d5caa528a0683c58a7ccfbe26a",
+      "hashes": 9700,
+      "new_hashes": 100,
+      "new_ms": 0.00476,
+      "prefix_ms": 0.454554,
+      "t": 97
+    },
+    {
+      "digest": "e0790eb7173fc5aa8ce2ec1b59deeeffb3a16fce1108a1fb1334d063d7d92d54",
+      "hashes": 9800,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.463708,
+      "t": 98
+    },
+    {
+      "digest": "1ab3c794f42603917ebe7621e8b4e935216c0c27298930b6ff88620247688f22",
+      "hashes": 9900,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.456477,
+      "t": 99
+    },
+    {
+      "digest": "52e5e409cf0bfc76eb1b0d2c4ba4366afd7ec10e3620bc7751782f2ddecea19f",
+      "hashes": 10000,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.476177,
+      "t": 100
+    },
+    {
+      "digest": "d4347ce48d4a7ab59f8f14df01e9750c5719007e17bc49bee7b3321e4bf2b44e",
+      "hashes": 10100,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.465669,
+      "t": 101
+    },
+    {
+      "digest": "994d0bb7680b715edf584d0cd158cabc980794875cb6973662d8ac18eda25a69",
+      "hashes": 10200,
+      "new_hashes": 100,
+      "new_ms": 0.00476,
+      "prefix_ms": 0.48242,
+      "t": 102
+    },
+    {
+      "digest": "afdf245a28f6f35991f05151e0506c75d228c08d397b3edc1bbf38ad38682fe9",
+      "hashes": 10300,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.48986999999999997,
+      "t": 103
+    },
+    {
+      "digest": "c6020907737d2987b63de5539094bdfa80d48370c4892775c7d16aaa82739312",
+      "hashes": 10400,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.486496,
+      "t": 104
+    },
+    {
+      "digest": "f9ef7144f74ed11350d28382bf033fa327eae2ee4795a8914aca1c6519a29a5e",
+      "hashes": 10500,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.49099600000000004,
+      "t": 105
+    },
+    {
+      "digest": "ae9e034add0116a486326dfaabdd34fe0f80fee31c23a274017104a9df7d1c6e",
+      "hashes": 10600,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.497532,
+      "t": 106
+    },
+    {
+      "digest": "eda5b75f705484cbeba2797c5dc4eda8147729475e88f56f902695cd9fc2a1a4",
+      "hashes": 10700,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.49332200000000004,
+      "t": 107
+    },
+    {
+      "digest": "be87582c3f9e4fff0257d13c9b292ddf957ec829129049225cd4de083e018f36",
+      "hashes": 10800,
+      "new_hashes": 100,
+      "new_ms": 0.004638000000000001,
+      "prefix_ms": 0.5063869999999999,
+      "t": 108
+    },
+    {
+      "digest": "6473e9d363b1628b9c3681f8f5e431186ebba14e01f8dc03ef4a896dee943414",
+      "hashes": 10900,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.515698,
+      "t": 109
+    },
+    {
+      "digest": "95b63a6a34dc2bf48ed4c0fd0bc6e992b96069859155d7ced8cf20d252b03d8b",
+      "hashes": 11000,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.514296,
+      "t": 110
+    },
+    {
+      "digest": "3f7253c704352d9c2eea41fcd60b9aa593073fd52a5515abc5f630f129ce72cd",
+      "hashes": 11100,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.5281790000000001,
+      "t": 111
+    },
+    {
+      "digest": "99f73e227f00ee8c4df96eb2d7d7c0621e4c494008e341f6fa5afa8bb4c83b4a",
+      "hashes": 11200,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.523863,
+      "t": 112
+    },
+    {
+      "digest": "79c3c3d5c08d38e547da4ded9da335ba6aea0dc65b224a2efb03fb15158c39fe",
+      "hashes": 11300,
+      "new_hashes": 100,
+      "new_ms": 0.004761,
+      "prefix_ms": 0.529663,
+      "t": 113
+    },
+    {
+      "digest": "98334185579681ae4a67eba6f863f0e722bd85467e33fdfa27de44d39dbffdfa",
+      "hashes": 11400,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.53313,
+      "t": 114
+    },
+    {
+      "digest": "b7718d72052a4329746d7c797708415775107e01a30d3d2f37774910f9559ce0",
+      "hashes": 11500,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.5420969999999999,
+      "t": 115
+    },
+    {
+      "digest": "74dfe75aee6f75a28abdda1fa5d93d9f032444bf8830eda6e50a15f6ae3ca761",
+      "hashes": 11600,
+      "new_hashes": 100,
+      "new_ms": 0.00476,
+      "prefix_ms": 0.5424100000000001,
+      "t": 116
+    },
+    {
+      "digest": "138e5ecb4e7bcee6706034484c61e2ce75feb171011fe5f058aff0a95cbcb742",
+      "hashes": 11700,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.553944,
+      "t": 117
+    },
+    {
+      "digest": "0cf9603f8f02920aa67dabd1602898a9c9d0ac3a0c1d024f43b3e89b4fed5b05",
+      "hashes": 11800,
+      "new_hashes": 100,
+      "new_ms": 0.004634,
+      "prefix_ms": 0.551333,
+      "t": 118
+    },
+    {
+      "digest": "b47699256070b1eb8db1852997c27b4097d516f4d6c27a3a79c01fda2ff165db",
+      "hashes": 11900,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.557524,
+      "t": 119
+    },
+    {
+      "digest": "48b4335d2cb0256d52f34603bde631e95236fbbbc99602088d7973987f7d96a6",
+      "hashes": 12000,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.560513,
+      "t": 120
+    },
+    {
+      "digest": "d921b6bfdaa60541620503d95ba24d4073b8145be1cc33779c1a0961b06bf241",
+      "hashes": 12100,
+      "new_hashes": 100,
+      "new_ms": 0.004761,
+      "prefix_ms": 0.564871,
+      "t": 121
+    },
+    {
+      "digest": "9232c5e1bc38142090a7f491d5346426c75f417f7fe2e81fe5ebabe686b64b72",
+      "hashes": 12200,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.569209,
+      "t": 122
+    },
+    {
+      "digest": "b9d1b8dedcf333d861a74394d2e34ecce580a5ea2ebee2af5b5f7a2be6a01eca",
+      "hashes": 12300,
+      "new_hashes": 100,
+      "new_ms": 0.004634,
+      "prefix_ms": 0.573913,
+      "t": 123
+    },
+    {
+      "digest": "f1af353d2bc093d7f1c907319d2a60b5cfc1b3ef28f463a745f814e65df9ace8",
+      "hashes": 12400,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.579333,
+      "t": 124
+    },
+    {
+      "digest": "f0ed27666b09c6ac3f5c95d526c491615710d662f249352e42ca11b24f6d6e28",
+      "hashes": 12500,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.587354,
+      "t": 125
+    },
+    {
+      "digest": "8b0a6902b0f283b39b698aa30e31aa283368c8243200c13befef3408236e4191",
+      "hashes": 12600,
+      "new_hashes": 100,
+      "new_ms": 0.004893000000000001,
+      "prefix_ms": 0.591834,
+      "t": 126
+    },
+    {
+      "digest": "656dc2d9736150d3b03ba0ecb4cba8a49e3bc8bf412b6199e4033989efc05f73",
+      "hashes": 12700,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.592878,
+      "t": 127
+    },
+    {
+      "digest": "b9e52b1081d80eae8d19d6d66ca344417d2f84c006d394a26cf4973b2e2a6c56",
+      "hashes": 12800,
+      "new_hashes": 100,
+      "new_ms": 0.004634,
+      "prefix_ms": 0.5970329999999999,
+      "t": 128
+    },
+    {
+      "digest": "67cc6663102c77dd449ffdd13d96cc6f316c8ed0dd10b24fa1517cee7d6ac8f2",
+      "hashes": 12900,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.603631,
+      "t": 129
+    },
+    {
+      "digest": "7fd50988132f96dd65e94282e0aa5a96dc0a46e59d39dce376ee59b0da14e3da",
+      "hashes": 13000,
+      "new_hashes": 100,
+      "new_ms": 0.004644,
+      "prefix_ms": 0.607865,
+      "t": 130
+    },
+    {
+      "digest": "657c811f93ca545b5f280b0561d798e95f381355c0e28b6b26a49e3d2482df04",
+      "hashes": 13100,
+      "new_hashes": 100,
+      "new_ms": 0.0055049999999999995,
+      "prefix_ms": 0.62514,
+      "t": 131
+    },
+    {
+      "digest": "b20337a2221299de85a1e9cf007492420f7897fbd7b9f3892101c1145d849f79",
+      "hashes": 13200,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.618259,
+      "t": 132
+    },
+    {
+      "digest": "cec2f8b9c7683259652e67ce747c3df8702a70c6b9588280f874ecb518caa796",
+      "hashes": 13300,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.628092,
+      "t": 133
+    },
+    {
+      "digest": "888b90143d53a86100ff28fc70334428c0df05744415fbb0dcc9eb9ed580128b",
+      "hashes": 13400,
+      "new_hashes": 100,
+      "new_ms": 0.004634,
+      "prefix_ms": 0.6251540000000001,
+      "t": 134
+    },
+    {
+      "digest": "2c3c8829d1859c7239ae12a124c2cd6d78095818025763c1f22837d2aafaac5d",
+      "hashes": 13500,
+      "new_hashes": 100,
+      "new_ms": 0.004893000000000001,
+      "prefix_ms": 0.6305230000000001,
+      "t": 135
+    },
+    {
+      "digest": "78226e6db810b043d1e45e7fd00e1756233c64bd2ddf7314878bf1f6800a5124",
+      "hashes": 13600,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.633862,
+      "t": 136
+    },
+    {
+      "digest": "710ba8f445064b01743617a7a75793667a618d881aa715361b25465945a7349b",
+      "hashes": 13700,
+      "new_hashes": 100,
+      "new_ms": 0.004634,
+      "prefix_ms": 0.638436,
+      "t": 137
+    },
+    {
+      "digest": "6bfe4cdf0a0995dc49d3b07ed8e6a8649020963783a7ab5f60e81a7ef8e9baa0",
+      "hashes": 13800,
+      "new_hashes": 100,
+      "new_ms": 0.0055049999999999995,
+      "prefix_ms": 0.651824,
+      "t": 138
+    },
+    {
+      "digest": "5245fa2468838218457600553a35af11a92be5bd2843b6887b365a7d3f9b013e",
+      "hashes": 13900,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.65861,
+      "t": 139
+    },
+    {
+      "digest": "3f5eaa7e6d8a87d867e96856c84078d80e4e7f94dd3ae894b8ed316ad65f37e4",
+      "hashes": 14000,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.653363,
+      "t": 140
+    },
+    {
+      "digest": "03fb139ab246b3446ac4d39c2b14127670fb5892d2c8f7fa14216610ade7bbec",
+      "hashes": 14100,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.657245,
+      "t": 141
+    },
+    {
+      "digest": "a57b21d082b2959fd1ea98c1e5fc026cc1843875f1b67ebc54486798efbb1346",
+      "hashes": 14200,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.661929,
+      "t": 142
+    },
+    {
+      "digest": "64ac26411e7deb3cb2f71f7cd82c566d14c89e0184916b2c2dfda925eb57dc84",
+      "hashes": 14300,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.666219,
+      "t": 143
+    },
+    {
+      "digest": "68824ad600b048685f850554a0817f101601fd64280ae699b589c89788780837",
+      "hashes": 14400,
+      "new_hashes": 100,
+      "new_ms": 0.004637,
+      "prefix_ms": 0.681759,
+      "t": 144
+    },
+    {
+      "digest": "1c4d5b085aa3abba66805c0d0a4fcdffc9082a8f245e9931d23f8330eaff92d0",
+      "hashes": 14500,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.675597,
+      "t": 145
+    },
+    {
+      "digest": "a93fcfafbc6dc494bd56f158feeaa5fe0a1415dd34c6e04734de9e8ef088cde7",
+      "hashes": 14600,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.6812170000000001,
+      "t": 146
+    },
+    {
+      "digest": "4804faa358d7fefc496a1a32b9fe0294e606abcd4ad18df9da9867eb414e3e43",
+      "hashes": 14700,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.68557,
+      "t": 147
+    },
+    {
+      "digest": "711d516c6b0274f0b48ff3b4b0fed4697585641dc69eb2159e5b612a4f12161b",
+      "hashes": 14800,
+      "new_hashes": 100,
+      "new_ms": 0.004637,
+      "prefix_ms": 0.70767,
+      "t": 148
+    },
+    {
+      "digest": "702443860b724f4bd7c6572f3ec06f32fa6313407984c5514ce2880976401358",
+      "hashes": 14900,
+      "new_hashes": 100,
+      "new_ms": 0.004699,
+      "prefix_ms": 0.705962,
+      "t": 149
+    },
+    {
+      "digest": "2ad2d68c3055ff4bb42fd60786c6e7576b8de5aefe049e6b329b0b7618e639bf",
+      "hashes": 15000,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.712721,
+      "t": 150
+    },
+    {
+      "digest": "940ec64991c04935aa6fcccf63b2fac34e1efeb24fb28c39ec87a873d4620017",
+      "hashes": 15100,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.7095279999999999,
+      "t": 151
+    },
+    {
+      "digest": "3768186a77156ac1420c4eb73830a73d9437db8207b0adfaf82970a1ed0986be",
+      "hashes": 15200,
+      "new_hashes": 100,
+      "new_ms": 0.004638000000000001,
+      "prefix_ms": 0.727318,
+      "t": 152
+    },
+    {
+      "digest": "71b616747119d68f300c5191409eafb036f4e23a70fc5d2594489869c0e08576",
+      "hashes": 15300,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.712624,
+      "t": 153
+    },
+    {
+      "digest": "b1f693e066e8a2462e7d45c2750484367d176de061a6903b71f784401f452326",
+      "hashes": 15400,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.718551,
+      "t": 154
+    },
+    {
+      "digest": "8ad26141a953c76a9dba3f4d481d43a282911126332ba6c00bcc60c0582a7941",
+      "hashes": 15500,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.721807,
+      "t": 155
+    },
+    {
+      "digest": "164e181cc15d8ba0d8fcc62d2a9c3d52f15e3fa3ac84081551b9a68504a7e069",
+      "hashes": 15600,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.7415539999999999,
+      "t": 156
+    },
+    {
+      "digest": "121657d1f68121cfdab1c0c10802bcf41f11c7f318e79c1ad604b1dfddec7ea1",
+      "hashes": 15700,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.731195,
+      "t": 157
+    },
+    {
+      "digest": "d4790c1035f86759e212b9048ddca111cb9d2efe6693d5238b50d0fb12f6712e",
+      "hashes": 15800,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.736709,
+      "t": 158
+    },
+    {
+      "digest": "ec7d6a36a98ce6f85ebbb5ee6661bff24e598055b339ba6c4738cd6a5c6cdb51",
+      "hashes": 15900,
+      "new_hashes": 100,
+      "new_ms": 0.004636,
+      "prefix_ms": 0.740552,
+      "t": 159
+    },
+    {
+      "digest": "4207f55b997e5ab204d370853cd01f0bd22fc0eb0843b752a72291a095339eaf",
+      "hashes": 16000,
+      "new_hashes": 100,
+      "new_ms": 0.004637,
+      "prefix_ms": 0.7466830000000001,
+      "t": 160
+    },
+    {
+      "digest": "a58a3a7187ad34f3c4980ab85946d02d52e76236bc0580ede61de3bc748dfaae",
+      "hashes": 16100,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.7492300000000001,
+      "t": 161
+    },
+    {
+      "digest": "163ba489f593e980294d9aec1b8eb349a11d23d7f4945f60130b50d9974c609e",
+      "hashes": 16200,
+      "new_hashes": 100,
+      "new_ms": 0.004634999999999999,
+      "prefix_ms": 0.767033,
+      "t": 162
+    },
+    {
+      "digest": "b3611e5582db72680dd64ba901a98254c76c8f2ca745cfbee17603d5e2626cbb",
+      "hashes": 16300,
+      "new_hashes": 100,
+      "new_ms": 0.004762000000000001,
+      "prefix_ms": 0.7752370000000001,
+      "t": 163
+    },
+    {
+      "digest": "cff6a055443c520f3fe3b25c4a2e2bea7f1a5277cde9c99c8a91ad3325bf269f",
+      "hashes": 16384,
+      "new_hashes": 84,
+      "new_ms": 0.004629,
+      "prefix_ms": 0.763799,
+      "t": 164
+    }
+  ],
+  "reps": 7,
+  "sha256_impl": "sha2 crate 0.10 (runtime CPU feature detection), as linked into the verifier"
+}

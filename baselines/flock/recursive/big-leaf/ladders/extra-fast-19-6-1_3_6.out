@@ -1,0 +1,19 @@
+lvl rnd      rho log n      d_j  ell   m     D log2 eps_aff log2 eps_rnd grind
+  0   1 5.00e-01    14     8192    7   6    92      -125.19      -124.83     4
+  0   2 5.00e-01    14     8193    7   6    94      -125.19      -124.83     4
+  0   3 5.00e-01    14     8194    7   6    95      -125.19      -124.83     4
+  0   4 5.00e-01    14     8195    7   6    96      -125.19      -124.83     4
+  0   5 5.00e-01    14     8196    7   6    98      -125.19      -124.83     4
+  0   6 5.00e-01    14     8197    7   6    99      -125.19      -124.83     4
+    level 0: agreement-loss query cost 0.1773 bits (t = 244, k = 6)
+  1   1 1.25e-01    12      512   16  12   260      -124.00      -123.83     5
+  1   2 1.25e-01    12      513   16  13   232      -124.00      -123.83     5
+  1   3 1.25e-01    12      514   16  13   275      -124.00      -123.83     5
+  1   4 1.25e-01    12      515   17  14   256      -123.91      -123.75     5
+    level 1: agreement-loss query cost 0.3013 bits (t = 80, k = 4)
+  2   1 1.56e-02    11       32   no valid (m, D, B)
+  2   2 1.56e-02    11       33   no valid (m, D, B)
+  2   3 1.56e-02    11       34   no valid (m, D, B)
+  2   4 1.56e-02    11       35   no valid (m, D, B)
+    level 2: agreement-loss query cost 0.7914 bits (t = 41, k = 4)
+max fold grinding: inf bits

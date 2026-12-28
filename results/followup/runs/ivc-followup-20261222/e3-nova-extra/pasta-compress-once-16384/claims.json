@@ -1,0 +1,23 @@
+{
+  "backend": "pasta-ipa",
+  "batch": 100,
+  "compress_every": 164,
+  "folds": 164,
+  "mode": "compress-once",
+  "n": 16384,
+  "pp_digest": "e35f7ebc98e830c4cbe99d102b3f1b6031865994e5b101f964aab2b0cde24a00",
+  "proofs": [
+    {
+      "bytes": 14112,
+      "digest": "cff6a055443c520f3fe3b25c4a2e2bea7f1a5277cde9c99c8a91ad3325bf269f",
+      "file": "proofs/16384.bin",
+      "hashes": 16384,
+      "kind": "compressed",
+      "update": 164
+    }
+  ],
+  "schema": "nova_sha256_modes/1",
+  "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+  "system": "nova_sha256",
+  "verifier_material": null
+}

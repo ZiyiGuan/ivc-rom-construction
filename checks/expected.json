@@ -1,0 +1,182 @@
+{
+  "native-paired-bcgm-g20": {
+    "1284": {
+      "public_bytes": 627668,
+      "presentation_sha256": "8388cd64a81b11a7bbdd933c7d213a87fbff3cdbaf6e0edc642eda98e327a8e8",
+      "negative_checks": 8,
+      "updates": 13,
+      "publication_bytes_sum": 5080149,
+      "publication_bytes_max": 627668,
+      "publications_sha256": "f569fe8812590319b130c78c91c11fb0a7d98055364cfeee71c06611acea862c",
+      "chain_hash": "52d4a95e77a847c52a74bae9d0050788e40cdc666a420e31048550154a766f31"
+    },
+    "16384": {
+      "public_bytes": 284175,
+      "presentation_sha256": "6f5af31c418c69b91a6ddece96ca93704db7b7d810003110ef16a4b6311182e7",
+      "negative_checks": 9,
+      "updates": 164,
+      "publication_bytes_sum": 17622114,
+      "publication_bytes_max": 284175,
+      "publications_sha256": "caa200382cc5705560f966934d30e5665998eb22a8a75e5496b54fc585b7d4eb",
+      "chain_hash": "55a3345554c0ef7ddf865762dd906cf6899617c9a198873859a00fc87e4348c4"
+    },
+    "1024": {
+      "public_bytes": 342694,
+      "publication_bytes_sum": 1862237,
+      "negative_checks": 9,
+      "updates": 11,
+      "presentation_sha256": "6fa754fd23a3beb72275d4729b1656cec98da8d0b909dc92fef9b4fafaba5ca6",
+      "publications_sha256": "a33a9621315bfc55c91f69d5eb4a24f9a21421ffc4ca5af2ed5057a5ab075709"
+    },
+    "4096": {
+      "public_bytes": 402892,
+      "publication_bytes_sum": 6447072,
+      "negative_checks": 9,
+      "updates": 41,
+      "presentation_sha256": "a087f0185c7a05c1b3f3a1f54343b95db0862d405a0ec986d04f15713a2286f5",
+      "publications_sha256": "b373955915a098292e1ae2c5ae291c7aca4a4c9fd90a057e9ca8729b4cc6036a"
+    },
+    "65536": {
+      "public_bytes": 751708,
+      "publication_bytes_sum": 260100375,
+      "negative_checks": 9,
+      "updates": 656,
+      "presentation_sha256": "f53f8fb17f94af7331f26a7d9ac9e1e2e95bc290cf3aca2055f8fd438089ec05",
+      "publications_sha256": "1adc192a7623411cb1d39d15257a3b556711d35811080dd10e1e5f6ed4f00f4f"
+    },
+    "262144": {
+      "public_bytes": 1392900,
+      "publication_bytes_sum": 2171492015,
+      "negative_checks": 9,
+      "updates": 2622,
+      "presentation_sha256": "c433f292aa30afbb763f8dd5655bc85771dc74547d6ac5098206f0ac1da5295e",
+      "publications_sha256": "c5714b925bf85e9b85d6d2ad993e392a065f8a0607b044282d177583136f9eee"
+    }
+  },
+  "native-t128": {
+    "1284": {
+      "public_bytes": 554072,
+      "presentation_sha256": "7bb881c29679ae24887e79a9dbe90c1c4667caf3bc804ef869357ae23ac9ef97",
+      "negative_checks": 8,
+      "updates": 13,
+      "publication_bytes_sum": 4586984,
+      "publication_bytes_max": 554072,
+      "publications_sha256": "262ec32746c06bed99c65e1bc7e4ef8ed1e955e7ab46d946a9d489160b287cfc",
+      "chain_hash": "52d4a95e77a847c52a74bae9d0050788e40cdc666a420e31048550154a766f31"
+    },
+    "16384": {
+      "public_bytes": 269072,
+      "presentation_sha256": "451bf826951370323165394ee371d5d2394852c46c26e3cabd5c45672c8ad127",
+      "negative_checks": 9,
+      "updates": 164,
+      "publication_bytes_sum": 16685728,
+      "publication_bytes_max": 269072,
+      "publications_sha256": "2fdf7d59c6d0848fe697bd9ef40fe1628783c409fd1a6ded72d6b7152ef348c1",
+      "chain_hash": "55a3345554c0ef7ddf865762dd906cf6899617c9a198873859a00fc87e4348c4"
+    }
+  },
+  "native-paired-bcgm-g20-cap8192": {
+    "1024": {
+      "public_bytes": 342694,
+      "publication_bytes_sum": 1862237,
+      "negative_checks": 9,
+      "updates": 11,
+      "presentation_sha256": "6fa754fd23a3beb72275d4729b1656cec98da8d0b909dc92fef9b4fafaba5ca6",
+      "publications_sha256": "a33a9621315bfc55c91f69d5eb4a24f9a21421ffc4ca5af2ed5057a5ab075709"
+    },
+    "4096": {
+      "public_bytes": 402892,
+      "publication_bytes_sum": 6447072,
+      "negative_checks": 9,
+      "updates": 41,
+      "presentation_sha256": "a087f0185c7a05c1b3f3a1f54343b95db0862d405a0ec986d04f15713a2286f5",
+      "publications_sha256": "b373955915a098292e1ae2c5ae291c7aca4a4c9fd90a057e9ca8729b4cc6036a"
+    },
+    "16384": {
+      "public_bytes": 284175,
+      "publication_bytes_sum": 17622114,
+      "negative_checks": 9,
+      "updates": 164,
+      "presentation_sha256": "6f5af31c418c69b91a6ddece96ca93704db7b7d810003110ef16a4b6311182e7",
+      "publications_sha256": "caa200382cc5705560f966934d30e5665998eb22a8a75e5496b54fc585b7d4eb"
+    },
+    "65536": {
+      "public_bytes": 1214871,
+      "publication_bytes_sum": 374501636,
+      "negative_checks": 9,
+      "updates": 656,
+      "presentation_sha256": "6f9620b4f718701eebf11956b54a78a6b62542c1ab2f3977afa3d4f4a8b06255",
+      "publications_sha256": "17d740fea14fa4e3eaaeb88ed1e4c3513f28498d9d7c74c3e03b95365da0f6db"
+    },
+    "262144": {
+      "public_bytes": 4937655,
+      "publication_bytes_sum": 6375951241,
+      "negative_checks": 9,
+      "updates": 2622,
+      "presentation_sha256": "d2bdc378c9244456fa87688b3d625fdd8f78496ff198868fa11cc7d291a8b1df",
+      "publications_sha256": "01b790b3dd43edb402364179c9fb1733f952536c22797d183aa68fe8a2d2c9ec"
+    },
+    "1284": {
+      "public_bytes": 627668,
+      "presentation_sha256": "8388cd64a81b11a7bbdd933c7d213a87fbff3cdbaf6e0edc642eda98e327a8e8",
+      "negative_checks": 8,
+      "updates": 13,
+      "publication_bytes_sum": 5080149,
+      "publication_bytes_max": 627668,
+      "publications_sha256": "f569fe8812590319b130c78c91c11fb0a7d98055364cfeee71c06611acea862c",
+      "chain_hash": "52d4a95e77a847c52a74bae9d0050788e40cdc666a420e31048550154a766f31"
+    }
+  },
+  "native-paired-bcgm-g20-cap4096": {
+    "1024": {
+      "public_bytes": 342694,
+      "publication_bytes_sum": 1862237,
+      "negative_checks": 9,
+      "updates": 11,
+      "presentation_sha256": "6fa754fd23a3beb72275d4729b1656cec98da8d0b909dc92fef9b4fafaba5ca6",
+      "publications_sha256": "a33a9621315bfc55c91f69d5eb4a24f9a21421ffc4ca5af2ed5057a5ab075709"
+    },
+    "4096": {
+      "public_bytes": 402892,
+      "publication_bytes_sum": 6447072,
+      "negative_checks": 9,
+      "updates": 41,
+      "presentation_sha256": "a087f0185c7a05c1b3f3a1f54343b95db0862d405a0ec986d04f15713a2286f5",
+      "publications_sha256": "b373955915a098292e1ae2c5ae291c7aca4a4c9fd90a057e9ca8729b4cc6036a"
+    },
+    "16384": {
+      "public_bytes": 387113,
+      "publication_bytes_sum": 24004270,
+      "negative_checks": 9,
+      "updates": 164,
+      "presentation_sha256": "cca1201a9df6ac90e9636dd52069f79ef4cbfeb8e0cfa932b2edd232f10ae73d",
+      "publications_sha256": "321001441c7519d0c89e35ef1a4dad3eea1b62799f872667032ea2254519f7da"
+    },
+    "65536": {
+      "public_bytes": 1935437,
+      "publication_bytes_sum": 596641840,
+      "negative_checks": 9,
+      "updates": 656,
+      "presentation_sha256": "def9f444984560fdd57659b08437e781aa72721e1f2cf383fa34fcd5ad30f910",
+      "publications_sha256": "602808aeb600711f93c733b3f1f59ebae07099cd175be0bb3f7cba8956a4fb8b"
+    },
+    "262144": {
+      "public_bytes": 8128733,
+      "publication_bytes_sum": 10496559381,
+      "negative_checks": 9,
+      "updates": 2622,
+      "presentation_sha256": "6b03e474ccc3eff7a0f144159f89bd1c51dc37a30fa2fea2a429ce8c32431b9e",
+      "publications_sha256": "083b6f82b90202649f710b3908fb8087b5eaca7de4a9c38fb5e95f59840955de"
+    },
+    "1284": {
+      "public_bytes": 627668,
+      "presentation_sha256": "8388cd64a81b11a7bbdd933c7d213a87fbff3cdbaf6e0edc642eda98e327a8e8",
+      "negative_checks": 8,
+      "updates": 13,
+      "publication_bytes_sum": 5080149,
+      "publication_bytes_max": 627668,
+      "publications_sha256": "f569fe8812590319b130c78c91c11fb0a7d98055364cfeee71c06611acea862c",
+      "chain_hash": "52d4a95e77a847c52a74bae9d0050788e40cdc666a420e31048550154a766f31"
+    }
+  }
+}

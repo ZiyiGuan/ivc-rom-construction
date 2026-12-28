@@ -1,0 +1,6 @@
+sha n=262144 b0=4096 rep=1  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.51 Maximum resident set size (kbytes): 2343272 last-release=identical verify=accepted
+sha n=1048576 b0=4096 rep=1  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:21.88 Maximum resident set size (kbytes): 6809768 last-release=recorded 375f421bc10ac3b2bee1a2e0c941935fd569a32a55c4dd973378be6d64f3ae94 verify=accepted
+sha n=1048576 b0=4096 rep=2  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:22.03 Maximum resident set size (kbytes): 6825488 last-release=recorded 375f421bc10ac3b2bee1a2e0c941935fd569a32a55c4dd973378be6d64f3ae94 verify=accepted
+sha n=262144 b0=4096 rep=2  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.52 Maximum resident set size (kbytes): 2230940 last-release=identical verify=accepted
+sha n=262144 b0=4096 rep=3  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.59 Maximum resident set size (kbytes): 2234372 last-release=identical verify=accepted
+sha n=1048576 b0=4096 rep=3  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:21.78 Maximum resident set size (kbytes): 6807804 last-release=recorded 375f421bc10ac3b2bee1a2e0c941935fd569a32a55c4dd973378be6d64f3ae94 verify=accepted

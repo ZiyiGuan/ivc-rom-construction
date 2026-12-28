@@ -1,0 +1,95 @@
+{
+  "build": {
+    "debug_assertions": false,
+    "domain": "flock-blake3-chain-v1",
+    "env_PCS_TRACE": null,
+    "env_RAYON_NUM_THREADS": "4",
+    "hash": "blake3",
+    "rayon_threads": 4,
+    "target_features": {
+      "avx2": true,
+      "avx512f": true,
+      "gfni": true,
+      "neon": false,
+      "pclmulqdq": true,
+      "sha": true,
+      "vpclmulqdq": true
+    }
+  },
+  "mem_after_setup": {
+    "process_peak_mib": 835.7265625,
+    "vmhwm_mib": 835.7265625,
+    "vmrss_mib": 628.09375
+  },
+  "mem_end": {
+    "process_peak_mib": 835.7265625,
+    "vmhwm_mib": 644.39453125,
+    "vmrss_mib": 641.8203125
+  },
+  "mem_start": {
+    "process_peak_mib": 3.39453125,
+    "vmhwm_mib": 3.39453125,
+    "vmrss_mib": 3.359375
+  },
+  "mode": "prove",
+  "opt": false,
+  "process_ms_to_here": 1447.7112029999998,
+  "proof": {
+    "circuit_ms": 0.908899,
+    "cpu_sys_s": 0.008549000000000029,
+    "cpu_user_s": 0.08026400000000011,
+    "dense_m": 24,
+    "h_end": "4c30cfc5f22a7a9488c20bd16ce02c01e45601ee4dd9a9bb87abf7a4fae0d98aa06587fac5ec70c1e684d0f3cd9916cd2c5a8f23e638a34b847d60c0259974c9",
+    "h_start": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "hwm_reset_ok": true,
+    "log_batch_size": 6,
+    "mem_after": {
+      "process_peak_mib": 835.7265625,
+      "vmhwm_mib": 644.39453125,
+      "vmrss_mib": 641.7890625
+    },
+    "merkle_hash": "Blake3",
+    "n": 1024,
+    "native_ms": 0.146827,
+    "nu": 10,
+    "num_lanes": 46,
+    "peak_rss_mib": 644.39453125,
+    "profile": "fast",
+    "proof_bytes": 328848,
+    "prove_ms": 39.598306,
+    "rss_before_mib": 628.09375,
+    "serialize_ms": 0.09231,
+    "total_ms": 40.746717000000004
+  },
+  "setup_log": [
+    {
+      "build_block_r1cs_ms": 1052.5906730000002,
+      "csc_lincheck_circuit_ms": 283.290965,
+      "mem_after": {
+        "process_peak_mib": 627.0078125,
+        "vmhwm_mib": 627.0078125,
+        "vmrss_mib": 627.0078125
+      },
+      "mem_before": {
+        "process_peak_mib": 3.3984375,
+        "vmhwm_mib": 3.39453125,
+        "vmrss_mib": 3.39453125
+      },
+      "nu0": 10,
+      "what": "block_r1cs"
+    },
+    {
+      "digest_ms": 70.32878600000001,
+      "mem_after": {
+        "process_peak_mib": 835.7265625,
+        "vmhwm_mib": 835.7265625,
+        "vmrss_mib": 628.09375
+      },
+      "new_ms": 0.010317,
+      "nu": 10,
+      "what": "registry"
+    }
+  ],
+  "setup_ms": 1406.2207410000003,
+  "write_ms": 0.211235
+}

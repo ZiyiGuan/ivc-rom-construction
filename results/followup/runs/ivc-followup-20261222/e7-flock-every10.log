@@ -1,0 +1,13 @@
+[1/6] n=16384 cutoff=quarter rep=1
+   done checks_ok=True prover 1.81s final 353108 B
+[2/6] n=16384 cutoff=zero rep=1
+   done checks_ok=True prover 44.15s final 3227780 B
+[3/6] n=16384 cutoff=zero rep=2
+   done checks_ok=True prover 44.67s final 3227780 B
+[4/6] n=16384 cutoff=quarter rep=2
+   done checks_ok=True prover 1.87s final 353108 B
+[5/6] n=16384 cutoff=quarter rep=3
+   done checks_ok=True prover 1.83s final 353108 B
+[6/6] n=16384 cutoff=zero rep=3
+   done checks_ok=True prover 44.78s final 3227780 B
+{"out": "/home/ubuntu/results/ivc-followup-20261222/e7-flock-every10", "runs": 6, "all_ok": true}

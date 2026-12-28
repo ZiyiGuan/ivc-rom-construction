@@ -1,0 +1,477 @@
+{
+ "batch": 100,
+ "bounded": false,
+ "cap": 8192,
+ "chain_hash": "52d4a95e77a847c52a74bae9d0050788e40cdc666a420e31048550154a766f31",
+ "cutoff": 64,
+ "descriptor_words": 1010140,
+ "digest": "972edae49af52ccc9a5db443f14f3e529fa8cb63c1ddbf1589d0fbd5872da6ec",
+ "final_checks_ms": [
+  55.862186,
+  55.337104999999994,
+  55.419958
+ ],
+ "n": 1284,
+ "native_ms": 0.060884999999999995,
+ "negative_checks": 8,
+ "peak_heap_bytes": 69715561,
+ "plans": [
+  {
+   "b": 4,
+   "bytes": 113871,
+   "l": 16384,
+   "n": 64,
+   "switches": [
+    [
+     16,
+     8,
+     88
+    ],
+    [
+     16,
+     8,
+     88
+    ]
+   ],
+   "u": 176
+  },
+  {
+   "b": 4,
+   "bytes": 125591,
+   "l": 16384,
+   "n": 128,
+   "switches": [
+    [
+     16,
+     8,
+     88
+    ],
+    [
+     16,
+     8,
+     88
+    ]
+   ],
+   "u": 176
+  },
+  {
+   "b": 4,
+   "bytes": 148575,
+   "l": 16384,
+   "n": 256,
+   "switches": [
+    [
+     16,
+     8,
+     88
+    ],
+    [
+     16,
+     8,
+     88
+    ]
+   ],
+   "u": 176
+  },
+  {
+   "b": 4,
+   "bytes": 194087,
+   "l": 16384,
+   "n": 512,
+   "switches": [
+    [
+     16,
+     8,
+     88
+    ],
+    [
+     16,
+     8,
+     88
+    ]
+   ],
+   "u": 176
+  },
+  {
+   "b": 4,
+   "bytes": 284655,
+   "l": 16384,
+   "n": 1024,
+   "switches": [
+    [
+     16,
+     8,
+     88
+    ],
+    [
+     16,
+     8,
+     88
+    ]
+   ],
+   "u": 176
+  }
+ ],
+ "presentation_sha256": "8388cd64a81b11a7bbdd933c7d213a87fbff3cdbaf6e0edc642eda98e327a8e8",
+ "profile": "native-paired-bcgm-g20-cap8192",
+ "prove_ms": 12779.019203,
+ "prover": "low-memory",
+ "prover_instructions": null,
+ "public_bytes": 627668,
+ "publications_sha256": "f569fe8812590319b130c78c91c11fb0a7d98055364cfeee71c06611acea862c",
+ "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+ "setup_heap_bytes": 39788366,
+ "setup_ms": 128.960165,
+ "steps": [
+  {
+   "advanced": 32,
+   "certs": [
+    64
+   ],
+   "digest": "2d7695a887c45cb61a80757127afd676bd16341a5e1cf0f8cb6962e5fca42517",
+   "hashes": 100,
+   "heap": 54125429,
+   "instructions": null,
+   "pending": [],
+   "prove_ms": 334.417309,
+   "public_bytes": 113903,
+   "ready_buffers": 113871,
+   "replay": 36,
+   "t": 1,
+   "verify_ms": 13.789571
+  },
+  {
+   "advanced": 40,
+   "certs": [
+    128
+   ],
+   "digest": "1115c4445b6e885f4e252a62b22f3332d93cffb385e87efcb750cb1a4513d836",
+   "hashes": 200,
+   "heap": 54375948,
+   "instructions": null,
+   "pending": [
+    [
+     128,
+     64,
+     8,
+     32
+    ]
+   ],
+   "prove_ms": 478.601018,
+   "public_bytes": 125623,
+   "ready_buffers": 125591,
+   "replay": 72,
+   "t": 2,
+   "verify_ms": 14.023074
+  },
+  {
+   "advanced": 100,
+   "certs": [
+    128,
+    128
+   ],
+   "digest": "7f3d43ae9cb555192e60c2f12eb7bbd3550ad4c613463a25f5a58d9d39bbaeb6",
+   "hashes": 300,
+   "heap": 55504115,
+   "instructions": null,
+   "pending": [
+    [
+     0,
+     256,
+     44,
+     128
+    ]
+   ],
+   "prove_ms": 853.2178339999999,
+   "public_bytes": 251214,
+   "ready_buffers": 251182,
+   "replay": 44,
+   "t": 3,
+   "verify_ms": 27.604132
+  },
+  {
+   "advanced": 132,
+   "certs": [
+    256,
+    64
+   ],
+   "digest": "d2115d6aa3621f323f2b6647f2873e4628e28dc84e0533740d8981e9e59a293e",
+   "hashes": 400,
+   "heap": 57520083,
+   "instructions": null,
+   "pending": [
+    [
+     256,
+     128,
+     16,
+     32
+    ]
+   ],
+   "prove_ms": 1111.673745,
+   "public_bytes": 262478,
+   "ready_buffers": 262446,
+   "replay": 80,
+   "t": 4,
+   "verify_ms": 27.989552
+  },
+  {
+   "advanced": 48,
+   "certs": [
+    256,
+    128,
+    64
+   ],
+   "digest": "cd1c775ddf6d0408e6441cccdcdcde7a772347bcfcc8920343e732e919ff1565",
+   "hashes": 500,
+   "heap": 54706677,
+   "instructions": null,
+   "pending": [],
+   "prove_ms": 512.2554849999999,
+   "public_bytes": 388069,
+   "ready_buffers": 388037,
+   "replay": 52,
+   "t": 5,
+   "verify_ms": 41.551973
+  },
+  {
+   "advanced": 144,
+   "certs": [
+    256,
+    128,
+    128
+   ],
+   "digest": "771f8a751729f10bf705a86cd924518022dc689a65855f746cc5de16a740ac88",
+   "hashes": 600,
+   "heap": 61177994,
+   "instructions": null,
+   "pending": [
+    [
+     512,
+     64,
+     24,
+     32
+    ],
+    [
+     0,
+     512,
+     88,
+     128
+    ]
+   ],
+   "prove_ms": 1723.708818,
+   "public_bytes": 399789,
+   "ready_buffers": 399757,
+   "replay": 88,
+   "t": 6,
+   "verify_ms": 41.503341
+  },
+  {
+   "advanced": 80,
+   "certs": [
+    512,
+    128
+   ],
+   "digest": "e03c7df83b91bfcbb3e2e51291813c7aef77ff5d996a0ab0347db9476f1210cc",
+   "hashes": 700,
+   "heap": 55062605,
+   "instructions": null,
+   "pending": [],
+   "prove_ms": 676.2759649999999,
+   "public_bytes": 319710,
+   "ready_buffers": 319678,
+   "replay": 60,
+   "t": 7,
+   "verify_ms": 28.117449999999998
+  },
+  {
+   "advanced": 96,
+   "certs": [
+    512,
+    128,
+    128
+   ],
+   "digest": "acab39d6de9a73bd06a469225d81a1c37e3b8a06e43339d1ec60c34914d14c33",
+   "hashes": 800,
+   "heap": 55973742,
+   "instructions": null,
+   "pending": [
+    [
+     512,
+     256,
+     32,
+     128
+    ]
+   ],
+   "prove_ms": 837.084234,
+   "public_bytes": 445301,
+   "ready_buffers": 445269,
+   "replay": 32,
+   "t": 8,
+   "verify_ms": 41.835144
+  },
+  {
+   "advanced": 132,
+   "certs": [
+    512,
+    256,
+    64
+   ],
+   "digest": "ca3b4b6d41d02acd1e8fb05240bcc11e340c2db8d328e14f62540816c7b379a3",
+   "hashes": 900,
+   "heap": 58252357,
+   "instructions": null,
+   "pending": [
+    [
+     768,
+     128,
+     4,
+     32
+    ]
+   ],
+   "prove_ms": 1036.830196,
+   "public_bytes": 456565,
+   "ready_buffers": 456533,
+   "replay": 68,
+   "t": 9,
+   "verify_ms": 41.880914999999995
+  },
+  {
+   "advanced": 60,
+   "certs": [
+    512,
+    256,
+    128,
+    64
+   ],
+   "digest": "36c1cb4f826ae42ceba848227e0c5f786178ca9dceca6772e5d728d09c30a2f6",
+   "hashes": 1000,
+   "heap": 55401527,
+   "instructions": null,
+   "pending": [],
+   "prove_ms": 763.099544,
+   "public_bytes": 582156,
+   "ready_buffers": 582124,
+   "replay": 40,
+   "t": 10,
+   "verify_ms": 55.128212000000005
+  },
+  {
+   "advanced": 196,
+   "certs": [
+    512,
+    256,
+    128,
+    128
+   ],
+   "digest": "2d7773201482571dcb3a8f4d66dcfb19877e37005f46b3030164fe1587cc92f6",
+   "hashes": 1100,
+   "heap": 65866669,
+   "instructions": null,
+   "pending": [
+    [
+     1024,
+     64,
+     12,
+     32
+    ],
+    [
+     512,
+     512,
+     76,
+     128
+    ],
+    [
+     0,
+     1024,
+     76,
+     512
+    ]
+   ],
+   "prove_ms": 1540.1023480000001,
+   "public_bytes": 593876,
+   "ready_buffers": 593844,
+   "replay": 76,
+   "t": 11,
+   "verify_ms": 55.487441
+  },
+  {
+   "advanced": 204,
+   "certs": [
+    512,
+    512,
+    128
+   ],
+   "digest": "f22cf564f333d7567e51dbede0c94b51e344ecfd79bf69884b19a0b05ed8524a",
+   "hashes": 1200,
+   "heap": 59752480,
+   "instructions": null,
+   "pending": [
+    [
+     0,
+     1024,
+     176,
+     512
+    ]
+   ],
+   "prove_ms": 1338.605108,
+   "public_bytes": 513797,
+   "ready_buffers": 513765,
+   "replay": 48,
+   "t": 12,
+   "verify_ms": 41.900000999999996
+  },
+  {
+   "advanced": 124,
+   "certs": [
+    512,
+    512,
+    128,
+    64
+   ],
+   "digest": "972edae49af52ccc9a5db443f14f3e529fa8cb63c1ddbf1589d0fbd5872da6ec",
+   "hashes": 1284,
+   "heap": 69715561,
+   "instructions": null,
+   "pending": [
+    [
+     1152,
+     128,
+     4,
+     32
+    ],
+    [
+     1024,
+     256,
+     4,
+     128
+    ],
+    [
+     0,
+     1024,
+     260,
+     512
+    ]
+   ],
+   "prove_ms": 1573.147599,
+   "public_bytes": 627668,
+   "ready_buffers": 627636,
+   "replay": 68,
+   "t": 13,
+   "verify_ms": 55.862186
+  }
+ ],
+ "stripes": 4,
+ "system": "terminal_sha256",
+ "updates": 13,
+ "verify_ms": 55.862186,
+ "widths": [
+  2048,
+  8192,
+  16384,
+  16384,
+  16384,
+  16384,
+  2048
+ ],
+ "workers": 4
+}

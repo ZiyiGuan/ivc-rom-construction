@@ -1,0 +1,23 @@
+	Command being timed: "taskset -c 0-3 /home/ubuntu/scratch/big-leaf/target-big/release/flock-sha-tower verify --file /home/ubuntu/scratch/big-leaf/proofs/B16384-K4-tamper/root.bin --hashes-per-leaf 16384 --claim-h-end fbaa67c8721dae798fc3251941eed2828f34d932348152c8bae68c703814b6fe --claim-n 65536 --reps 1 --tamper"
+	User time (seconds): 19.44
+	System time (seconds): 5.44
+	Percent of CPU this job got: 224%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:11.08
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3614524
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 3399614
+	Voluntary context switches: 12251
+	Involuntary context switches: 4628
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

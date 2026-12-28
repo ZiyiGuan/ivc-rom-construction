@@ -1,0 +1,28 @@
+{"out": "/home/ubuntu/results/ivc-followup-20261222f/ab-ours/art2-cached-n16384-r1", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["cached"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222f/ab-ours/art2-low-memory-n16384-r1", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["low-memory"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222f/ab-ours/art2n-cached-n16384-r1", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["cached"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222f/ab-ours/art2n-low-memory-n16384-r1", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["low-memory"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222f/ab-ours/art2l-cached-n16384-r1", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["cached"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222f/ab-ours/art2l-low-memory-n16384-r1", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["low-memory"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222f/ab-ours/art2n-cached-n16384-r2", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["cached"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222f/ab-ours/art2n-low-memory-n16384-r2", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["low-memory"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222f/ab-ours/art2l-cached-n16384-r2", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["cached"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222f/ab-ours/art2l-low-memory-n16384-r2", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["low-memory"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222f/ab-ours/art2-cached-n16384-r2", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["cached"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222f/ab-ours/art2-low-memory-n16384-r2", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["low-memory"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222f/ab-ours/art2l-cached-n16384-r3", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["cached"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222f/ab-ours/art2l-low-memory-n16384-r3", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["low-memory"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222f/ab-ours/art2-cached-n16384-r3", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["cached"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222f/ab-ours/art2-low-memory-n16384-r3", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["low-memory"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222f/ab-ours/art2n-cached-n16384-r3", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["cached"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222f/ab-ours/art2n-low-memory-n16384-r3", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["low-memory"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222f/ab-ours/art2-cached-n65536-r1", "runs": 1, "all_ok": true, "same_bytes": {"65536": {"runs": 1, "distinct": 1, "ok": true, "provers": ["cached"]}}}
+{"out": "/home/ubuntu/results/ivc-followup-20261222f/ab-ours/art2l-cached-n65536-r1", "runs": 1, "all_ok": true, "same_bytes": {"65536": {"runs": 1, "distinct": 1, "ok": true, "provers": ["cached"]}}}
+('16384', 'cached', 'art2') prover_s median 45.48 [45.48, 45.61, 45.48] rss 4742 ok True
+('16384', 'cached', 'art2l') prover_s median 39.74 [39.67, 40.97, 39.74] rss 4741 ok True
+('16384', 'cached', 'art2n') prover_s median 42.79 [42.79, 42.94, 42.75] rss 4742 ok True
+('16384', 'low-memory', 'art2') prover_s median 82.32 [84.34, 82.32, 81.93] rss 132 ok True
+('16384', 'low-memory', 'art2l') prover_s median 88.60 [89.28, 88.11, 88.60] rss 132 ok True
+('16384', 'low-memory', 'art2n') prover_s median 83.07 [83.07, 83.34, 82.85] rss 132 ok True
+('65536', 'cached', 'art2') prover_s median 239.25 [239.25] rss 4849 ok True
+('65536', 'cached', 'art2l') prover_s median 212.43 [212.43] rss 4904 ok True

@@ -1,0 +1,230 @@
+{
+ "label": "AWS m7i.4xlarge, RAYON_NUM_THREADS=4, taskset -c 0-3",
+ "per_K": {
+  "512": {
+   "n_hashes": 262144,
+   "prove_processes": 1,
+   "prove_ok": 1,
+   "verify_processes": 1,
+   "verify_accepted": 1,
+   "h_end_matches_hashlib": true,
+   "bundle_bytes": [
+    297999
+   ],
+   "bundles_identical_across_reps": true,
+   "setup_s": {
+    "median": 8.347808863000001,
+    "min": 8.347808863000001,
+    "max": 8.347808863000001,
+    "n": 1
+   },
+   "online_prove_s": {
+    "median": 346.949208373,
+    "min": 346.949208373,
+    "max": 346.949208373,
+    "n": 1
+   },
+   "root_discharge_s": {
+    "median": 0.053052318,
+    "min": 0.053052318,
+    "max": 0.053052318,
+    "n": 1
+   },
+   "prove_wall_s": {
+    "median": 355.67,
+    "min": 355.67,
+    "max": 355.67,
+    "n": 1
+   },
+   "prove_peak_rss_bytes_time": {
+    "median": 4473167872,
+    "min": 4473167872,
+    "max": 4473167872,
+    "n": 1
+   },
+   "prove_peak_rss_bytes_wait4": {
+    "median": 4473167872,
+    "min": 4473167872,
+    "max": 4473167872,
+    "n": 1
+   },
+   "prove_peak_rss_bytes_self": {
+    "median": 4473167872,
+    "min": 4473167872,
+    "max": 4473167872,
+    "n": 1
+   },
+   "prove_peak_rss_bytes_vmhwm": {
+    "median": 4473167872,
+    "min": 4473167872,
+    "max": 4473167872,
+    "n": 1
+   },
+   "vk_generate_s": {
+    "median": 8.198658945,
+    "min": 8.198658945,
+    "max": 8.198658945,
+    "n": 1
+   },
+   "verify_ms": {
+    "median": 56.497080999999994,
+    "min": 56.497080999999994,
+    "max": 56.497080999999994,
+    "n": 1
+   },
+   "verify_wall_s": {
+    "median": 8.72,
+    "min": 8.72,
+    "max": 8.72,
+    "n": 1
+   },
+   "verify_peak_rss_bytes_time": {
+    "median": 3429699584,
+    "min": 3429699584,
+    "max": 3429699584,
+    "n": 1
+   },
+   "verify_peak_rss_bytes_wait4": {
+    "median": 3429699584,
+    "min": 3429699584,
+    "max": 3429699584,
+    "n": 1
+   },
+   "verify_peak_rss_bytes_self": {
+    "median": 3429699584,
+    "min": 3429699584,
+    "max": 3429699584,
+    "n": 1
+   },
+   "verify_peak_rss_bytes_vmhwm": {
+    "median": 3429699584,
+    "min": 3429699584,
+    "max": 3429699584,
+    "n": 1
+   },
+   "loadavg_range": [
+    3.60107421875,
+    3.9453125
+   ]
+  },
+  "2048": {
+   "n_hashes": 1048576,
+   "prove_processes": 1,
+   "prove_ok": 1,
+   "verify_processes": 1,
+   "verify_accepted": 1,
+   "h_end_matches_hashlib": true,
+   "bundle_bytes": [
+    297999
+   ],
+   "bundles_identical_across_reps": true,
+   "setup_s": {
+    "median": 8.14032243,
+    "min": 8.14032243,
+    "max": 8.14032243,
+    "n": 1
+   },
+   "online_prove_s": {
+    "median": 1405.335897286,
+    "min": 1405.335897286,
+    "max": 1405.335897286,
+    "n": 1
+   },
+   "root_discharge_s": {
+    "median": 0.052912324,
+    "min": 0.052912324,
+    "max": 0.052912324,
+    "n": 1
+   },
+   "prove_wall_s": {
+    "median": 1414.17,
+    "min": 1414.17,
+    "max": 1414.17,
+    "n": 1
+   },
+   "prove_peak_rss_bytes_time": {
+    "median": 6463746048,
+    "min": 6463746048,
+    "max": 6463746048,
+    "n": 1
+   },
+   "prove_peak_rss_bytes_wait4": {
+    "median": 6463746048,
+    "min": 6463746048,
+    "max": 6463746048,
+    "n": 1
+   },
+   "prove_peak_rss_bytes_self": {
+    "median": 6463746048,
+    "min": 6463746048,
+    "max": 6463746048,
+    "n": 1
+   },
+   "prove_peak_rss_bytes_vmhwm": {
+    "median": 6463746048,
+    "min": 6463746048,
+    "max": 6463746048,
+    "n": 1
+   },
+   "vk_generate_s": {
+    "median": 8.001844828,
+    "min": 8.001844828,
+    "max": 8.001844828,
+    "n": 1
+   },
+   "verify_ms": {
+    "median": 56.015135,
+    "min": 56.015135,
+    "max": 56.015135,
+    "n": 1
+   },
+   "verify_wall_s": {
+    "median": 8.53,
+    "min": 8.53,
+    "max": 8.53,
+    "n": 1
+   },
+   "verify_peak_rss_bytes_time": {
+    "median": 3499077632,
+    "min": 3499077632,
+    "max": 3499077632,
+    "n": 1
+   },
+   "verify_peak_rss_bytes_wait4": {
+    "median": 3499077632,
+    "min": 3499077632,
+    "max": 3499077632,
+    "n": 1
+   },
+   "verify_peak_rss_bytes_self": {
+    "median": 3499077632,
+    "min": 3499077632,
+    "max": 3499077632,
+    "n": 1
+   },
+   "verify_peak_rss_bytes_vmhwm": {
+    "median": 3499077632,
+    "min": 3499077632,
+    "max": 3499077632,
+    "n": 1
+   },
+   "loadavg_range": [
+    3.2421875,
+    3.2421875
+   ]
+  }
+ },
+ "tamper": null,
+ "blake3": null,
+ "builds": {
+  "sha_tower_build_wall_s": 36.03480124473572
+ },
+ "work_disk_bytes": 220512254,
+ "work_disk_bytes_by_dir": {
+  "proofs": 595998,
+  "sha-tower-crate": 33236,
+  "target-sha": 210671356,
+  "upstream-sha256": 9211664
+ },
+ "total_wall_s": 1823.9792473316193
+}

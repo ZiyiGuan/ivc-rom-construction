@@ -1,0 +1,23 @@
+	Command being timed: "env RAYON_NUM_THREADS=4 /home/ubuntu/art/ivc-rom-artifact/baselines/flock/compiler/target-native/release/flock-chain verify-prefix --file /home/ubuntu/results/ivc-followup-20261222/e1-flock-long/flock-inc-n262144-cut4096-r1/prover/prefixes/pfx-2622.bin --every 100 --min-hashes 4096 --max-hashes 0"
+	User time (seconds): 1.45
+	System time (seconds): 0.86
+	Percent of CPU this job got: 153%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.50
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 848872
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 557092
+	Voluntary context switches: 700
+	Involuntary context switches: 265
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

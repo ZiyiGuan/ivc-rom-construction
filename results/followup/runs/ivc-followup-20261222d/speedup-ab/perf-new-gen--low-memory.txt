@@ -1,0 +1,43 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 68K of event 'cycles'
+# Event count (approx.): 478482037644
+#
+# Overhead  Command          Shared Object      Symbol                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         
+# ........  ...............  .................  .................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+#
+    21.18%  background_sha2  background_sha256  [.] sha2::sha256::x86_sha::compress
+    12.13%  background_sha2  background_sha256  [.] ivc17::simd::avx512::layer
+     8.42%  background_sha2  background_sha256  [.] ivc17::simd::avx512::block_sums
+     6.72%  background_sha2  background_sha256  [.] ivc17::simd::avx512::grid_base
+     5.76%  background_sha2  background_sha256  [.] ivc17::simd::avx512::fft_tile
+     5.13%  background_sha2  background_sha256  [.] <ivc17::local::grouped::Pass>::range::<8>::{closure#0}
+     3.43%  background_sha2  background_sha256  [.] ivc17::simd::avx512::fft_tile
+     3.27%  background_sha2  background_sha256  [.] ivc17::simd::avx512::fft_load_one
+     2.68%  background_sha2  background_sha256  [.] ivc17::simd::avx512::grid_cells
+     2.41%  background_sha2  background_sha256  [.] ivc17::simd::avx512::add_scaled
+     2.20%  background_sha2  background_sha256  [.] ivc17_hashchain::sha256_circuit::native::native_row::{closure#0}
+     1.63%  background_sha2  background_sha256  [.] ivc17::simd::avx512::fft_pass::<8>
+     1.48%  background_sha2  background_sha256  [.] rayon::iter::plumbing::bridge_producer_consumer::helper::<rayon::iter::enumerate::EnumerateProducer<rayon::vec::DrainProducer<[&mut [u64]; 8]>>, rayon::iter::for_each::ForEachConsumer<ivc17::ntt::coset_rows_packed<ivc17::simd::avx512::Avx512, [ivc17::field::E]>::{closure#1}>>
+     1.46%  background_sha2  background_sha256  [.] ivc17::cut::replay::check
+     1.39%  background_sha2  libc.so.6          [.] 0x00000000001a1b7a
+     1.36%  background_sha2  background_sha256  [.] ivc17::simd::avx512::fft_pass::<8>
+     1.32%  background_sha2  background_sha256  [.] ivc17::transcript::digest
+     1.09%  background_sha2  background_sha256  [.] ivc17::simd::avx512::fft_load
+     1.04%  background_sha2  background_sha256  [.] rayon::iter::plumbing::bridge_producer_consumer::helper::<rayon::iter::enumerate::EnumerateProducer<rayon::vec::DrainProducer<[&mut [u64]; 8]>>, rayon::iter::for_each::ForEachConsumer<ivc17::ntt::coset_rows_packed<ivc17::simd::avx512::Avx512, ivc17::ntt::Blocks>::{closure#1}>>
+     0.94%  background_sha2  background_sha256  [.] ivc17::transcript::hash
+     0.76%  background_sha2  background_sha256  [.] rayon::iter::plumbing::bridge_producer_consumer::helper::<rayon::iter::len::MinLenProducer<rayon::range::IterProducer<usize>>, rayon::iter::map_with::MapInitConsumer<rayon::iter::collect::consumer::CollectConsumer<[u8; 18]>, ivc17::auth::subtree_with<ivc17::auth::Short, ivc17::open::replay::raw_replayed<&<background_sha256::Setup>::job_replayed::{closure#0}::{closure#1}>::{closure#0}::{closure#3}>::{closure#4}, ivc17::auth::subtree_with<ivc17::auth::Short, ivc17::open::replay::raw_replayed<&<background_sha256::Setup>::job_replayed::{closure#0}::{closure#1}>::{closure#0}::{closure#3}>::{closure#3}>>
+     0.68%  background_sha2  background_sha256  [.] ivc17_hashchain::sha256_circuit::native::native_row
+     0.67%  background_sha2  background_sha256  [.] ivc17::open::replay::raw_replayed::<&dyn for<'a> core::ops::function::Fn<(&'a [u64],), Output = (alloc::vec::Vec<u64>, alloc::vec::Vec<u64>)> + core::marker::Sync>::{closure#0}::{closure#1}
+     0.60%  background_sha2  background_sha256  [.] ivc17::gl::ext::eval_base
+     0.50%  background_sha2  background_sha256  [.] ivc17::simd::avx512::scale
+     0.46%  background_sha2  background_sha256  [.] <ivc17::local::grouped::Pass>::kernel
+     0.41%  background_sha2  background_sha256  [.] <ivc17::open::Pending>::finish_replayed::<&dyn for<'a> core::ops::function::Fn<(&'a [u64],), Output = (alloc::vec::Vec<u64>, alloc::vec::Vec<u64>)> + core::marker::Sync>::{closure#0}::{closure#5}
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

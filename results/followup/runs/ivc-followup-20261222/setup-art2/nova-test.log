@@ -1,0 +1,16 @@
++ cd baselines/nova
++ cargo test --locked --release -j 12
+   Compiling ivc17-hashchain v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/nova)
+    Finished `release` profile [optimized] target(s) in 4.18s
+     Running unittests src/bin/nova_sha256.rs (target/release/deps/nova_sha256-077205d5abfac9ea)
+
+running 6 tests
+test tests::release_schedules ... ok
+test tests::summaries ... ok
+test tests::proc_status_fields ... ok
+test tests::claimed_digests ... ok
+test tests::one_hash_and_byte_range ... ok
+test tests::last_fold_binds_prefix_and_counter ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.23s
+

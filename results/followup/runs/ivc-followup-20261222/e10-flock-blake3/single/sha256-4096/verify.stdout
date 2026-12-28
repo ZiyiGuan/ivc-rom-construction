@@ -1,0 +1,89 @@
+{
+  "accepted": true,
+  "build": {
+    "debug_assertions": false,
+    "domain": "flock-sha256-chain-v1",
+    "env_PCS_TRACE": null,
+    "env_RAYON_NUM_THREADS": "4",
+    "hash": "sha256",
+    "rayon_threads": 4,
+    "target_features": {
+      "avx2": true,
+      "avx512f": true,
+      "gfni": true,
+      "neon": false,
+      "pclmulqdq": true,
+      "sha": true,
+      "vpclmulqdq": true
+    }
+  },
+  "mem_after_setup": {
+    "process_peak_mib": 805.48828125,
+    "vmhwm_mib": 805.48828125,
+    "vmrss_mib": 585.1796875
+  },
+  "mem_end": {
+    "process_peak_mib": 805.48828125,
+    "vmhwm_mib": 805.48828125,
+    "vmrss_mib": 587.1015625
+  },
+  "mode": "verify",
+  "opt": false,
+  "process_ms_to_here": 940.588773,
+  "proof_bytes": 413912,
+  "read_ms": 0.168361,
+  "runs": [
+    {
+      "err": null,
+      "ok": true,
+      "verify_ms": 28.416803
+    },
+    {
+      "err": null,
+      "ok": true,
+      "verify_ms": 17.654735000000002
+    },
+    {
+      "err": null,
+      "ok": true,
+      "verify_ms": 14.150979
+    }
+  ],
+  "setup_log": [
+    {
+      "build_block_r1cs_ms": 511.344244,
+      "csc_lincheck_circuit_ms": 291.348416,
+      "mem_after": {
+        "process_peak_mib": 584.02734375,
+        "vmhwm_mib": 584.02734375,
+        "vmrss_mib": 584.02734375
+      },
+      "mem_before": {
+        "process_peak_mib": 3.8984375,
+        "vmhwm_mib": 3.8984375,
+        "vmrss_mib": 3.89453125
+      },
+      "nu0": 12,
+      "what": "block_r1cs"
+    },
+    {
+      "digest_ms": 77.168413,
+      "mem_after": {
+        "process_peak_mib": 805.48828125,
+        "vmhwm_mib": 805.48828125,
+        "vmrss_mib": 585.1796875
+      },
+      "new_ms": 0.008598,
+      "nu": 12,
+      "what": "registry"
+    }
+  ],
+  "statement": {
+    "domain": "flock-sha256-chain-v1",
+    "h_end": "f34fce81c22cd52be6ede2808cda3a2f269bb810d9b14bed56e3acaf9d6d1c35",
+    "h_start": "0000000000000000000000000000000000000000000000000000000000000000",
+    "n": 4096
+  },
+  "stem": "proof",
+  "verifier_setup_ms": 880.0723660000001
+}

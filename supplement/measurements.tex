@@ -1,0 +1,787 @@
+\section{Implementation details and additional measurements}
+\label{sec:impl}
+
+Sections~1.3 and~8 of the paper report two sets of experiments on iterated SHA-256.
+Our tables and figures use the original measurements in \texttt{results/}.
+In particular, \Cref{tab:impl:flock-compiler} gives the comparison of the two SNARGs in our compiler (Table~3 of the paper).
+The follow-up experiments in \texttt{results/followup/} include direct proofs of the whole chain with our SNARG, recursive Flock and chains of $2^{20}$ hashes.
+
+Starting with $\State_0=0^{256}$, we compute $\State_{t+1}=\mathsf{SHA256}(\State_t)$.
+In the IVC experiments, the prover publishes the current state and a proof of the prefix after every $100$ hashes and at the end, for a total of $\lceil\NumStep/100\rceil$ publications in a chain of $\NumStep$ hashes.
+For a single final proof, we distinguish proving the chain as one interval from using the last publication of an IVC prover.
+We refer to the proof of an interval as a \emph{certificate} and to the state and certificates sent to the verifier as a \emph{publication}.
+In our SNARG we also use SHA-256 to instantiate the random oracle. We encode its inputs so that none is a $256$-bit state.
+
+\subsection{Implementation}
+\label{sec:impl:impl}
+
+\parhead{Schedule}
+One step is one hash. Spans shorter than a cutoff $b_0$ are never proved, and the verifier recomputes them. We take
+$b_0=64$ for $\NumStep=1{,}284$, and $b_0=\min\{\NumStep/4,4{,}096\}$ for the lengths $\NumStep=2^{10},2^{12},\ldots,2^{18}$
+of our sweep, so that from $2^{14}$ on the verifier recomputes fewer than $6{,}144$ hashes at any publication. This
+gives $b_0=4{,}096$ for $\NumStep=16{,}384$. Above the cutoff a radix-four, paired variant
+of the schedule of Section~2.1 of the paper proves only spans of lengths $b_04^j$ and $2b_04^j$, and proves a pair from
+scratch rather than from the proofs of its halves. Each pending span proof advances once per step. A publication is the
+current state followed by the certificates of the proved pieces of the cover of $(0,t]$; each certificate begins with
+the end state of its span. For $\NumStep=16{,}384$ the first $61$ publications carry no certificate and the verifier
+recomputes up to $6{,}100$ hashes. Afterwards it recomputes between $2{,}104$ and $6{,}108$.
+
+We also implement a \emph{capped} schedule, which proves no span longer than a cap $K$. Every aligned span
+$(iK,(i+1)K]$ is proved, and its certificate stays in every later publication, so a publication at time $t$ carries
+about $t/K$ certificates. The prover then never holds a span of more than $K$ steps. We use $K=8{,}192$ and
+$K=4{,}096$; for $\NumStep\leq 2^{14}$ the cap $K=8{,}192$ changes no byte. \Cref{sec:impl:schedule} gives both
+schedules and their covers.
+
+\parhead{The argument for one span}
+We work over $\mathbb{F}_p$ with $p=2^{64}-2^{32}+1$, with challenges in its extension of degree $4$. One compression is
+a $6$-layer arithmetic circuit over $4$-bit limbs, and a step occupies one row of $2{,}048$ cells. The prover commits
+once to the $n$ rows of a span, with an interleaved Reed--Solomon code in a single Merkle tree. A layer-by-layer
+sumcheck as in~\cite{GoldwasserKR08} reduces the constraints of the circuit, the copy from each row to the next and the
+endpoint values to one linear claim about the committed rows. This claim is proved by one opening in the style of
+WHIR~\cite{ArnonCFY24}: block rounds, then two or three changes of domain with folding of arity $8$ or $16$, each with an
+out-of-domain value, and a final polynomial. Merkle trees use short internal tags of $105$--$137$ bits, Fiat--Shamir
+chains a $32$-byte seed, and $20$ bits of proof of work precede every folding and query challenge.
+We omit the recursive batching of Section~6 of the paper. The proximity analysis works
+in the list-decoding regime and uses the mutual correlated agreement of~\cite[Lemma~9.3]{BordageCGM25}.
+
+\parhead{Proof size}
+For $\NumStep=16{,}384$ the final publication holds certificates for $(0,8192]$ and $(8192,12288]$, and the verifier
+recomputes the last $4{,}096$ hashes. It takes $32+155{,}116+129{,}027=284{,}175$ bytes. Opened leaves account for
+$43.5\%$ of them, authentication paths for $36.2\%$, final polynomials for $11.5\%$ and sumcheck messages for $7.1\%$.
+The median publication takes $129{,}059$ bytes.
+
+\parhead{Two provers}
+The \emph{cached} prover stores the rows of a span and its whole encoded trace, and reaches a peak live heap of
+$4.0$~GiB in the top layer of $(0,8192]$. The \emph{low-memory} prover regenerates rows from checkpoints every $16$ rows
+and processes the encoded trace in four stripes. At $\NumStep=16{,}384$ its peak live heap is $38$~MiB above a setup of
+$37$~MiB. It still grows with the longest span: by about $5.2$~KiB per row between spans of $8{,}192$ and $131{,}072$
+steps, of which one stripe of the encoded trace accounts for $4$~KiB.
+
+Both provers use the method of Dao et al.~\cite{DaoDBDT26} to compute several sumcheck rounds in one pass over the rows.
+The cached prover's use of small base-field values in the first rounds is inspired by Bagad et al.~\cite{BagadDDT25}.
+
+The two provers produce identical bytes.
+In the sweep of chain lengths up to $2^{16}$, we compared the digests of the final proof and of the sequence of publications with reference values.
+At $2^{18}$ hashes we checked the predicted sizes and compared the digests produced by the two provers.
+
+\parhead{Concrete security}
+Fix a configuration of our SNARG in \Cref{tab:impl:configs}. Let $M$ bound the number of distinct oracle queries
+made by the adversary, the honest provers whose proofs it sees and the verifiers, including a final recheck.
+For $M\leq 2^{64}+2^{32}$, with at most $2^{32}$ queries for verification,
+the probability that the verifier accepts any false publication is at most
+\begin{equation}
+\label{eq:impl:bound}
+  \tfrac{5}{3}\,M\nu+\binom{M}{2}2^{-256}\enspace,
+\end{equation}
+where $\nu\leq 2^{-194}$ bounds the loss per fresh oracle answer (\Cref{thm:impl:sound}).
+The bound is at most $2^{-128.14}$ at $\NumStep=16{,}384$ and at most $2^{-128.12}$ in all the listed configurations.
+It concerns only these IVC configurations, up to $2^{18}$ hashes. It does not cover Flock or the runs at $2^{20}$ hashes.
+We model SHA-256 on framed inputs as a random oracle independent of the step function.
+If we idealize only the compression function, the same accounting gives at best about $2^{-127.5}$, even charging
+one compression per oracle query. We prove no bound in that model.
+The fixed query budget certifies only about $64$ bits under the convention $t/\varepsilon\geq 2^\Security$ for every number $t$ of queries.
+We also measure a second profile, A1, with $t/\varepsilon\geq 2^{128.3}$ for every $t$ (\Cref{thm:impl:a1}).
+Proof of work costs perfect completeness, with failure probability below $2^{-365}$ per certificate. The bound rests
+on a registration lemma for the chained transcript, a potential argument for short tags, per-step algebraic losses
+that use~\cite[Lemma~9.3]{BordageCGM25}, and a lemma for proof of work. Its proof is in \Cref{sec:impl:proof}.
+No trusted setup is needed, and the random oracle is never evaluated inside a circuit.
+
+\parhead{What the implementation does not provide}
+The implementation has no worst-case bound on update time. In the default provers one step of a span proof can contain
+a whole FFT, and at $\NumStep=16{,}384$ the longest updates take $3.2$~s with the cached prover and $10.6$~s with the
+low-memory one.
+Bounded-step variants of both provers charge every unit of work its cost as measured on our development machine and
+split most large kernels into chunks; proof-of-work searches, the time rounds of a layer and the hashing of one coset
+remain single units. The variants produce the same bytes in about the same total time. On a second instance of the
+same type they shorten the longest update at $\NumStep=16{,}384$ from $3.6$~s to $2.3$~s and from $11.8$~s to
+$2.5$~s. At $2^{16}$ they shorten it from $17.3$~s to $4.3$~s and from $23.7$~s to $3.6$~s without a cap, and from
+$3.6$~s to $2.3$~s and from $11.8$~s to $2.6$~s with the cap $K=8{,}192$ (\Cref{tab:impl:bounded}). This bound is
+empirical (\Cref{sec:impl:schedule}).
+The prover keeps the configurations of unfinished span provers in memory and omits them from publications.
+Without a cap its workspace grows linearly with the longest span, so we do not meet the checkpoint bound of Theorem~4.1 of the paper.
+Certificate sizes grow more slowly, from $129$~kB for $4{,}096$ steps to $155$~kB for $8{,}192$ steps and $368$~kB for $131{,}072$ steps.
+A cap bounds the workspace for unfinished proofs. The prover retains one certificate per completed
+capped span, so both the storage for these certificates and the size of each publication grow linearly.
+
+\parhead{Theory and practice}
+For a fixed step circuit and security parameter, the prover of Theorem~6.1 of the paper uses $N^{o(1)}$ space
+and $N^{1+o(1)}$ time to prove $N$ steps. It batches claims about shorter computations, level by level,
+following Reingold, Rothblum and Rothblum~\cite{ReingoldRR16b} and Chen, Hong, Kalai and Xi~\cite{ChenHKX26}.
+These levels account for the factor $2^{O(\sqrt{\log N})}$ in Equation~(7) of the paper.
+
+For $N=2^{16}$ hashes we estimate the working memory of a prover that streams the batching messages
+(profile \texttt{A-opt} in \texttt{checks/cost\_model.py}).
+We assume $22{,}573$ AND gates per SHA-256 compression and include XOR and negation in the affine forms.
+The largest message occupies $44.9$~GiB. Three buffers of this size for an accumulator, an FFT and one coset,
+plus $64$~GiB for the combined coefficient vector, give an estimated peak of $199$~GiB.
+The profile \texttt{A-opt} assumes an extension of the opening protocol to messages of unequal lengths that we have not proved.
+We obtain the same estimate with the common length of Section~6 of the paper, representing the zero padding implicitly.
+This estimate depends on the implementation. We do not claim a space lower bound.
+
+Our implementation instead commits to the trace of an entire span at once. Its prover uses linear space
+and quasi-linear time in the span length, with polylogarithmic proof size and verification time.
+Can we retain the time and space bounds of Theorem~6.1 while reducing the size of the batching messages enough for practical use?
+
+\subsection{Experimental setup}
+\label{sec:impl:setup}
+
+\parhead{Machine and measurements}
+All numbers in \Cref{tab:impl:every,tab:impl:final,tab:impl:nonsuccinct} and \Cref{fig:impl:systems} were measured
+on one AWS \texttt{m7i.4xlarge} instance (Intel Xeon Platinum 8488C, 64~GiB, Ubuntu 24.04), except those of RISC Zero
+and SP1. These come from an earlier campaign on another instance of the same type, and we compare them only with our
+prover's runs on that instance. The sweep of \Cref{tab:impl:sweep} and the bounded-step provers ran at the same time
+on a second instance of the same type, and the comparison of \Cref{tab:impl:flock-compiler} later on a third, where
+Flock and our prover ran alternately. Every prover runs on four physical cores with four
+worker threads unless indicated otherwise. We report wall-clock time including setup and parameter generation.
+We subtract the time spent checking publications, except in the zkVM and ARM experiments (\Cref{tab:impl:zkvm,tab:impl:arm}).
+Under the capped schedule this check grows quadratically, since a publication carries about $t/K$ certificates.
+At $2^{18}$ hashes with $K=8{,}192$ it takes $580$~s of the $1{,}463$~s of the process.
+Memory is the peak resident set of the process.
+We time verification after setup in a fresh process except for Nova on BN254.
+There we use the prover's process and, for compressed proofs, take the median over publications.
+The follow-up runs include verification in a fresh process for Nova (Sections~8.3 and~8.4 of the paper). Proof sizes are in kB of
+$1000$ bytes. Every run checks the final state against an independent implementation of SHA-256. For our scheme,
+Flock, Plonky2, RISC Zero and SP1 we also checked that tampered proofs are rejected.
+For Nova we checked rejection for an incorrect initial state or fold count. Unless indicated otherwise, we report medians of three runs. At $16{,}384$ hashes the prover times of the three runs of a configuration
+differ by at most $7\%$, except for one run of Nova with Pasta that took $17\%$ longer at a lower clock rate; runs in
+the slow windows described below differ by up to $17\%$ (\Cref{tab:impl:suite}).
+
+\parhead{Clock rate}
+The clock rate of the instances varied. We measure it as the user-mode cycles of a run divided by its user CPU time.
+On the instance of \Cref{tab:impl:every} it was between $3.55$ and $4.01$~GHz, depending on the workload, except in three
+windows of about twenty minutes at $3.19$ to $3.28$~GHz. Runs in these windows took $11$ to $18\%$ longer, with at most $3\%$ fewer cycles.
+The second instance ran at $3.20$ to $3.33$~GHz throughout, so there our prover takes $13\%$ longer for the same number
+of cycles, and the third at $3.20$ to $3.60$~GHz. We compute time ratios from runs on the same instance.
+For \Cref{fig:impl:systems} and \Cref{tab:impl:systems-time,tab:impl:systems-space} we pool the sweep with calibration
+runs in which Flock and our prover ran alternately. We exclude runs below $3.5$~GHz ($14$ of our prover and $5$ of Flock
+re-proving the prefix). For Flock's verification times and latency estimates we use the original sweep without filtering.
+Tables~1 and~4 of the paper include the runs below $3.5$~GHz.
+
+\parhead{Baselines}
+We compare with other ways of obtaining a short proof at each publication. For Nova~\cite{KothapalliST22} we use
+\texttt{nova-snark} 0.76.0 with $100$ hashes per folding step, a step circuit of $2.54$ million R1CS constraints, in two
+configurations: BN254 with compression by Spartan~\cite{Setty20} and HyperKZG~\cite{ZhaoSCZ24}, which needs a trusted setup, and Pasta
+with compression by Spartan and IPA, which is transparent. For Plonky2~\cite{Plonky2} we use version 1.1.0 with cyclic
+recursion, its standard recursion configuration and $17$ hashes per step, which is faster than $100$
+(\Cref{sec:impl:details}). For RISC Zero~\cite{RISCZero} we use version 3.2.0 with a guest program that uses the
+SHA-256 accelerator. Each publication proves the next $100$ hashes and verifies the previous succinct receipt inside
+the zkVM. For SP1~\cite{SP1} we use version 6.10.0 with the SHA-256 precompile and compressed proofs, built as
+recommended for CPU proving, and again each publication verifies the previous proof inside the zkVM.
+
+We also compare with Flock~\cite{BunzRW26}, a SNARK for SHA-256 over $\mathbb{F}_2$ with Merkle commitments under
+BLAKE3~\cite{BLAKE3}. We use Succinct Labs' implementation~\cite{Flock26} at commit \texttt{d5050a6} with its default parameters. We link consecutive compressions inside its
+circuit, so that only $\State_0$, $\State_\NumStep$ and $\NumStep$ are public. We use Flock's \texttt{Fast} profile
+to prove the whole chain once, to re-prove each prefix, or to prove the spans of the binary schedule
+of Section~5.2 of the paper applied to blocks of $100$ hashes.
+In the follow-up experiments we also adapted Flock's recursive prover to SHA-256 (Section~8.5 of the paper).
+
+\subsection{Results}
+\label{sec:impl:results}
+
+\Cref{tab:impl:every} compares provers giving a short proof at every publication. In the Flock compiler row,
+we first computed the chain, then proved all intervals due under the binary schedule, starting at two blocks.
+We estimated the latency from the individual proving times. \Cref{tab:impl:flock-compiler} also gives results with a cutoff of $4{,}096$ hashes.
+\Cref{tab:impl:final} reports the cost of obtaining a final proof with each prover.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+& \multicolumn{2}{c}{Prover} & & & & \\
+\cmidrule(lr){2-3}
+System & total & latency & Memory & Proof & Verify & Assumptions \\
+\midrule
+Ours, cached                  & 39.3 s   & 3.2 s & 4.6 GiB & 284 kB & 28 ms & ROM \\
+Ours, low-memory              & 72.0 s   & 10.6 s & 133 MiB & 284 kB & 28 ms & ROM \\
+Ours, profile A1, cached      & 36.6 s   & 3.2 s & 4.6 GiB & 269 kB & 26 ms & ROM$^{t}$ \\
+Ours, profile A1, low-memory  & 73.9 s   & 10.7 s & 105 MiB & 269 kB & 26 ms & ROM$^{t}$ \\
+\midrule
+Flock, compiler, no cutoff           & 8.3 s    & 0.14 s$^{a}$ & 1.4 GiB & 1.97 MB$^{b}$ & 174 ms$^{d}$ & ROM, per comp.$^{c}$ \\
+Flock, re-proving the prefix  & 35.6 s   & 0.38 s & 1.8 GiB & 388 kB & 39 ms$^{d}$ & ROM, per comp.$^{c}$ \\
+\midrule
+Nova, BN254 + HyperKZG        & 60.4 min & 22.8 s & 7.5 GiB & 15.6 kB & 0.28 s$^{e}$ & DL, pairings, setup, H \\
+Plonky2                       & 57.4 min & 26.2 s & 1.3 GiB & 154 kB & 4.8 ms & conj., H \\
+RISC Zero$^{q}$               & 2.5 h$^{p}$ & 55.7 s & 1.4 GiB$^{p}$ & 223 kB & 13.5 ms & conj., H \\
+SP1$^{q}$                     & 5.4 h$^{p}$ & 119 s & $>$24 GiB$^{p}$ & 1.27 MB & 41 ms & ECDLP, H \\
+Nova, Pasta + IPA             & 10.5 h$^{x}$ & 230 s & 7.0 GiB & 14.1 kB & 4.1 s & DL, H \\
+\bottomrule
+\end{tabular}
+\caption{A short proof after every $100$ hashes, for $16{,}384$ hashes ($164$ publications), on four cores.
+Latency is the longest wait from the end of a publication's hashing to its proof.
+In the last column, ROM means a concrete soundness bound in the random-oracle model with the hash used as a black box;
+for our rows it is proved in \Cref{sec:impl:proof}, and ``per comp.'' means that the bound is stated only
+per component, without an end-to-end proof.
+DL means discrete logarithms, ``setup'' a trusted setup, ``conj.'' a conjectured soundness level, and H that the
+recursion evaluates a hash function inside a circuit, so its security in the ROM is heuristic.
+$^{t}$Soundness $t/\varepsilon\geq 2^{128.3}$ for every number $t$ of queries (\Cref{thm:impl:a1}); the first two rows have error at most
+$2^{-128.14}$ for experiments with at most $2^{64}+2^{32}$ queries (\Cref{sec:impl:impl}).
+$^{a}$Computed by spreading the measured interval proofs over the schedule. Run incrementally on another instance,
+where each span is proved in one piece, the longest update was $0.30$~s (\Cref{tab:impl:flock-compiler}).
+$^{b}$Six Flock proofs, plus $8$ states and $184$ hashes that the verifier recomputes.
+$^{c}$Flock's $128$ bits are stated per component, counting $16$ bits of proof of work, without an end-to-end bound.
+$^{d}$Plus $0.9$~s of verifier setup.
+$^{e}$Median over publications in the prover's process.
+$^{p}$Projected from the measured cost per publication.
+$^{q}$Measured on another instance of the same type (\Cref{sec:impl:setup}).
+$^{x}$Computed from the setup, folding and compression measured for \Cref{tab:impl:final}.
+Details in \Cref{sec:impl:details}.}
+\label{tab:impl:every}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+System & Prover & Memory & Proof & Verify \\
+\midrule
+Ours, IVC, cached / low-memory              & 39.3 / 72.0 s & 4.6 GiB / 133 MiB & 284 kB & 28 ms \\
+Flock                                  & 1.34 s        & 1.2 GiB           & 388 kB & 38 ms$^{d}$ \\
+Nova, Pasta, one compression at the end & 11.6 min     & 7.0 GiB           & 14.1 kB & 4.1 s \\
+\bottomrule
+\end{tabular}
+\caption{Obtaining a final proof for $16{,}384$ hashes on four cores.
+The first row includes all $164$ publications from \Cref{tab:impl:every}.
+For a direct proof of the entire chain with our SNARG, see Tables~5 and~6 of the paper.
+Flock's time includes $0.91$~s of setup, independent of the length.
+$^{d}$Plus $0.9$~s of verifier setup.}
+\label{tab:impl:final}
+\end{table}
+
+\parhead{Update latency}
+Our prover works in the background between publications, as in Section~2.1 of the paper. We report for each publication
+the time from the end of its hashing to its proof. With the cached prover $119$ of the $164$ publications are available
+immediately, and the others take $0.70$~s at the median and at most $3.2$~s.
+With the cap $K=8{,}192$, we measured the longest update at each chain length through $2^{18}$ hashes.
+At the higher clock rate of this instance the medians were at most $3.22$~s with the cached prover
+and less than $12$~s with the low-memory prover (\Cref{tab:impl:systems-time}).
+On the slower instances the corresponding times were at most $3.7$~s and $13.7$~s.
+We tested the bounded-step provers only at $2^{14}$ and $2^{16}$ hashes. With the same cap, their longest
+updates took $2.26$ to $2.64$~s (\Cref{tab:impl:bounded}).
+When Flock re-proves the prefix, its longest update grows linearly with the length, from $0.37$~s at $2^{14}$ hashes to
+$6.1$~s at $2^{18}$ (\Cref{tab:impl:systems-time}).
+
+\parhead{Without compression}
+\Cref{tab:impl:nonsuccinct} gives the cost of allowing longer proofs.
+Adding setup and folding times in the runs with compression gives $453$~s for Nova on BN254,
+$11.5$ times the running time of our cached prover. The uncompressed proof has size $163$~MB.
+In separate runs without compression on another instance, Nova took $461$~s (Table~5 of the paper).
+RISC Zero's composite receipts take a projected $42$~minutes, $56$ times our prover on the instance where
+we measured them, and grow linearly with the chain.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+System & Prover & Latency & Proof at publication $t$ & Verify \\
+\midrule
+Ours, cached (short proofs)        & 39.3 s           & 3.2 s   & 129 kB (284 kB at the end) & 28 ms \\
+Nova, BN254, uncompressed          & 453 s$^{c}$      & 2.8 s   & 163 MB                     & 3.55 s \\
+Nova, Pasta, uncompressed          & 454 s$^{c}$      & 2.3 s   & 163 MB                     & 4.01 s \\
+RISC Zero, composite receipts      & 41.6 min$^{p}$   & 16 s$^{p}$ & $221\,\mathrm{kB}\cdot t$ (36 MB at the end) & $13.6\,\mathrm{ms}\cdot t$ \\
+SP1, one proof per batch, no recursion & 3.7 h$^{p}$  & 82 s    & $1.27\,\mathrm{MB}\cdot t$ (209 MB at the end) & $41\,\mathrm{ms}\cdot t$ \\
+\bottomrule
+\end{tabular}
+\caption{Longer proofs for $16{,}384$ hashes on four cores, with our cached prover for comparison.
+Nova's uncompressed proof consists of the folded instance and witness.
+We measure its size and verification time for the final proof in the prover's process.
+A composite receipt of RISC Zero contains the receipts of all batches so far.
+SP1's verifier needs one proof per batch.
+$^{c}$We add setup (including key generation) and folding time in each run, excluding compression and serialization.
+$^{p}$Projected from measured batch proofs on another instance: at $1{,}284$ hashes for RISC Zero, at $250$ hashes for
+SP1.}
+\label{tab:impl:nonsuccinct}
+\end{table}
+
+\parhead{Memory}
+Our low-memory prover's live heap is $63.8$~MiB, of which $37.2$~MiB is setup, up to $2^{16}$ hashes as long as it
+proves no span longer than $4{,}096$ steps. Longer spans add to it (\Cref{sec:impl:impl}): $75.5$~MiB at $16{,}384$
+hashes, $208$~MiB at $2^{16}$ and $702$~MiB at $2^{18}$. With a cap it stays below $92$~MiB through $2^{18}$ hashes.
+Flock's peak memory for a single proof grows by about $41$~KiB per hash above about $590$~MiB.
+We measured $10.8$~GiB for $2^{18}$ hashes and, in the follow-up experiments, $41.3$~GiB for $2^{20}$.
+Without a cap, Flock inside our compiler inherits this linear growth.
+Across the lengths tested, Nova with $100$ hashes per fold and Plonky2 used $1.3$--$7.5$~GiB.
+RISC Zero needed $1.4$~GiB at $1{,}284$ hashes. SP1's memory grew by about $470$~MiB per publication in our runs.
+
+\parhead{Longer chains}
+\Cref{tab:impl:sweep} and \Cref{fig:impl:tradeoff} vary the length of the chain from $2^{10}$ to $2^{18}$. Without a
+cap the prover's time per hash grows with the number of levels of the schedule, from $2.7$~ms at $2^{14}$ to $5.7$~ms
+at $2^{16}$ and $9.0$~ms at $2^{18}$, and the memory of the cached prover grows with the longest span, to $31.8$~GiB at
+$2^{18}$. The proofs stay short, $1.39$~MB at $2^{18}$. With the cap $K=4{,}096$ the time stays between $2.3$ and
+$3.2$~ms per hash and the memory at most $4.1$~GiB, or $132$~MiB with the low-memory prover, but the final proof and its
+verification grow linearly, to $8.13$~MB and $947$~ms at $2^{18}$. The cap thus trades proof size for memory. The
+uncapped low-memory prover keeps the proofs short and the memory below $1$~GiB, $1.39$~MB and $870$~MiB at $2^{18}$, in
+$1.6$ times the time of the cached prover. Before these runs, a cost model fitted to single span proofs and to our runs
+at $16{,}384$ hashes predicted the prover times at $2^{18}$ within $3\%$ without a cap and with $K=8{,}192$, and within
+$12\%$ with $K=4{,}096$.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}rlrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Prover} & \multicolumn{2}{c}{Proof} & & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Hashes & Cap & time & memory & final & median & Verify & Latency \\
+\midrule
+$2^{10}$ & any            & 3.1 / 4.6 s     & 435 / 68 MiB       & 343 kB  & 149 kB & 31 ms  & 0.8 / 1.7 s \\
+$2^{12}$ & any            & 12.8 / 24.4 s   & 2.6 GiB / 95 MiB   & 403 kB  & 118 kB & 31 ms  & 2.9 / 8.3 s \\
+$2^{14}$ & none, $8{,}192$ & 44.6 / 82.2 s  & 4.5 GiB / 141 MiB  & 284 kB  & 129 kB & 31 ms  & 3.6 / 11.8 s \\
+         & $4{,}096$      & 37.4 / 72.3 s   & 3.9 GiB / 102 MiB  & 387 kB  & 129 kB & 47 ms  & 2.6 / 8.4 s \\
+$2^{16}$ & none           & 371 / 632 s     & 12.1 GiB / 299 MiB & 752 kB  & 410 kB & 66 ms  & 17.3 / 23.7 s \\
+         & $8{,}192$      & 234 / 429 s     & 4.7 GiB / 147 MiB  & 1.21 MB & 594 kB & 125 ms & 3.6 / 11.8 s \\
+         & $4{,}096$      & 185 / 360 s     & 4.0 GiB / 109 MiB  & 1.94 MB & 903 kB & 227 ms & 2.5 / 9.2 s \\
+$2^{18}$ & none           & 2361 / 3721 s   & 31.8 GiB / 870 MiB & 1.39 MB & 870 kB & 104 ms & 82.7 / 24.0 s \\
+         & $8{,}192$      & 1005 / 1828 s   & 5.0 GiB / 168 MiB  & 4.94 MB & 2.46 MB & 502 ms & 3.7 / 13.7 s \\
+         & $4{,}096$      & 793 / 1523 s    & 4.1 GiB / 132 MiB  & 8.13 MB & 4.00 MB & 947 ms & 2.6 / 9.4 s \\
+\bottomrule
+\end{tabular}
+\caption{Our prover on chains of $2^{10}$ to $2^{18}$ hashes, with a proof after every $100$ hashes, without a cap and
+with the caps $K=8{,}192$ and $K=4{,}096$ (\Cref{sec:impl:impl}). Each pair gives the cached and the low-memory
+prover, which produce the same proofs. Up to $2^{12}$ hashes the three schedules coincide, and at $2^{14}$ the cap
+$8{,}192$ changes nothing. Latency is the longest update. Medians of three runs, one run for $2^{18}$, on a second
+instance of the type of \Cref{tab:impl:every}, whose clock ran about $13\%$ slower: there our prover takes $44.6$~s for
+$16{,}384$ hashes, against $39.3$~s in \Cref{tab:impl:every}, for the same number of cycles.}
+\label{tab:impl:sweep}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{ivc-rom-implementation-tradeoff}
+\caption{The data of \Cref{tab:impl:sweep}: prover time per hash, peak memory and size of the final proof, without a
+cap and with the cap $K=8{,}192$. Up to $2^{14}$ hashes the two schedules coincide, and cached and low-memory provers
+produce the same proofs.}
+\label{fig:impl:tradeoff}
+\end{figure}
+
+\parhead{Systems across lengths}
+\Cref{fig:impl:systems} compares the systems of \Cref{tab:impl:every} from $2^{10}$ to $2^{18}$ hashes, on the
+instance of \Cref{tab:impl:every}, with our prover under the cap $K=8{,}192$. Our cached prover takes between $2.4$ and
+$3.4$~ms per hash at every length, $884$~s for $2^{18}$ hashes, and at most $4.7$~GiB; the low-memory prover takes at
+most $6.0$~ms per hash and $163$~MiB. Nova with $100$ hashes per fold and Plonky2 take more than $200$~ms per hash at every length at which we ran
+them. Re-proving the prefix with Flock costs time per hash that grows linearly with the length: it is below our cached
+prover's up to $2^{14}$ and above it from $2^{16}$ on, and at $2^{18}$ it takes $2.0$~h, $8.3$ times as long as our
+cached prover. In our compiler without a cutoff, Flock proves successive prefixes at about $0.5$~ms per hash from $2^{14}$ on, $7.2$ times
+faster than our cached prover at $2^{18}$, but its memory grows with the longest span it proves, to $11.3$~GiB at
+$2^{18}$. Under the cap our final proofs grow linearly, to $4.94$~MB at $2^{18}$, against $3.83$~MB for Flock inside
+our compiler and $563$~kB for one Flock proof of the whole chain. Verifying our final proof then takes $451$~ms;
+Flock's take $468$~ms inside our compiler and $234$~ms for a single proof, each plus $0.9$~s of verifier setup. The
+figure shows the medians of the runs at the instance's higher clock rate, one to four per point
+(\Cref{sec:impl:setup}). Run alternately at $2^{14}$ and $2^{16}$ hashes, Flock and our prover reproduced these
+medians to within about $2\%$. \Cref{tab:impl:systems-time,tab:impl:systems-space} give all values.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{ivc-rom-implementation-systems}
+\caption{A proof after every $100$ hashes, from $2^{10}$ to $2^{18}$ hashes, on the instance of \Cref{tab:impl:every}:
+prover time per hash, peak memory and size of the final proof. Our prover uses the cap $K=8{,}192$; its cached and
+low-memory variants produce the same proofs. We ran Nova ($100$ hashes per fold) and Plonky2 up to $2^{14}$ hashes. Each point is the median
+of the runs at the instance's higher clock rate.}
+\label{fig:impl:systems}
+\end{figure}
+
+\subsection{Discussion}
+\label{sec:impl:discussion}
+
+\parhead{Proving successive prefixes}
+At $2^{14}$ hashes, compressed Nova on BN254 with $100$ hashes per fold and Plonky2 took $92$ and $88$ times as long
+as our cached prover (\Cref{tab:impl:every}). One compression took about $19$~s with HyperKZG on BN254 and $228$~s with IPA on Pasta (\Cref{tab:impl:nova}).
+The step size matters. In a follow-up run with $10$ hashes per fold, Nova still compressed every $100$ hashes
+but took only $20.0$~minutes in total, $26$ times as long as our cached prover on that instance ($45.5$~s).
+See Section~8.3 of the paper for the tradeoff between folding and compression.
+
+RISC Zero spends $41$~s of its $56$~s per publication on two recursive proofs.
+SP1 spends most of its $118$~s on compressing a proof and verifying the previous one inside the zkVM.
+Plonky2 evaluates Poseidon~\cite{GrassiKRRS21} inside every recursive step.
+Our compiler proves spans from their boundary states, which is possible because the computation is deterministic.
+The circuit computes SHA-256 only as the step function. All hashing for commitments and Fiat--Shamir happens outside the circuit.
+
+\parhead{Proving the chain with Flock}
+Flock arithmetizes SHA-256 over $\mathbb{F}_2$, where its bit operations are native.
+Our argument works with $4$-bit limbs over a $64$-bit prime field.
+For $16{,}384$ hashes, proving the chain once with Flock took $1.34$~s and re-proving the entire prefix at each
+publication took $35.6$~s (\Cref{tab:impl:every,tab:impl:final}).
+For $2^{18}$ hashes these times were $5.36$~s and $2.0$~h (\Cref{tab:impl:systems-time}).
+Re-proving every prefix processes about $\NumStep/200$ times as many hashes as the chain contains.
+For a comparison in which both SNARGs prove the entire chain once, see Table~6 of the paper.
+
+\parhead{Using Flock in the compiler}
+Without a cutoff, proving the scheduled spans with Flock took $8.3$~s for $16{,}384$ hashes and $122$~s for $2^{18}$
+(\Cref{tab:impl:every,tab:impl:systems-time}).
+At $2^{18}$ hashes this schedule proves each hash about ten times on average.
+Three quarters of the proving time goes to $2{,}537$ proofs of spans shorter than $4{,}096$ hashes.
+With a cutoff of $4{,}096$, the verifier recomputes these short spans.
+
+We compared the two SNARGs on a separate instance (\Cref{tab:impl:flock-compiler}).
+At $2^{18}$ hashes Flock with the cutoff took $28.0$~s, compared with $994$~s for our cached prover
+and $1{,}826$~s for our low-memory prover.
+Peak memory was $6.3$~GiB for Flock, $5.0$~GiB for our cached prover and $176$~MiB for our low-memory prover.
+Only our provers used the cap $K=8{,}192$.
+These runs measured the individual Flock proofs. In the follow-up experiments we wrote each complete Flock publication
+to disk and verified the last one in a fresh process. Giving all publications at this length took $25.5$~s on that instance
+(Table~8 of the paper).
+
+\parhead{Limitations}
+These experiments test one step function. SHA-256 is inexpensive to recompute natively and expensive to express as a circuit.
+For $16{,}384$ hashes, recomputing the entire chain took $0.79$~ms, less than verifying any proof in \Cref{tab:impl:every}.
+Even at $2^{18}$ hashes, recomputation took $12.9$~ms against $93.2$~ms for verification with our uncapped scheme after setup
+(Section~8.3 of the paper).
+
+The sweep in \Cref{tab:impl:sweep} stops at $2^{18}$ hashes.
+In the follow-up experiments we ran each prover once at $2^{20}$ hashes with $K=8{,}192$, on different instances.
+The cached prover used $5.3$~GiB and the low-memory prover $249$~MiB, including the memory used to record measurements.
+Both produced the same $19.8$~MB final publication. It took about two seconds to verify
+(Section~8.6 of the paper).
+
+\subsection{Details of the comparison}
+\label{sec:impl:details}
+\label{sec:impl:fair}
+
+\parhead{Security of the baselines}
+We quote each system's own claims. Nova~\cite{KothapalliST22} relies on discrete logarithms on the curves used and on
+Poseidon~\cite{GrassiKRRS21} as the random oracle inside the recursive circuit. With HyperKZG~\cite{ZhaoSCZ24} on BN254
+it also relies on pairings and on a powers-of-tau setup with $2^{22}$ powers, which our measurements sample insecurely
+inside the prover. Plonky2~\cite{Plonky2} claims $100$ conjectured bits, from $28$
+FRI queries at rate $1/8$ and $16$ bits of proof of work.
+RISC Zero~\cite{RISCZero} claims $96$ bits for RISC-V proofs and $99$ bits for recursion under the toy-problem conjecture
+of~\cite{ethSTARK21}. Its calculator in \texttt{risc0-zkp} 3.0.6 gives about $46$ bits proven per proof.
+SP1~\cite{SP1} claims $100$ bits from FRI in the
+unique-decoding regime~\cite{BenSassonCIKS20}, together with the hardness of discrete logarithms on a curve over a
+degree-$7$ extension of its field and the assumption that recursion loses no security. The documentation for the
+version of Flock we use~\cite{Flock26} states $128$ bits per component in the Johnson regime, counting $16$ bits
+of proof of work, and does not give an end-to-end bound.
+
+\parhead{Fairness}
+Our prover's time for $16{,}384$ hashes falls from $141.7$~s on one thread to $39.3$~s on four cores and $19.5$~s on
+all eight cores with sixteen threads (\Cref{tab:impl:scaling}); we give every system four.
+Changing compiler settings to target AVX2 or AVX-512 changed prover time by at most $3.4\%$ in these runs.
+The optional \texttt{avx512} feature adds new kernels and reuses buffers.
+At $16{,}384$ hashes on another instance it reduced proving time from $46.2$ to $19.8$~s for the cached prover
+and from $83.6$ to $48.3$~s for the low-memory prover (Section~8.3 of the paper).
+We compile Flock with \texttt{-C target-cpu=native}. Without it, Flock proves $1{,}284$ hashes $62$ times more slowly. SP1 uses its recommended
+AVX-512 build. For Plonky2, $100$ hashes per step is slower than $17$: $80.2$ against $63.8$ minutes for $16{,}384$
+hashes in our earlier campaign, and $10.3$ against $1.3$~GiB, because its circuit of $148{,}033$ gates is padded to
+$2^{18}$ rows. With $100$ hashes per fold and compression at every publication, compression accounts for
+$87\%$ of Nova's time with BN254 and an estimated $99\%$ with Pasta (\Cref{tab:impl:nova}).
+
+\parhead{Comparison with published numbers}
+Where the configurations match, our measurements agree with published ones. RISC Zero's succinct receipt has
+$223{,}434$ bytes against $223{,}482$~\cite{zkSecurityBench25}, SP1's compressed proof has $1.27$~MB in version 6.10
+against $1.32$~MB in version 5.0~\cite{zkSecurityBench25}, and Nova's compression on Pasta with IPA costs about $360$ core-microseconds per constraint against
+about $384$ in~\cite{KothapalliST22}.
+Flock's own benchmark of independent compressions reaches $23{,}200$ hashes per second on one thread of our instance,
+$72\%$ of the $32{,}300$ that its documentation reports for another processor~\cite{Flock26}. Linking the compressions
+into a chain, as we do, makes its proof $35$ to $65\%$ slower than this benchmark.
+For one proof at the end of a chain of $16{,}384$ hashes on $48$ virtual CPUs, zkSecurity and StarkWare~\cite{zkSecurityBench25}
+report $20.6$~s for Stwo and, with SHA-256 precompiles, $212$~s for OpenVM, $319$~s for SP1 and $724$~s for RISC Zero.
+
+\parhead{ARM}
+On an AWS \texttt{m8g.4xlarge} instance (Graviton4) our prover takes $39.5$~s cached and $73.4$~s with low memory,
+Plonky2 takes $69.1$~min, and Nova with Pasta and one final compression takes $17.9$~min (\Cref{tab:impl:arm}). RISC
+Zero did not support this platform in the version we tested.
+
+\parhead{Reproducibility}
+The repository contains our Rust implementation in \texttt{prover/}, test vectors and parameter checks in
+\texttt{checks/}, and the comparison programs in \texttt{baselines/}.
+The directory \texttt{results/} contains the original measurements and scripts for recomputing the summaries and figures.
+The guide in \texttt{results/followup/} identifies the runs for Tables~2 and~5--8 of the paper.
+
+\subsection{Measurements from the original experiments}
+\label{sec:impl:data}
+
+This subsection lists the measurements behind the tables and the figures above. Unless a caption says otherwise, the
+runs used four cores of the instance of \Cref{tab:impl:every}, and each value is the median of three runs.
+\Cref{tab:impl:suite} gives the results for $1{,}284$ and $16{,}384$ hashes, with the time of the whole
+process, the in-process check that prover time leaves out, and the spread of the three runs.
+\Cref{tab:impl:systems-time,tab:impl:systems-space} give the data of \Cref{fig:impl:systems}, \Cref{tab:impl:scaling}
+the scaling of our prover with the number of threads, \Cref{tab:impl:bounded} the bounded-step provers,
+\Cref{tab:impl:nova} the phases of Nova, \Cref{tab:impl:zkvm} the zkVMs at the length at which we ran them, and
+\Cref{tab:impl:arm} the runs on ARM. The sweep of our prover is in \Cref{tab:impl:sweep}.
+
+\begin{table}[p]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+System & Wall & Check & Prover & Spread & Memory & Final proof & Latency & Verify \\
+\midrule
+\multicolumn{9}{@{}l}{$1{,}284$ hashes, $13$ publications} \\
+Ours, cached                   & 12.1 s    & 0.48 s  & 11.6 s    & 1.6\%  & 842 MiB   & 627,668 B   & 1.40 s       & 54.7 ms \\
+Ours, low-memory               & 18.9 s    & 0.49 s  & 18.4 s    & 16.9\% & 73 MiB    & 627,668 B   & 2.55 s       & 55.8 ms \\
+Ours, A1, cached               & 11.9 s    & 0.45 s  & 11.5 s    & 0.4\%  & 843 MiB   & 554,072 B   & 1.39 s       & 51.4 ms \\
+Ours, A1, low-memory           & 18.6 s    & 0.45 s  & 18.2 s    & 0.2\%  & 72 MiB    & 554,072 B   & 2.55 s       & 51.2 ms \\
+Flock, one proof               & 1.08 s    & --      & 1.08 s    & 0.7\%  & 806 MiB   & 430,720 B   & --           & 26.4 ms$^{d}$ \\
+Flock, our compiler            & 1.60 s    & --      & 1.60 s    & 1.6\%  & 852 MiB   & 907,296 B   & 0.14 s$^{a}$ & 79.7 ms$^{d}$ \\
+Flock, re-proving the prefix   & 2.02 s    & --      & 2.02 s    & 1.2\%  & 911 MiB   & 430,720 B   & 0.14 s       & 26.2 ms$^{d}$ \\
+Plonky2                        & 285.6 s   & 0.06 s  & 285.5 s   & 16.7\% & 1,362 MiB & 153,852 B   & 26.5 s       & 4.7 ms \\
+Nova, BN254, every publication & 319.5 s   & 3.61 s  & 315.9 s   & 1.6\%  & 7,662 MiB & 15,552 B    & 22.2 s       & 276 ms$^{e}$ \\
+Nova, Pasta, one compression   & 368.5 s   & 12.30 s & 356.2 s   & 2.1\%  & 7,161 MiB & 14,112 B    & 230.0 s      & 4,119 ms \\
+\midrule
+\multicolumn{9}{@{}l}{$16{,}384$ hashes, $164$ publications} \\
+Ours, cached                   & 41.0 s    & 1.74 s  & 39.3 s    & 1.9\%  & 4,686 MiB & 284,175 B   & 3.17 s       & 27.8 ms \\
+Ours, low-memory               & 73.7 s    & 1.74 s  & 72.0 s    & 2.7\%  & 133 MiB   & 284,175 B   & 10.65 s      & 27.6 ms \\
+Ours, A1, cached               & 38.2 s    & 1.62 s  & 36.6 s    & 0.4\%  & 4,742 MiB & 269,072 B   & 3.15 s       & 25.9 ms \\
+Ours, A1, low-memory           & 75.6 s    & 1.62 s  & 73.9 s    & 0.4\%  & 105 MiB   & 269,072 B   & 10.65 s      & 25.9 ms \\
+Flock, one proof               & 1.34 s    & --      & 1.34 s    & 0.5\%  & 1,248 MiB & 388,256 B   & --           & 38.5 ms$^{d}$ \\
+Flock, our compiler            & 8.28 s    & --      & 8.28 s    & 0.4\%  & 1,477 MiB & 1,968,984 B & 0.14 s$^{a}$ & 173.9 ms$^{d}$ \\
+Flock, re-proving the prefix   & 35.6 s    & --      & 35.6 s    & 0.8\%  & 1,800 MiB & 388,256 B   & 0.38 s       & 39.2 ms$^{d}$ \\
+Plonky2                        & 3,447.1 s & 0.81 s  & 3,446.3 s & 6.5\%  & 1,362 MiB & 153,852 B   & 26.2 s       & 4.8 ms \\
+Nova, BN254, every publication & 3,672.3 s & 46.09 s & 3,626.2 s & 1.5\%  & 7,704 MiB & 15,552 B    & 22.8 s       & 279 ms$^{e}$ \\
+Nova, Pasta, one compression   & 710.3 s   & 12.36 s & 698.0 s   & 17.0\% & 7,171 MiB & 14,112 B    & 230.0 s      & 4,120 ms \\
+\bottomrule
+\end{tabular}
+\caption{Measurements for $1{,}284$ and $16{,}384$ hashes on the machine of \Cref{tab:impl:every}. Wall is the time of the
+whole process, and Check the time it spends verifying its own publications, which prover time leaves out; Flock's
+runner verifies in separate processes. Spread is the difference between the slowest and the fastest of the three
+runs, relative to the median. Latency is the longest update. At $1{,}284$ hashes one run each of our low-memory prover
+and of Plonky2, and at $16{,}384$ hashes one run of Nova with Pasta, ran at the lower clock rate
+(\Cref{sec:impl:setup}).
+$^{a}$Computed by spreading the measured interval proofs over the schedule.
+$^{d}$Plus $0.9$~s of verifier setup.
+$^{e}$Median over publications in the prover's process.}
+\label{tab:impl:suite}
+\end{table}
+
+\begin{table}[p]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+System & $2^{10}$ & $2^{12}$ & $2^{14}$ & $2^{16}$ & $2^{18}$ \\
+\midrule
+\multicolumn{6}{@{}l}{Prover time (s)} \\
+Ours, cached                              & 2.69  & 11.37 & 39.17   & 207.61 & 883.51   \\
+Ours, low-memory                          & 3.93  & 20.84 & 70.72   & 374.48 & 1,574.11 \\
+Flock, one proof                          & 1.03  & 1.08  & 1.33    & 2.15   & 5.36     \\
+Flock, our compiler                       & 1.51  & 2.86  & 8.12    & 29.96  & 122.42   \\
+Flock, our compiler with our cutoff$^{c}$ & 1.19  & 1.27  & 1.72    & 6.23   & 29.79    \\
+Flock, re-proving the prefix              & 1.78  & 4.42  & 35.14   & 460.53 & 7,361.65 \\
+Nova, BN254, every publication            & 269.1 & 923.2 & 3,626.2 & --     & --       \\
+Plonky2                                   & 228.5 & 858.6 & 3,446.3 & --     & --       \\
+\midrule
+\multicolumn{6}{@{}l}{Longest update (s)} \\
+Ours, cached                              & 0.73  & 2.58  & 3.17    & 3.22   & 3.21     \\
+Ours, low-memory                          & 1.48  & 7.16  & 10.28   & 10.29  & 11.85    \\
+Flock, our compiler$^{a}$                 & 0.14  & 0.14  & 0.14    & 0.14   & 0.14     \\
+Flock, re-proving the prefix              & 0.13  & 0.15  & 0.37    & 1.38   & 6.05     \\
+Nova, BN254, every publication            & 22.2  & 22.3  & 22.8    & --     & --       \\
+Plonky2                                   & 26.1  & 26.0  & 26.2    & --     & --       \\
+\bottomrule
+\end{tabular}
+\caption{The prover times and longest updates behind \Cref{fig:impl:systems}: a proof after every $100$ hashes, from
+$2^{10}$ to $2^{18}$ hashes, on the instance of \Cref{tab:impl:every}, medians of the runs at its higher clock rate
+(\Cref{sec:impl:setup}). Our prover uses the cap $K=8{,}192$. We ran Nova and Plonky2 up to $2^{14}$ hashes.
+$^{a}$Computed by spreading the measured interval proofs over the schedule. Run incrementally on another instance,
+where each span is proved in one piece, the longest updates were $0.30$, $0.66$ and $2.31$~s at $2^{14}$, $2^{16}$ and
+$2^{18}$ hashes (\Cref{tab:impl:flock-compiler}).
+$^{c}$Estimated from the row above by omitting spans shorter than $b_0=\min\{\NumStep/4,4{,}096\}$ hashes.
+On another instance we first computed the whole chain and then proved the scheduled intervals
+(\texttt{flock-binarycut} in \texttt{results/runs.csv}). This took $1.98$, $7.15$ and $34.86$~s at
+$2^{14}$, $2^{16}$ and $2^{18}$ hashes. In \Cref{tab:impl:flock-compiler} we proved the intervals as the chain advanced.}
+\label{tab:impl:systems-time}
+\end{table}
+
+\begin{table}[p]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+System & $2^{10}$ & $2^{12}$ & $2^{14}$ & $2^{16}$ & $2^{18}$ \\
+\midrule
+\multicolumn{6}{@{}l}{Peak memory (MiB)} \\
+Ours, cached                       & 435   & 2,633 & 4,792 & 4,849 & 4,739  \\
+Ours, low-memory                   & 68    & 96    & 142   & 146   & 163    \\
+Flock, one proof                   & 806   & 806   & 1,248 & 3,192 & 11,022 \\
+Flock, our compiler                & 854   & 942   & 1,464 & 3,720 & 11,564 \\
+Flock, re-proving the prefix       & 857   & 998   & 1,771 & 4,271 & 14,519 \\
+Nova, BN254, every publication     & 7,637 & 7,657 & 7,704 & --    & --     \\
+Plonky2                            & 1,361 & 1,361 & 1,362 & --    & --     \\
+\midrule
+\multicolumn{6}{@{}l}{Final proof (kB)} \\
+Ours                               & 343   & 403   & 284   & 1,215 & 4,938  \\
+Flock, one proof or re-proving     & 379   & 414   & 388   & 522   & 563    \\
+Flock, our compiler                & 887   & 1,579 & 1,969 & 2,881 & 3,831  \\
+Nova, BN254, every publication     & 15.6  & 15.6  & 15.6  & --    & --     \\
+Plonky2                            & 154   & 154   & 154   & --    & --     \\
+\midrule
+\multicolumn{6}{@{}l}{Verification of the final proof (ms)} \\
+Ours                               & 27.6  & 28.0  & 27.6  & 112.2 & 450.9  \\
+Flock, one proof$^{d}$             & 25.2  & 28.2  & 38.6  & 76.3  & 233.5  \\
+Flock, our compiler$^{d}$          & 76.5  & 127.7 & 161.9 & 259.1 & 467.8  \\
+Flock, re-proving the prefix$^{d}$ & 27.8  & 28.8  & 40.4  & 83.9  & 264.3  \\
+Plonky2                            & 4.7   & 4.7   & 4.8   & --    & --     \\
+\bottomrule
+\end{tabular}
+\caption{Memory, final proofs and their verification for the runs of \Cref{tab:impl:systems-time}. Our cached and
+low-memory provers produce the same proofs. In these runs we verified Nova's compressed BN254 proofs
+in the prover's process, taking about $0.28$~s per publication. Flock's verification times are medians over all its sweep runs, without the clock
+filter.
+$^{d}$Plus $0.9$~s of verifier setup.}
+\label{tab:impl:systems-space}
+\end{table}
+
+\begin{table}[p]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+System & $2^{14}$ & $2^{16}$ & $2^{18}$ \\
+\midrule
+\multicolumn{4}{@{}l}{Prover time (s)} \\
+Ours, cached                                 & 44.34  & 233.15 & 993.82$^{1}$ \\
+Ours, low-memory$^{1}$                       & 83.64 & 435.96 & 1,826.28 \\
+Flock, one proof                             & 1.44   & 2.36   & 6.04   \\
+Flock, our compiler with our cutoff          & 1.51   & 5.48   & 28.03  \\
+Flock, our compiler without cutoff$^{1}$     & 8.78   & 32.86  & 139.42 \\
+\midrule
+\multicolumn{4}{@{}l}{Longest update (s)} \\
+Ours, cached                                 & 3.56   & 3.62   & 3.67$^{1}$ \\
+Ours, low-memory$^{1}$                       & 11.97 & 12.12 & 13.62 \\
+Flock, our compiler with our cutoff          & 0.33   & 0.69   & 2.33   \\
+Flock, our compiler without cutoff$^{1}$     & 0.30   & 0.66   & 2.31   \\
+\midrule
+\multicolumn{4}{@{}l}{Peak memory (MiB)} \\
+Ours, cached                                 & 4,842  & 4,955  & 5,164$^{1}$ \\
+Ours, low-memory$^{1}$                       & 144 & 143 & 176 \\
+Flock, one proof                             & 1,248  & 3,184  & 11,022 \\
+Flock, our compiler with our cutoff          & 967    & 2,199  & 6,495  \\
+Flock, our compiler without cutoff$^{1}$     & 1,152  & 2,320  & 6,525  \\
+\midrule
+\multicolumn{4}{@{}l}{Final proof size (kB)} \\
+Ours                                         & 284    & 1,215  & 4,938  \\
+Flock, one proof                             & 388    & 522    & 563    \\
+Flock, our compiler with our cutoff$^{a}$    & 657    & 1,217  & 2,470  \\
+Flock, our compiler without cutoff$^{b}$     & 1,969  & 2,881  & 3,831  \\
+\midrule
+\multicolumn{4}{@{}l}{Verification (ms)} \\
+Ours                                         & 30.3   & 122.3  & 524.6$^{1}$ \\
+Flock, one proof$^{c}$                       & 44.4   & 88.9   & 255.9  \\
+Flock, our compiler with our cutoff$^{c}$    & 72.3   & 136.4  & 426.6  \\
+\bottomrule
+\end{tabular}
+\caption{The comparison underlying Table~3 of the paper.
+Flock alone proves the entire chain once. The compiler schedules proofs every $100$ hashes and at the end.
+The Flock prover computed the proofs due without writing every publication to disk.
+We used a third instance running at $3.2$ to $3.6$~GHz (\Cref{sec:impl:setup}).
+Only our SNARG uses the cap $K=8{,}192$. A background thread proves Flock spans in order of deadlines.
+Each publication waits for the proofs it needs. With our cutoff, we omit spans shorter than $4{,}096$ hashes.
+We report medians of three runs, except where marked $^{1}$ for one run.
+$^{a}$Two, three and six Flock proofs, and $3{,}584$, $7{,}936$ and $6{,}144$ hashes that the verifier recomputes.
+$^{b}$Six, eight and ten Flock proofs, and $184$, $136$ and $144$ hashes that the verifier recomputes.
+For Flock, sizes count only the proofs, excluding boundary states.
+$^{c}$The sum of the verification times of these proofs excludes replay and $0.95$~s of setup in a fresh process.}
+\label{tab:impl:flock-compiler}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Prover & Hashes & 1 thread & 4 threads & 8 threads & 16 threads \\
+\midrule
+Cached     & $1{,}284$  & 33.1 s  & 11.6 s & 8.1 s  & 7.5 s  \\
+           & $16{,}384$ & 141.7 s & 39.3 s & 22.0 s & 19.5 s \\
+Low-memory & $1{,}284$  & 57.4 s  & 18.4 s & 12.3 s & 12.7 s \\
+           & $16{,}384$ & 260.4 s & 72.0 s & 43.6 s & 37.8 s \\
+\bottomrule
+\end{tabular}
+\caption{Our prover's time by number of worker threads, on the instance of \Cref{tab:impl:every}. Up to eight threads
+run on as many physical cores; sixteen threads use both hardware threads of all eight cores. At $16{,}384$ hashes the
+cached prover is $3.6$, $6.4$ and $7.3$ times faster on four, eight and sixteen threads than on one.}
+\label{tab:impl:scaling}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}rllrrrr@{}}
+\toprule
+& & & \multicolumn{2}{c}{Prover time} & \multicolumn{2}{c}{Longest update} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Hashes & Cap & Prover & default & bounded & default & bounded \\
+\midrule
+$16{,}384$ & none, $8{,}192$ & cached     & 44.6 s  & 44.9 s  & 3.61 s  & 2.26 s \\
+           &                 & low-memory & 82.2 s  & 81.9 s  & 11.84 s & 2.54 s \\
+$2^{16}$   & none            & cached     & 370.8 s & 368.4 s & 17.28 s & 4.33 s \\
+           &                 & low-memory & 632.1 s & 626.9 s & 23.66 s & 3.60 s \\
+           & $8{,}192$       & cached     & 234.2 s & 236.6 s & 3.63 s  & 2.27 s \\
+           &                 & low-memory & 428.8 s & 426.7 s & 11.78 s & 2.64 s \\
+\bottomrule
+\end{tabular}
+\caption{The bounded-step provers against the default ones, on the second instance (\Cref{sec:impl:setup}). Both
+produce the same proofs. Medians of three runs at $16{,}384$ hashes; one run of each bounded-step prover at $2^{16}$.
+We did not run the bounded-step provers at $2^{18}$ hashes.}
+\label{tab:impl:bounded}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Configuration & Hashes & Setup & Folds & Longest fold & Compression & Compressions \\
+\midrule
+BN254, every publication & $1{,}024$  & 28.6 s & 22.1 s  & --     & 19.2 s  & 11  \\
+                         & $1{,}284$  & 28.6 s & 27.3 s  & 2.66 s & 19.1 s  & 13  \\
+                         & $4{,}096$  & 28.5 s & 100.3 s & --     & 19.0 s  & 41  \\
+                         & $16{,}384$ & 29.0 s & 423.7 s & 2.80 s & 19.2 s  & 164 \\
+Pasta, one at the end    & $1{,}024$  & 92.0 s & 19.9 s  & --     & 227.9 s & 1   \\
+                         & $1{,}284$  & 91.9 s & 24.3 s  & 2.22 s & 227.8 s & 1   \\
+                         & $4{,}096$  & 92.0 s & 86.9 s  & --     & 228.1 s & 1   \\
+                         & $16{,}384$ & 92.0 s & 362.0 s & 2.28 s & 227.7 s & 1   \\
+\bottomrule
+\end{tabular}
+\caption{The phases of Nova with $100$ hashes per folding step: setup with key generation, all folds, the longest fold,
+and the median time of one compression. With BN254 we compress after every publication, with Pasta only at the end.
+The row of Nova with Pasta in \Cref{tab:impl:every} is computed from these phases, with one compression per
+publication.}
+\label{tab:impl:nova}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+System & Proofs & Prover & Latency & Memory & Proof & Verify \\
+\midrule
+Ours, cached / low-memory & every publication & 13.2 / 20.1 s & 1.5 / 2.7 s & 841 / 72 MiB & 628 kB  & 58 ms   \\
+RISC Zero 3.2             & every publication & 702.3 s       & 55.7 s      & 1.4 GiB      & 223 kB  & 13.5 ms \\
+SP1 6.10                  & every publication & 1,517.4 s     & 118.9 s     & 23.9 GiB     & 1.27 MB & 41 ms   \\
+RISC Zero 3.2             & one at the end    & 77.5 s        & --          & 2.3 GiB      & 223 kB  & 13.7 ms \\
+SP1 6.10                  & one at the end    & 123.2 s       & --          & 17.9 GiB     & 1.27 MB & 41 ms   \\
+\bottomrule
+\end{tabular}
+\caption{The zkVMs on $1{,}284$ hashes ($13$ publications), measured in our first campaign on another instance of the
+type of \Cref{tab:impl:every}, with our prover on the same instance. We report whole-process times, with three runs
+for each of our provers and for a single RISC Zero proof, and one run for each remaining configuration.
+Each RISC Zero publication proves up to $100$ hashes and verifies the previous receipt if there is one.
+Its first publication takes $34.7$~s. The first publication of SP1 takes $83.0$~s, and its memory grew by about $470$~MiB per
+publication. \Cref{tab:impl:every} projects these costs to $16{,}384$ hashes.}
+\label{tab:impl:zkvm}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+System, $16{,}384$ hashes & Prover & Memory \\
+\midrule
+Ours, cached / low-memory                           & 39.5 / 73.4 s & 4.5 GiB / 140 MiB \\
+Plonky2, $17$ hashes per step                       & 69.1 min      & 1.3 GiB           \\
+Plonky2, $100$ hashes per step                      & 95.8 min      & 10.3 GiB          \\
+Nova, Pasta, one compression at the end             & 17.9 min      & 7.0 GiB           \\
+Nova, Pasta, a compression every $16$th publication & 82.5 min      & 7.3 GiB           \\
+\bottomrule
+\end{tabular}
+\caption{Runs on an AWS \texttt{m8g.4xlarge} instance (Graviton4), on four cores, in our first campaign. Times are
+those of the whole process. We ran each of our provers five times, Nova with one compression twice, and the others once.
+For Plonky2 with $100$ hashes per step, the harness compared the proof size and verification key with those of the $17$-hash
+circuit. The values differed as expected. The state, verification and tamper checks passed.}
+\label{tab:impl:arm}
+\end{table}

@@ -1,0 +1,63 @@
+{
+ "args": {
+  "out": "/home/ubuntu/results/ivc-followup-20261222/e21-flock-tower/tower-64",
+  "work": "/home/ubuntu/scratch/ivc-followup-20261222/tower-64-work",
+  "leaves": [
+   64
+  ],
+  "blocks": 1024,
+  "reps": 3,
+  "verify_reps": 5,
+  "threads": 4,
+  "extra_env": [],
+  "build": false,
+  "skip": [
+   "probes",
+   "checked",
+   "ladders"
+  ]
+ },
+ "started_utc": "2026-12-23T05:11:25Z",
+ "upstream": {
+  "head": "d5050a6baaccec3270c0609dd74c9f8d75dd5f24",
+  "clean": true,
+  "status": ""
+ },
+ "upstream_rev_expected": "d5050a6baaccec3270c0609dd74c9f8d75dd5f24",
+ "binaries": {
+  "target-native/release/examples/tower": "256b271cab6b55d20d62e25dad52fe76ae747325c3e07d300527a095ac49bef7",
+  "target-native/release/flock-tower-matched": "21988a41a79c92164370445e274eb6bfd4abd31d058e6d16fdf277c36e1396ec"
+ },
+ "sources": {
+  "run.py": "c185179c39786938c626791d6601042e1d13d70c119656e4b98d1724508dfd8d",
+  "matched/src/main.rs": "c3cd4511f19b7425ed049e4456b0a63ba02a2dc801b1d356df9fa416d55ae5c7",
+  "matched/Cargo.toml": "270d8e6d364b0fc53a91c797702068cb5cc302e14ae7240da87ed2fa0f664b9b",
+  "matched/Cargo.lock": "9d0b6b85f7425790ec02efd51782e23928083c956dfcaebe3a5295bf8d6d0e9e"
+ },
+ "repo_head": "fatal: not a git repository (or any of the parent directories): .git",
+ "repo_status_recursive": "fatal: not a git repository (or any of the parent directories): .git",
+ "build": {
+  "toolchain": "1.100.1",
+  "RUSTFLAGS": "-C target-cpu=native",
+  "profile": "release (default)",
+  "example": "cargo build --release --locked --example tower --manifest-path upstream/Cargo.toml -p flock-prover",
+  "CARGO_TARGET_DIR": "target-native"
+ },
+ "machine": {
+  "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "utc": "2026-12-23T05:11:25Z",
+  "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  16\nOn-line CPU(s) list:                     0-15\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Xeon(R) Platinum 8488C\nCPU family:                              6\nModel:                                   143\nThread(s) per core:                      2\nCore(s) per socket:                      8\nSocket(s):                               1\nStepping:                                8\nBogoMIPS:                                4800.00\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq monitor ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd ida arat avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid cldemote movdiri movdir64b md_clear serialize amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               384 KiB (8 instances)\nL1i cache:                               256 KiB (8 instances)\nL2 cache:                                16 MiB (8 instances)\nL3 cache:                                105 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-15\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected",
+  "meminfo": "MemTotal:       64771444 kB\nMemFree:        55242288 kB\nMemAvailable:   62649748 kB",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "uptime": "05:11:25 up  4:04,  1 user,  load average: 1.90, 2.37, 3.00",
+  "top_processes": "error: unsupported SysV option\n\nUsage:\n ps [options]\n\n Try 'ps --help <simple|list|output|threads|misc|all>'\n  or 'ps --help <s|l|o|t|m|a>'\n for additional help text.\n\nFor more details see ps(1)."
+ },
+ "finished_utc": "2026-12-23T05:17:27Z",
+ "upstream_after": {
+  "head": "d5050a6baaccec3270c0609dd74c9f8d75dd5f24",
+  "clean": true,
+  "status": ""
+ }
+}

@@ -1,0 +1,16 @@
+plonky2 IVC: n=1024 batch=100 config=std k=17 workers=4
+circuit: 2^15 rows (30563 gates before build), 2 fixed-point iterations, probe 4.5s, build 9.5s, 20 gate types
+base (dummy) proof 6.52s
+publication   1:   100 hashes, 6 steps, 30.56s, 153852 bytes, verified in 5.6ms, 2d7695a887c45cb61a80757127afd676bd16341a5e1cf0f8cb6962e5fca42517
+publication   2:   200 hashes, 6 steps, 23.97s, 153852 bytes, verified in 5.6ms, 1115c4445b6e885f4e252a62b22f3332d93cffb385e87efcb750cb1a4513d836
+publication   3:   300 hashes, 6 steps, 23.94s, 153852 bytes, verified in 5.6ms, 7f3d43ae9cb555192e60c2f12eb7bbd3550ad4c613463a25f5a58d9d39bbaeb6
+publication   4:   400 hashes, 6 steps, 23.96s, 153852 bytes, verified in 5.6ms, d2115d6aa3621f323f2b6647f2873e4628e28dc84e0533740d8981e9e59a293e
+publication   5:   500 hashes, 6 steps, 23.96s, 153852 bytes, verified in 5.6ms, cd1c775ddf6d0408e6441cccdcdcde7a772347bcfcc8920343e732e919ff1565
+publication   6:   600 hashes, 6 steps, 24.04s, 153852 bytes, verified in 5.6ms, 771f8a751729f10bf705a86cd924518022dc689a65855f746cc5de16a740ac88
+publication   7:   700 hashes, 6 steps, 23.98s, 153852 bytes, verified in 5.6ms, e03c7df83b91bfcbb3e2e51291813c7aef77ff5d996a0ab0347db9476f1210cc
+publication   8:   800 hashes, 6 steps, 24.14s, 153852 bytes, verified in 5.6ms, acab39d6de9a73bd06a469225d81a1c37e3b8a06e43339d1ec60c34914d14c33
+publication   9:   900 hashes, 6 steps, 24.06s, 153852 bytes, verified in 5.5ms, ca3b4b6d41d02acd1e8fb05240bcc11e340c2db8d328e14f62540816c7b379a3
+publication  10:  1000 hashes, 6 steps, 24.05s, 153852 bytes, verified in 5.6ms, 36c1cb4f826ae42ceba848227e0c5f786178ca9dceca6772e5d728d09c30a2f6
+publication  11:  1024 hashes, 2 steps, 8.05s, 153852 bytes, verified in 5.6ms, 73b858b1c953da71f6c3949a9042ce57ee7c79c0e564e2c7632e9ce99d73f968
+final: 153852 bytes, compressed 144866 bytes, digest 73b858b1c953da71f6c3949a9042ce57ee7c79c0e564e2c7632e9ce99d73f968
+proving 254.7s over 62 steps; peak RSS 1362 MiB

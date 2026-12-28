@@ -1,0 +1,1029 @@
+/home/ubuntu/art2.tar.gz: OK
+baselines/README.md: FAILED
+baselines/flock/compiler/chain/src/main.rs: FAILED
+baselines/native.py: FAILED
+baselines/nova/src/bin/nova_sha256.rs: FAILED
+baselines/plonky2/src/bin/plonky2_stats.rs: FAILED
+baselines/plonky2/src/lib.rs: FAILED
+prover/hashchain/src/bin/background_sha256.rs: FAILED
+prover/hashchain/src/counters.rs: FAILED
+prover/hashchain/src/lib.rs: FAILED
+scripts/run.py: FAILED
+shasum: WARNING: 10 computed checksums did NOT match
++ cd prover/hashchain
++ cargo build --release --locked -j 12 --features hw-sha,heap --bin background_sha256 --bin replay_sha256
+   Compiling autocfg v1.5.2
+   Compiling typenum v1.20.1
+   Compiling proc-macro2 v1.0.107
+   Compiling version_check v0.9.5
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling zerocopy v0.8.66
+   Compiling crossbeam-utils v0.8.23
+   Compiling rand_core v0.6.4
+   Compiling crossbeam-epoch v0.9.21
+   Compiling cfg-if v1.0.5
+   Compiling find-msvc-tools v0.1.18
+   Compiling shlex v2.0.1
+   Compiling crossbeam-deque v0.8.8
+   Compiling cc v1.14.0
+   Compiling cpufeatures v0.3.2
+   Compiling rayon-core v1.13.0
+   Compiling zeroize v1.9.2
+   Compiling once_cell v1.21.4
+   Compiling zmij v1.0.23
+   Compiling serde_core v1.0.230
+   Compiling generic-array v0.14.7
+   Compiling ahash v0.8.17
+   Compiling allocator-api2 v0.2.22
+   Compiling num-traits v0.2.19
+   Compiling either v1.19.0
+   Compiling serde_json v1.0.157
+   Compiling cpufeatures v0.2.17
+   Compiling keccak v0.1.6
+   Compiling itoa v1.0.19
+   Compiling hashbrown v0.17.2
+   Compiling memchr v2.8.4
+   Compiling hybrid-array v0.4.16
+   Compiling syn v2.0.119
+   Compiling syn v3.0.10
+   Compiling num-integer v0.1.47
+   Compiling num-bigint v0.4.8
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.2
+   Compiling digest v0.10.7
+   Compiling sha3 v0.10.9
+   Compiling sha2-asm v0.6.4
+   Compiling sha2 v0.10.9
+   Compiling digest v0.11.3
+   Compiling rayon v1.12.0
+   Compiling sha2 v0.11.3
+   Compiling enum-ordinalize-derive v4.4.2
+   Compiling enum-ordinalize v4.4.2
+   Compiling ark-serialize-derive v0.6.0
+   Compiling ark-ff-macros v0.6.0
+   Compiling educe v0.6.0
+   Compiling ark-ff-asm v0.6.0
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_chacha v0.3.1
+   Compiling rand v0.8.8
+   Compiling ark-std v0.6.0
+   Compiling ark-serialize v0.6.0
+   Compiling ark-ff v0.6.0
+   Compiling ark-poly v0.6.0
+   Compiling ivc17 v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/prover)
+   Compiling ivc17-hashchain v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/prover/hashchain)
+    Finished `release` profile [optimized] target(s) in 47.02s
++ python3 -IB scripts/run.py --fixtures
+native-paired-bcgm-g20 Verified saved presentation at 16384 in 28.11 ms. Passed 9 negative checks.
+native-t128 Verified saved presentation at 16384 in 26.32 ms. Passed 9 negative checks.
++ sh scripts/test.sh
++ cd baselines
++ JOBS=12 ./flock/build.sh
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.45
+   Compiling unicode-ident v1.0.24
+   Compiling serde_core v1.0.228
+   Compiling serde v1.0.228
+   Compiling crossbeam-utils v0.8.21
+   Compiling shlex v1.3.0
+   Compiling find-msvc-tools v0.1.9
+   Compiling version_check v0.9.5
+   Compiling rayon-core v1.13.0
+   Compiling typenum v1.20.0
+   Compiling either v1.16.0
+   Compiling cfg-if v1.0.4
+   Compiling hashbrown v0.17.1
+   Compiling cc v1.2.62
+   Compiling arrayvec v0.7.6
+   Compiling constant_time_eq v0.4.2
+   Compiling cpufeatures v0.2.17
+   Compiling equivalent v1.0.2
+   Compiling arrayref v0.3.9
+   Compiling cpufeatures v0.3.0
+   Compiling toml_write v0.1.2
+   Compiling winnow v0.7.15
+   Compiling zmij v1.0.21
+   Compiling generic-array v0.14.7
+   Compiling rand_core v0.9.5
+   Compiling libc v0.2.186
+   Compiling serde_json v1.0.150
+   Compiling memchr v2.8.1
+   Compiling itoa v1.0.18
+   Compiling crossbeam-epoch v0.9.18
+   Compiling indexmap v2.14.0
+   Compiling syn v2.0.117
+   Compiling crossbeam-deque v0.8.6
+   Compiling sha2-asm v0.6.4
+   Compiling blake3 v1.8.5
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling rayon v1.12.0
+   Compiling sha2 v0.10.9
+   Compiling serde_derive v1.0.228
+   Compiling flock-parallel v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-parallel)
+   Compiling flock-multilinear v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-multilinear)
+   Compiling serde_spanned v0.6.9
+   Compiling flock-hash v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-hash)
+   Compiling toml_datetime v0.6.11
+   Compiling flock-field v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-field)
+   Compiling bincode v1.3.3
+   Compiling flock-merkle v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-merkle)
+   Compiling toml_edit v0.22.27
+   Compiling flock-transcript v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-transcript)
+   Compiling toml v0.8.23
+   Compiling flock-core v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-core)
+   Compiling flock-prover v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-prover)
+   Compiling flock-chain v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/standalone/chain)
+    Finished `release` profile [optimized + debuginfo] target(s) in 1m 21s
+   Compiling proc-macro2 v1.0.106
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.45
+   Compiling serde_core v1.0.228
+   Compiling crossbeam-utils v0.8.21
+   Compiling serde v1.0.228
+   Compiling shlex v1.3.0
+   Compiling find-msvc-tools v0.1.9
+   Compiling version_check v0.9.5
+   Compiling rayon-core v1.13.0
+   Compiling typenum v1.20.0
+   Compiling either v1.16.0
+   Compiling cfg-if v1.0.4
+   Compiling hashbrown v0.17.1
+   Compiling arrayvec v0.7.6
+   Compiling cc v1.2.62
+   Compiling constant_time_eq v0.4.2
+   Compiling equivalent v1.0.2
+   Compiling cpufeatures v0.2.17
+   Compiling arrayref v0.3.9
+   Compiling cpufeatures v0.3.0
+   Compiling toml_write v0.1.2
+   Compiling winnow v0.7.15
+   Compiling zmij v1.0.21
+   Compiling generic-array v0.14.7
+   Compiling rand_core v0.9.5
+   Compiling libc v0.2.186
+   Compiling serde_json v1.0.150
+   Compiling memchr v2.8.1
+   Compiling itoa v1.0.18
+   Compiling crossbeam-epoch v0.9.18
+   Compiling syn v2.0.117
+   Compiling indexmap v2.14.0
+   Compiling crossbeam-deque v0.8.6
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling sha2-asm v0.6.4
+   Compiling blake3 v1.8.5
+   Compiling rayon v1.12.0
+   Compiling sha2 v0.10.9
+   Compiling serde_derive v1.0.228
+   Compiling flock-parallel v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-parallel)
+   Compiling flock-multilinear v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-multilinear)
+   Compiling serde_spanned v0.6.9
+   Compiling flock-hash v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-hash)
+   Compiling toml_datetime v0.6.11
+   Compiling flock-field v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-field)
+   Compiling bincode v1.3.3
+   Compiling flock-merkle v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-merkle)
+   Compiling toml_edit v0.22.27
+   Compiling flock-transcript v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-transcript)
+   Compiling toml v0.8.23
+   Compiling flock-core v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-core)
+   Compiling flock-prover v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-prover)
+   Compiling flock-chain v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/compiler/chain)
+    Finished `release` profile [optimized + debuginfo] target(s) in 1m 23s
++ cd baselines/nova
++ cargo build --locked --release -j 12 --bin nova_sha256
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling autocfg v1.5.2
+   Compiling cfg-if v1.0.5
+   Compiling version_check v0.9.5
+   Compiling libc v0.2.191
+   Compiling serde_core v1.0.230
+   Compiling zerocopy v0.8.66
+   Compiling typenum v1.20.1
+   Compiling serde v1.0.230
+   Compiling syn v1.0.109
+   Compiling crossbeam-utils v0.8.23
+   Compiling crossbeam-epoch v0.9.21
+   Compiling radium v0.7.0
+   Compiling crossbeam-deque v0.8.8
+   Compiling tap v1.0.1
+   Compiling funty v2.0.0
+   Compiling wyz v0.5.1
+   Compiling generic-array v0.14.7
+   Compiling ident_case v1.0.1
+   Compiling rayon-core v1.13.0
+   Compiling num-traits v0.2.19
+   Compiling num-bigint v0.3.3
+   Compiling strsim v0.11.1
+   Compiling byteorder v1.5.1
+   Compiling bitvec v1.1.1
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling num-integer v0.1.47
+   Compiling subtle v2.6.1
+   Compiling num-bigint v0.4.8
+   Compiling either v1.19.0
+   Compiling getrandom v0.2.17
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling rand_core v0.6.4
+   Compiling digest v0.10.7
+   Compiling libm v0.2.16
+   Compiling paste v1.0.15
+   Compiling rustversion v1.0.23
+   Compiling ahash v0.8.17
+   Compiling halo2curves v0.9.0
+   Compiling zmij v1.0.23
+   Compiling cpufeatures v0.2.17
+   Compiling virtue v0.0.18
+   Compiling once_cell v1.21.4
+   Compiling spin v0.9.9
+   Compiling rayon v1.12.0
+   Compiling thiserror v2.0.21
+   Compiling crc32fast v1.5.6
+   Compiling addchain v0.2.2
+   Compiling bincode_derive v2.0.1
+   Compiling lazy_static v1.5.1
+   Compiling sha2 v0.10.9
+   Compiling simd-adler32 v0.3.10
+   Compiling serde_derive v1.0.230
+   Compiling enum-ordinalize-derive v4.4.2
+   Compiling thiserror-impl v2.0.21
+   Compiling adler2 v2.0.1
+   Compiling static_assertions v1.1.0
+   Compiling zeroize v1.9.2
+   Compiling serde_json v1.0.157
+   Compiling enum-ordinalize v4.4.2
+   Compiling darling_core v0.23.0
+   Compiling unty v0.0.4
+   Compiling keccak v0.1.6
+   Compiling allocator-api2 v0.2.22
+   Compiling ppv-lite86 v0.2.21
+   Compiling hashbrown v0.17.2
+   Compiling sha3 v0.10.9
+   Compiling ff_derive v0.13.1
+   Compiling rand_chacha v0.3.1
+   Compiling halo2derive v0.2.0
+   Compiling miniz_oxide v0.9.1
+   Compiling generic-array v1.4.5
+   Compiling rand v0.8.8
+   Compiling plonky2_maybe_rayon v1.0.0
+   Compiling itertools v0.14.0
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling ff v0.13.1
+   Compiling flate2 v1.1.11
+   Compiling group v0.13.0
+   Compiling pairing v0.23.0
+   Compiling ark-serialize-derive v0.6.0
+   Compiling educe v0.6.0
+   Compiling ark-std v0.6.0
+   Compiling ark-ff-asm v0.6.0
+   Compiling ark-ff-macros v0.6.0
+   Compiling darling_macro v0.23.0
+   Compiling darling v0.23.0
+   Compiling serde_with_macros v3.21.0
+   Compiling hex v0.4.3
+   Compiling serde_arrays v0.2.0
+   Compiling bincode v2.0.1
+   Compiling serde_with v3.21.0
+   Compiling ark-serialize v0.6.0
+   Compiling ark-ff v0.6.0
+   Compiling nova-snark v0.76.0
+   Compiling ark-poly v0.6.0
+   Compiling ivc17-hashchain v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/nova)
+    Finished `release` profile [optimized] target(s) in 1m 20s
++ cd baselines/nova
++ cargo build --locked --release -j 12 --features kzg --target-dir target-kzg --bin nova_sha256
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling autocfg v1.5.2
+   Compiling cfg-if v1.0.5
+   Compiling version_check v0.9.5
+   Compiling libc v0.2.191
+   Compiling serde_core v1.0.230
+   Compiling zerocopy v0.8.66
+   Compiling typenum v1.20.1
+   Compiling serde v1.0.230
+   Compiling syn v1.0.109
+   Compiling crossbeam-utils v0.8.23
+   Compiling radium v0.7.0
+   Compiling crossbeam-epoch v0.9.21
+   Compiling tap v1.0.1
+   Compiling crossbeam-deque v0.8.8
+   Compiling wyz v0.5.1
+   Compiling generic-array v0.14.7
+   Compiling funty v2.0.0
+   Compiling ident_case v1.0.1
+   Compiling num-traits v0.2.19
+   Compiling num-bigint v0.3.3
+   Compiling strsim v0.11.1
+   Compiling rayon-core v1.13.0
+   Compiling either v1.19.0
+   Compiling byteorder v1.5.1
+   Compiling subtle v2.6.1
+   Compiling rustversion v1.0.23
+   Compiling paste v1.0.15
+   Compiling bitvec v1.1.1
+   Compiling libm v0.2.16
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling num-integer v0.1.47
+   Compiling getrandom v0.2.17
+   Compiling num-bigint v0.4.8
+   Compiling rand_core v0.6.4
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling ahash v0.8.17
+   Compiling digest v0.10.7
+   Compiling halo2curves v0.9.0
+   Compiling zmij v1.0.23
+   Compiling thiserror v2.0.21
+   Compiling once_cell v1.21.4
+   Compiling spin v0.9.9
+   Compiling crc32fast v1.5.6
+   Compiling rayon v1.12.0
+   Compiling cpufeatures v0.2.17
+   Compiling virtue v0.0.18
+   Compiling sha2 v0.10.9
+   Compiling addchain v0.2.2
+   Compiling bincode_derive v2.0.1
+   Compiling lazy_static v1.5.1
+   Compiling keccak v0.1.6
+   Compiling serde_json v1.0.157
+   Compiling adler2 v2.0.1
+   Compiling allocator-api2 v0.2.22
+   Compiling simd-adler32 v0.3.10
+   Compiling unty v0.0.4
+   Compiling serde_derive v1.0.230
+   Compiling enum-ordinalize-derive v4.4.2
+   Compiling thiserror-impl v2.0.21
+   Compiling zeroize v1.9.2
+   Compiling static_assertions v1.1.0
+   Compiling hashbrown v0.17.2
+   Compiling miniz_oxide v0.9.1
+   Compiling enum-ordinalize v4.4.2
+   Compiling generic-array v1.4.5
+   Compiling ppv-lite86 v0.2.21
+   Compiling darling_core v0.23.0
+   Compiling sha3 v0.10.9
+   Compiling rand_chacha v0.3.1
+   Compiling itertools v0.14.0
+   Compiling rand v0.8.8
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling flate2 v1.1.11
+   Compiling plonky2_maybe_rayon v1.0.0
+   Compiling ff_derive v0.13.1
+   Compiling halo2derive v0.2.0
+   Compiling ark-std v0.6.0
+   Compiling ark-serialize-derive v0.6.0
+   Compiling ark-ff-asm v0.6.0
+   Compiling ark-ff-macros v0.6.0
+   Compiling educe v0.6.0
+   Compiling ff v0.13.1
+   Compiling group v0.13.0
+   Compiling pairing v0.23.0
+   Compiling darling_macro v0.23.0
+   Compiling darling v0.23.0
+   Compiling serde_with_macros v3.21.0
+   Compiling serde_arrays v0.2.0
+   Compiling hex v0.4.3
+   Compiling bincode v2.0.1
+   Compiling serde_with v3.21.0
+   Compiling ark-serialize v0.6.0
+   Compiling ark-ff v0.6.0
+   Compiling nova-snark v0.76.0
+   Compiling ark-poly v0.6.0
+   Compiling ivc17-hashchain v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/nova)
+    Finished `release` profile [optimized] target(s) in 2m 02s
++ cd baselines/plonky2
++ RUSTC_BOOTSTRAP=plonky2_field cargo build --locked --release -j 12 --bins
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling crunchy v0.2.4
+   Compiling cfg-if v1.0.5
+   Compiling zerocopy v0.8.66
+   Compiling libc v0.2.191
+   Compiling version_check v0.9.5
+   Compiling autocfg v1.5.2
+   Compiling crossbeam-utils v0.8.23
+   Compiling serde_core v1.0.230
+   Compiling crossbeam-epoch v0.9.21
+   Compiling tiny-keccak v2.0.2
+   Compiling either v1.19.0
+   Compiling crossbeam-deque v0.8.8
+   Compiling getrandom v0.4.4
+   Compiling static_assertions v1.1.0
+   Compiling rayon-core v1.13.0
+   Compiling serde v1.0.230
+   Compiling generic-array v0.14.7
+   Compiling strsim v0.11.1
+   Compiling num-traits v0.2.19
+   Compiling syn v1.0.109
+   Compiling hex v0.4.3
+   Compiling fnv v1.0.7
+   Compiling ident_case v1.0.1
+   Compiling ahash v0.8.17
+   Compiling anyhow v1.0.105
+   Compiling typenum v1.20.1
+   Compiling byteorder v1.5.1
+   Compiling fixed-hash v0.7.0
+   Compiling once_cell v1.21.4
+   Compiling uint v0.9.5
+   Compiling log v0.4.35
+   Compiling primitive-types v0.10.1
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling num-integer v0.1.47
+   Compiling getrandom v0.2.17
+   Compiling rand_core v0.6.4
+   Compiling const-random-macro v0.1.18
+   Compiling num-iter v0.1.46
+   Compiling itertools v0.11.0
+   Compiling const-random v0.1.20
+   Compiling plonky2_util v1.0.0
+   Compiling zmij v1.0.23
+   Compiling web-time v1.1.0
+   Compiling serde_json v1.0.157
+   Compiling rayon v1.12.0
+   Compiling keccak-hash v0.8.0
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling env_filter v2.1.0
+   Compiling itertools v0.10.5
+   Compiling itoa v1.0.19
+   Compiling cpufeatures v0.2.17
+   Compiling memchr v2.8.4
+   Compiling sha2 v0.10.9
+   Compiling env_logger v0.11.13
+   Compiling serde_derive v1.0.230
+   Compiling darling_core v0.20.11
+   Compiling unroll v0.1.5
+   Compiling plonky2_maybe_rayon v1.0.0
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_chacha v0.3.1
+   Compiling rand v0.8.8
+   Compiling darling_macro v0.20.11
+   Compiling darling v0.20.11
+   Compiling serde_with_macros v2.3.3
+   Compiling num-bigint v0.4.8
+   Compiling num-complex v0.4.6
+   Compiling hashbrown v0.14.5
+   Compiling serde_with v2.3.3
+   Compiling num-rational v0.4.2
+   Compiling num v0.4.3
+   Compiling plonky2_field v1.0.0
+   Compiling plonky2 v1.1.0
+   Compiling plonky2_crypto v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/plonky2/vendor/plonky2-crypto)
+warning: struct `SplitToU32Generator` is never constructed
+   --> vendor/plonky2-crypto/src/u32/gadgets/arithmetic_u32.rs:241:8
+    |
+241 | struct SplitToU32Generator<F: RichField + Extendable<D>, const D: usize> {
+    |        ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling plonky2-sha256-ivc v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/plonky2)
+warning: `plonky2_crypto` (lib) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 38.88s
++ cd baselines/flock/recursive
++ RUSTUP_TOOLCHAIN=1.100.1 RUSTFLAGS=-C target-cpu=native CARGO_TARGET_DIR=/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/recursive/target-native cargo build --release --locked -j 12 --example tower --manifest-path ../upstream/Cargo.toml -p flock-prover
+   Compiling proc-macro2 v1.0.106
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.45
+   Compiling serde_core v1.0.228
+   Compiling crossbeam-utils v0.8.21
+   Compiling serde v1.0.228
+   Compiling shlex v1.3.0
+   Compiling find-msvc-tools v0.1.9
+   Compiling version_check v0.9.5
+   Compiling rayon-core v1.13.0
+   Compiling typenum v1.20.0
+   Compiling either v1.16.0
+   Compiling cfg-if v1.0.4
+   Compiling arrayref v0.3.9
+   Compiling cpufeatures v0.3.0
+   Compiling cc v1.2.62
+   Compiling cpufeatures v0.2.17
+   Compiling equivalent v1.0.2
+   Compiling arrayvec v0.7.6
+   Compiling constant_time_eq v0.4.2
+   Compiling hashbrown v0.17.1
+   Compiling winnow v0.7.15
+   Compiling toml_write v0.1.2
+   Compiling rand_core v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling crossbeam-epoch v0.9.18
+   Compiling syn v2.0.117
+   Compiling indexmap v2.14.0
+   Compiling crossbeam-deque v0.8.6
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling sha2-asm v0.6.4
+   Compiling blake3 v1.8.5
+   Compiling sha2 v0.10.9
+   Compiling rayon v1.12.0
+   Compiling serde_derive v1.0.228
+   Compiling flock-parallel v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-parallel)
+   Compiling flock-multilinear v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-multilinear)
+   Compiling toml_datetime v0.6.11
+   Compiling serde_spanned v0.6.9
+   Compiling flock-hash v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-hash)
+   Compiling flock-field v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-field)
+   Compiling bincode v1.3.3
+   Compiling flock-merkle v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-merkle)
+   Compiling toml_edit v0.22.27
+   Compiling flock-transcript v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-transcript)
+   Compiling toml v0.8.23
+   Compiling flock-core v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-core)
+   Compiling flock-prover v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-prover)
+    Finished `release` profile [optimized] target(s) in 30.50s
++ cd baselines/flock/recursive
++ RUSTUP_TOOLCHAIN=1.100.1 RUSTFLAGS=-C target-cpu=native CARGO_TARGET_DIR=/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/recursive/target-native cargo build --release --locked -j 12 --manifest-path matched/Cargo.toml
+   Compiling zmij v1.0.21
+   Compiling libc v0.2.186
+   Compiling serde_json v1.0.150
+   Compiling memchr v2.8.1
+   Compiling itoa v1.0.18
+   Compiling flock-hash v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-hash)
+   Compiling flock-field v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-field)
+   Compiling flock-parallel v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-parallel)
+   Compiling flock-multilinear v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-multilinear)
+   Compiling flock-merkle v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-merkle)
+   Compiling flock-transcript v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-transcript)
+   Compiling flock-core v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-core)
+   Compiling flock-prover v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/upstream/crates/flock-prover)
+   Compiling flock-tower-matched v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/recursive/matched)
+    Finished `release` profile [optimized] target(s) in 30.95s
++ git -C baselines/flock/upstream status --porcelain
++ test -z 
++ set +x
+   1024 cached     setup     90.7 ms  prove      2.08 s  verify   14.97 ms  284687 B  heap 812135381  RSS 834170880
+   1024 low-memory setup     90.9 ms  prove      3.52 s  verify   15.00 ms  284687 B  heap 66950926  RSS 71548928
+  16384 hashes  replay 0.7964 ms (cold 0.8426)  verify 28.264 ms = checks 28.056 + replay 0.1997 (4096 hashes) + framing 0.0086  ratio 35.5x  | trusting: 84 new hashes 0.0040 ms, ratio 7063x
+B=    10:   103 publications (last 4 hashes)  prove 2.66 s  prover 2.94 s  self-verify 1.12 s  bytes 13561201  longest update 282.6 ms  final verify 28.38 ms
+B=   100:    11 publications (last 24 hashes)  prove 2.65 s  prover 2.93 s  self-verify 0.16 s  bytes 1862237  longest update 779.2 ms  final verify 28.21 ms
+B=  1000:     2 publications (last 24 hashes)  prove 2.65 s  prover 2.93 s  self-verify 0.06 s  bytes 685388  longest update 2651.2 ms  final verify 28.12 ms
+B=  1024:     1 publications (last 1024 hashes)  prove 2.66 s  prover 2.91 s  self-verify 0.03 s  bytes 342694  longest update 2660.2 ms  final verify 28.32 ms
+Same final proof 6fa754fd23a3beb72275d4729b1656cec98da8d0b909dc92fef9b4fafaba5ca6 at every cadence; 18 common prefixes agree byte for byte.
+{
+  "schema": "nova_sha256_modes/1",
+  "system": "nova-bn254",
+  "mode": "fold-only",
+  "backend": "bn254-hyperkzg",
+  "n": 3,
+  "batch": 2,
+  "threads": 4,
+  "setup_policy": "benchmark only: the BN254 SRS uses a tau sampled in this process (nova-snark test-utils), which is insecure; it stands in for a ceremony file at equal cost",
+  "releases": "no short proofs: one uncompressed proof (folded instance and witness) after the last of 2 updates",
+  "short_proofs": 0,
+  "uncompressed_proofs": 1,
+  "updates": 2,
+  "folds": 2,
+  "compress_every": null,
+  "digest": "12771355e46cd47c71ed1721fd5319b383cca3a1f9fce3aa1c8cd3bd37af20d7",
+  "workers": 4,
+  "setup_s": 1.751229615,
+  "compression_keygen_s": null,
+  "compression_keygen_probe_s": null,
+  "init_s": 0.043924424,
+  "fold_s": 0.125624087,
+  "fold_ms_summary": {
+    "count": 2,
+    "max": 81.69910800000001,
+    "mean": 62.8120435,
+    "median": 62.8120435,
+    "min": 43.92497899999999,
+    "p95": 81.69910800000001,
+    "p99": 81.69910800000001,
+    "sum": 125.624087
+  },
+  "compress_s": null,
+  "compress_ms_summary": null,
+  "serialize_s": 0.004914368,
+  "write_s": 0.001374794,
+  "fsync_s": 0.01348629,
+  "prover_s": 1.8831428639999999,
+  "prover_excl_setup_s": 0.13191324899999995,
+  "prover_wall_s": 1.8971841980000002,
+  "latency_ms_summary": {
+    "count": 1,
+    "max": 87.98827000000001,
+    "mean": 87.98827000000001,
+    "median": 87.98827000000001,
+    "min": 87.98827000000001,
+    "p95": 87.98827000000001,
+    "p99": 87.98827000000001,
+    "sum": 87.98827000000001
+  },
+  "interval_ms_summary": {
+    "count": 1,
+    "max": 131.913249,
+    "mean": 131.913249,
+    "median": 131.913249,
+    "min": 131.913249,
+    "p95": 131.913249,
+    "p99": 131.913249,
+    "sum": 131.913249
+  },
+  "proof_bytes": 5208056,
+  "cumulative_bytes": 5208056,
+  "rss_unit": "bytes",
+  "rss_source": "/proc/self/status VmRSS and VmHWM",
+  "rss_after_setup": 124469248,
+  "rss_after_keygen": null,
+  "rss_after_fold": 135946240,
+  "rss_after_serialize": 139591680,
+  "hwm_after_setup": 142704640,
+  "hwm_after_keygen": null,
+  "hwm_after_fold": 135946240,
+  "hwm_after_serialize": 139591680,
+  "peak_rss": 142704640,
+  "hwm_reset": {
+    "before": "the first fold",
+    "error": null,
+    "ok": true
+  },
+  "verifier_material": {
+    "bytes": 36228432,
+    "file": "pp.bin",
+    "write_s": 0.130123394
+  },
+  "process_peak_rss": 138924032,
+  "wall_s": 2.0365674330005277,
+  "cpu_s": 4.632797999999999,
+  "verify_s": 0.101442864,
+  "verify_steady_ms": [
+    95.15172,
+    91.15330900000001
+  ],
+  "fresh_verify_s": 2.1437984030000004,
+  "verify_all_s": 0.101442864,
+  "verify_ms_summary": {
+    "count": 1,
+    "max": 101.442864,
+    "mean": 101.442864,
+    "median": 101.442864,
+    "min": 101.442864,
+    "p95": 101.442864,
+    "p99": 101.442864,
+    "sum": 101.442864
+  },
+  "verifier_setup": "read from the run's file: the BN254 SRS was sampled in the prover process",
+  "verifier_setup_s": 1.800291402,
+  "pp_digest_s": 0.229837018,
+  "final_read_s": 0.002206061,
+  "final_decode_s": 0.010021058,
+  "proofs_verified": 1,
+  "negative_checks": 6,
+  "verifier_peak_rss": 123351040,
+  "verifier_process_peak_rss": 123351040,
+  "verify_wall_s": 2.5574261439996917,
+  "verify_cpu_s": 3.868575,
+  "process_peak_rss_note": "VmHWM was reset before the first fold, so wait4 reports the peak since then; peak_rss is the largest reading of the measured section"
+}
+{
+  "schema": "nova_sha256_modes/1",
+  "system": "nova-bn254",
+  "mode": "compress-once",
+  "backend": "bn254-hyperkzg",
+  "n": 3,
+  "batch": 2,
+  "threads": 4,
+  "setup_policy": "benchmark only: the BN254 SRS uses a tau sampled in this process (nova-snark test-utils), which is insecure; it stands in for a ceremony file at equal cost",
+  "releases": "one short (compressed) proof, after the last of 2 updates",
+  "short_proofs": 1,
+  "uncompressed_proofs": 0,
+  "updates": 2,
+  "folds": 2,
+  "compress_every": 2,
+  "digest": "12771355e46cd47c71ed1721fd5319b383cca3a1f9fce3aa1c8cd3bd37af20d7",
+  "workers": 4,
+  "setup_s": 1.75256152,
+  "compression_keygen_s": 0.196326282,
+  "compression_keygen_probe_s": null,
+  "init_s": 0.045424244,
+  "fold_s": 0.126723374,
+  "fold_ms_summary": {
+    "count": 2,
+    "max": 81.298677,
+    "mean": 63.361687,
+    "median": 63.361687,
+    "min": 45.424697,
+    "p95": 81.298677,
+    "p99": 81.298677,
+    "sum": 126.723374
+  },
+  "compress_s": 1.605195055,
+  "compress_ms_summary": {
+    "count": 1,
+    "max": 1605.1950550000001,
+    "mean": 1605.1950550000001,
+    "median": 1605.1950550000001,
+    "min": 1605.1950550000001,
+    "p95": 1605.1950550000001,
+    "p99": 1605.1950550000001,
+    "sum": 1605.1950550000001
+  },
+  "serialize_s": 0.000158295,
+  "write_s": 0.000102132,
+  "fsync_s": 0.003123079,
+  "prover_s": 3.681066658,
+  "prover_excl_setup_s": 1.7321788560000002,
+  "prover_wall_s": 3.684946948,
+  "latency_ms_summary": {
+    "count": 1,
+    "max": 1686.754159,
+    "mean": 1686.754159,
+    "median": 1686.754159,
+    "min": 1686.754159,
+    "p95": 1686.754159,
+    "p99": 1686.754159,
+    "sum": 1686.754159
+  },
+  "interval_ms_summary": {
+    "count": 1,
+    "max": 1732.178856,
+    "mean": 1732.178856,
+    "median": 1732.178856,
+    "min": 1732.178856,
+    "p95": 1732.178856,
+    "p99": 1732.178856,
+    "sum": 1732.178856
+  },
+  "proof_bytes": 13672,
+  "cumulative_bytes": 13672,
+  "rss_unit": "bytes",
+  "rss_source": "/proc/self/status VmRSS and VmHWM",
+  "rss_after_setup": 124485632,
+  "rss_after_keygen": 124690432,
+  "rss_after_fold": 139825152,
+  "rss_after_serialize": 247943168,
+  "hwm_after_setup": 142671872,
+  "hwm_after_keygen": 142671872,
+  "hwm_after_fold": 142671872,
+  "hwm_after_serialize": 312590336,
+  "peak_rss": 312590336,
+  "hwm_reset": null,
+  "verifier_material": {
+    "bytes": 33203416,
+    "file": "vk.bin",
+    "write_s": 0.072539756
+  },
+  "process_peak_rss": 312590336,
+  "wall_s": 3.774103589999868,
+  "cpu_s": 11.008381,
+  "verify_s": 0.171594025,
+  "verify_steady_ms": [
+    39.557189,
+    40.909425999999996
+  ],
+  "fresh_verify_s": 0.585705233,
+  "verify_all_s": 0.171594025,
+  "verify_ms_summary": {
+    "count": 1,
+    "max": 171.59402500000002,
+    "mean": 171.59402500000002,
+    "median": 171.59402500000002,
+    "min": 171.59402500000002,
+    "p95": 171.59402500000002,
+    "p99": 171.59402500000002,
+    "sum": 171.59402500000002
+  },
+  "verifier_setup": "read from the run's file: the BN254 SRS was sampled in the prover process",
+  "verifier_setup_s": 0.41317714,
+  "pp_digest_s": null,
+  "final_read_s": 1.6651e-05,
+  "final_decode_s": 0.000917417,
+  "proofs_verified": 1,
+  "negative_checks": 6,
+  "verifier_peak_rss": 64872448,
+  "verifier_process_peak_rss": 64872448,
+  "verify_wall_s": 0.7536823390000791,
+  "verify_cpu_s": 1.270987
+}
+{
+  "n": 34,
+  "batch": 100,
+  "k": 17,
+  "config": "std",
+  "threads": 4,
+  "order": [
+    "direct",
+    "cyclic"
+  ],
+  "scheduled_chunks": 2,
+  "scheduled_publications": 1,
+  "digest": "249fb432e3f5650ea9c5e96f56e717883e2cb68090a02e542dcac0a3316f2cb1",
+  "python": "3.12.3",
+  "max_chunks": null,
+  "direct": {
+    "process_wall_s": 9.288632775000224,
+    "complete": true,
+    "chunks": 2,
+    "hashes": 34,
+    "degree_bits": 15,
+    "padded_rows": 32768,
+    "rows_before_padding": 23899,
+    "gates_before_build": 23831,
+    "num_public_inputs": 17,
+    "gate_types": 13,
+    "vk_sha256": "12d6ce6ecdfcc2720142ecf8db2d542eef060cd70d9b176838e08846d789e6ce",
+    "setup": {
+      "build_ms": 2554.2386570000003,
+      "total_ms": 2554.242124
+    },
+    "inputs_ms": {
+      "median": 0.003855,
+      "p95": 0.004771,
+      "max": 0.004771,
+      "total": 0.00771
+    },
+    "witness_ms": {
+      "median": 97.79442750000001,
+      "p95": 97.843818,
+      "max": 97.843818,
+      "total": 195.58885500000002
+    },
+    "prove_ms": {
+      "median": 3216.473562,
+      "p95": 3225.5119489999997,
+      "max": 3225.5119489999997,
+      "total": 6432.947124
+    },
+    "chunk_ms": {
+      "median": 3314.2792705,
+      "p95": 3323.365345,
+      "max": 3323.365345,
+      "total": 6628.558541
+    },
+    "publication_ms": {
+      "median": 6628.558541,
+      "p95": 6628.558541,
+      "max": 6628.558541,
+      "total": 6628.558541
+    },
+    "in_process_verify_ms": {
+      "median": 4.882436500000001,
+      "p95": 4.923279,
+      "max": 4.923279,
+      "total": 9.764873000000001
+    },
+    "prove_total_ms_with_base": 6628.558541,
+    "proof_bytes_all_chunks": 305656,
+    "proof_bytes_per_chunk_min_max": [
+      152828,
+      152828
+    ],
+    "final_prefix_proof_bytes": 305656,
+    "rss_after_build_mib": 609.60546875,
+    "peak_rss_mib": 1022.76953125,
+    "fresh_verification": {
+      "verified": true,
+      "verify_ms": [
+        9.447491000000001,
+        9.418129,
+        9.61509
+      ],
+      "read_ms": [
+        0.13703,
+        0.113191,
+        0.091449
+      ],
+      "vk_load_ms": [
+        0.030000000000000002,
+        0.020085000000000002,
+        0.017446
+      ],
+      "per_chunk_ms_median": 4.723587,
+      "proof_bytes_total": 305656,
+      "negative_all_rejected": true,
+      "negative_cases": 14
+    }
+  },
+  "cyclic": {
+    "process_wall_s": 24.81650053699923,
+    "complete": true,
+    "chunks": 2,
+    "hashes": 34,
+    "degree_bits": 15,
+    "padded_rows": 32768,
+    "rows_before_padding": 30648,
+    "gates_before_build": 30563,
+    "num_public_inputs": 85,
+    "gate_types": 20,
+    "vk_sha256": "24dc0746164e3fe8b32b805a8df473df9d4aef4a5c71c5b0c9adf030f366cf1f",
+    "setup": {
+      "base_proof_ms": 5777.511257,
+      "fixed_point_iterations": 2,
+      "fixed_point_probe_ms": 3546.368312,
+      "real_build_ms": 8244.760361999999,
+      "total_ms": 17568.647655
+    },
+    "inputs_ms": {
+      "median": 0.5707655,
+      "p95": 0.602684,
+      "max": 0.602684,
+      "total": 1.141531
+    },
+    "witness_ms": {
+      "median": 154.277397,
+      "p95": 154.596179,
+      "max": 154.596179,
+      "total": 308.554794
+    },
+    "prove_ms": {
+      "median": 3406.7666745,
+      "p95": 3416.4119450000003,
+      "max": 3416.4119450000003,
+      "total": 6813.533349
+    },
+    "chunk_ms": {
+      "median": 3561.623923,
+      "p95": 3571.556664,
+      "max": 3571.556664,
+      "total": 7123.247846
+    },
+    "publication_ms": {
+      "median": 7123.247846,
+      "p95": 7123.247846,
+      "max": 7123.247846,
+      "total": 7123.247846
+    },
+    "in_process_verify_ms": {
+      "median": 4.959063,
+      "p95": 5.006493,
+      "max": 5.006493,
+      "total": 9.918126
+    },
+    "prove_total_ms_with_base": 12900.759103,
+    "proof_bytes_all_chunks": 307704,
+    "proof_bytes_per_chunk_min_max": [
+      153852,
+      153852
+    ],
+    "final_prefix_proof_bytes": 153852,
+    "rss_after_build_mib": 1361.171875,
+    "peak_rss_mib": 1361.171875,
+    "fresh_verification": {
+      "verified": true,
+      "verify_ms": [
+        4.875788,
+        4.887967,
+        4.7416089999999995
+      ],
+      "vk_load_ms": [
+        0.032097,
+        0.020502000000000003,
+        0.017801
+      ],
+      "proof_bytes": 153852,
+      "negative_all_rejected": true,
+      "publications_verified": 1
+    },
+    "matches_archive": {
+      "vk_sha256": true,
+      "proof_bytes": true
+    }
+  },
+  "cyclic_over_direct": {
+    "witness_ms_median": 1.5775683844562616,
+    "witness_ms_total": 1.5775683844562616,
+    "prove_ms_median": 1.0591620322169464,
+    "prove_ms_total": 1.0591620322169464,
+    "chunk_ms_median": 1.0746299971464641,
+    "chunk_ms_total": 1.0746299971464641,
+    "publication_ms_median": 1.0746299971464641,
+    "publication_ms_total": 1.0746299971464641,
+    "rows_before_padding": 1.2823967530022176,
+    "padded_rows": 1.0,
+    "setup_total": 6.878223285851659,
+    "peak_rss": 1.3308686203590894,
+    "fresh_verify_ms": 0.503455516483157,
+    "final_prefix_proof_bytes": 0.5033501714345539
+  },
+  "identical_chunks": true
+}
+sha256_backend ['"x86_64 SHA-NI"']
+peak_rss_bytes ['71393280', '71491584', '71548928', '71610368', '834170880']
+rss_source ['"/proc/self/status VmRSS and VmHWM"']
+hwm_reset ['null', '{"before": "the first fold", "error": null, "ok": true}']
+peak_rss ['1.3308686203590894', '123351040', '142704640', '312590336', '64872448']
+OK   our replay reports the x86 SHA-NI backend
+OK   our peak_rss_bytes is set on Linux
+OK   Nova reads /proc VmHWM
+OK   Nova peak_rss is set on Linux
+SETUP_OK

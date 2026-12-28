@@ -1,0 +1,177 @@
+{
+ "label": "AWS m7i.4xlarge, RAYON_NUM_THREADS=4, taskset -c 0-3",
+ "per_run": {
+  "512:2048": {
+   "hashes_per_leaf": 512,
+   "leaves": 2048,
+   "n_hashes": 1048576,
+   "leaf_m": 24,
+   "nodes": 2047,
+   "first_level_nodes": 1024,
+   "spine_nodes_incl_base": 1023,
+   "prove_processes": 1,
+   "prove_ok": 1,
+   "killed_rss_limit": [],
+   "verify_processes": 1,
+   "verify_accepted": 1,
+   "h_end_matches_hashlib": true,
+   "bundle_bytes": [
+    297999
+   ],
+   "bundles_identical_across_reps": true,
+   "setup_s": {
+    "median": 8.572089934,
+    "min": 8.572089934,
+    "max": 8.572089934,
+    "n": 1
+   },
+   "online_prove_s": {
+    "median": 1454.24241524,
+    "min": 1454.24241524,
+    "max": 1454.24241524,
+    "n": 1
+   },
+   "root_discharge_s": {
+    "median": 0.05613543,
+    "min": 0.05613543,
+    "max": 0.05613543,
+    "n": 1
+   },
+   "prove_wall_s": {
+    "median": 1463.6,
+    "min": 1463.6,
+    "max": 1463.6,
+    "n": 1
+   },
+   "prove_peak_rss_bytes_time": {
+    "median": 6485266432,
+    "min": 6485266432,
+    "max": 6485266432,
+    "n": 1
+   },
+   "prove_peak_rss_bytes_wait4": {
+    "median": 6485266432,
+    "min": 6485266432,
+    "max": 6485266432,
+    "n": 1
+   },
+   "prove_peak_rss_bytes_self": {
+    "median": 6485266432,
+    "min": 6485266432,
+    "max": 6485266432,
+    "n": 1
+   },
+   "prove_peak_rss_bytes_vmhwm": {
+    "median": 6485266432,
+    "min": 6485266432,
+    "max": 6485266432,
+    "n": 1
+   },
+   "vk_generate_s": {
+    "median": 8.526528488,
+    "min": 8.526528488,
+    "max": 8.526528488,
+    "n": 1
+   },
+   "verify_ms": {
+    "median": 59.486506,
+    "min": 59.486506,
+    "max": 59.486506,
+    "n": 1
+   },
+   "verify_wall_s": {
+    "median": 9.1,
+    "min": 9.1,
+    "max": 9.1,
+    "n": 1
+   },
+   "verify_peak_rss_bytes_wait4": {
+    "median": 3475017728,
+    "min": 3475017728,
+    "max": 3475017728,
+    "n": 1
+   },
+   "verify_peak_rss_bytes_self": {
+    "median": 3475017728,
+    "min": 3475017728,
+    "max": 3475017728,
+    "n": 1
+   },
+   "loadavg_range": [
+    2.6015625,
+    2.6015625
+   ],
+   "online_n_nodes": {
+    "median": 2047,
+    "min": 2047,
+    "max": 2047,
+    "n": 1
+   },
+   "online_leaf_s_sum": {
+    "median": 78.29332600000001,
+    "min": 78.29332600000001,
+    "max": 78.29332600000001,
+    "n": 1
+   },
+   "online_leaf_ms_median": {
+    "median": 38.149,
+    "min": 38.149,
+    "max": 38.149,
+    "n": 1
+   },
+   "online_fl_s_sum": {
+    "median": 612.376232,
+    "min": 612.376232,
+    "max": 612.376232,
+    "n": 1
+   },
+   "online_fl_ms_median": {
+    "median": 597.48,
+    "min": 597.48,
+    "max": 597.48,
+    "n": 1
+   },
+   "online_base_ms": {
+    "median": 728.73,
+    "min": 728.73,
+    "max": 728.73,
+    "n": 1
+   },
+   "online_spine_s_sum": {
+    "median": 760.6084490000001,
+    "min": 760.6084490000001,
+    "max": 760.6084490000001,
+    "n": 1
+   },
+   "online_spine_ms_median": {
+    "median": 743.899,
+    "min": 743.899,
+    "max": 743.899,
+    "n": 1
+   },
+   "online_nodes_s_sum": {
+    "median": 1373.7134110000002,
+    "min": 1373.7134110000002,
+    "max": 1373.7134110000002,
+    "n": 1
+   },
+   "online_node_ms_mean": {
+    "median": 671.0861802638008,
+    "min": 671.0861802638008,
+    "max": 671.0861802638008,
+    "n": 1
+   },
+   "online_walk_wait_s_sum": {
+    "median": 0.00978,
+    "min": 0.00978,
+    "max": 0.00978,
+    "n": 1
+   }
+  }
+ },
+ "tamper": null,
+ "identity": null,
+ "builds": {},
+ "work_disk_bytes": 444932341,
+ "total_wall_s": 1473.397898197174
+}

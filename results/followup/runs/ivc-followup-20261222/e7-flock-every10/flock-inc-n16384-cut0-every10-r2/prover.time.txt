@@ -1,0 +1,23 @@
+	Command being timed: "env RAYON_NUM_THREADS=4 FLOCK_CHAIN_HWM_RESET=0 /home/ubuntu/art/ivc-rom-artifact/baselines/flock/compiler/target-native/release/flock-chain incremental --n 16384 --every 10 --min-hashes 0 --max-hashes 0 --out /home/ubuntu/results/ivc-followup-20261222/e7-flock-every10/flock-inc-n16384-cut0-every10-r2/prover"
+	User time (seconds): 108.10
+	System time (seconds): 11.93
+	Percent of CPU this job got: 269%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:44.61
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1417780
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1640230
+	Voluntary context switches: 180490
+	Involuntary context switches: 224491
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 9332744
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

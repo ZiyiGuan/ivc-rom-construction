@@ -1,0 +1,31 @@
+results/followup/ours_ivc.py: OK
+[1/6] n=16384 cached rep=1
+   done checks_ok=True prover_s 40.5045 maxrss 4842.1 MiB verify 28.48 ms 
+[2/6] n=16384 low-memory rep=1
+   done checks_ok=True prover_s 72.7019 maxrss 142.5 MiB verify 28.35 ms 
+[3/6] n=16384 low-memory rep=2
+   done checks_ok=True prover_s 73.8799 maxrss 142.1 MiB verify 28.53 ms 
+[4/6] n=16384 cached rep=2
+   done checks_ok=True prover_s 40.615 maxrss 4842.0 MiB verify 28.43 ms 
+[5/6] n=16384 cached rep=3
+   done checks_ok=True prover_s 40.6405 maxrss 4842.1 MiB verify 28.43 ms 
+[6/6] n=16384 low-memory rep=3
+   done checks_ok=True prover_s 72.9278 maxrss 141.7 MiB verify 28.49 ms 
+n=16384 cached     runs=3 prover_s median 40.62 maxrss median 4842.1 MiB verify median 28.43 ms
+n=16384 low-memory runs=3 prover_s median 72.93 maxrss median 142.1 MiB verify median 28.49 ms
+{"out": "/home/ubuntu/results/ivc-followup-20261222/s6-ours-caps/native-paired-bcgm-g20", "runs": 6, "all_ok": true, "same_bytes": {"16384": {"runs": 6, "distinct": 1, "ok": true, "provers": ["cached", "low-memory"]}}}
+[1/6] n=16384 cached rep=1
+   done checks_ok=True prover_s 34.1134 maxrss 3977.4 MiB verify 42.16 ms 
+[2/6] n=16384 low-memory rep=1
+   done checks_ok=True prover_s 63.4799 maxrss 95.3 MiB verify 42.08 ms 
+[3/6] n=16384 low-memory rep=2
+   done checks_ok=True prover_s 63.6502 maxrss 94.4 MiB verify 42.14 ms 
+[4/6] n=16384 cached rep=2
+   done checks_ok=True prover_s 34.1052 maxrss 3977.3 MiB verify 42.05 ms 
+[5/6] n=16384 cached rep=3
+   done checks_ok=True prover_s 34.0215 maxrss 3977.3 MiB verify 42.03 ms 
+[6/6] n=16384 low-memory rep=3
+   done checks_ok=True prover_s 64.368 maxrss 97.0 MiB verify 42.24 ms 
+n=16384 cached     runs=3 prover_s median 34.11 maxrss median 3977.3 MiB verify median 42.05 ms
+n=16384 low-memory runs=3 prover_s median 63.65 maxrss median 95.3 MiB verify median 42.14 ms
+{"out": "/home/ubuntu/results/ivc-followup-20261222/s6-ours-caps/native-paired-bcgm-g20-cap4096", "runs": 6, "all_ok": true, "same_bytes": {"16384": {"runs": 6, "distinct": 1, "ok": true, "provers": ["cached", "low-memory"]}}}

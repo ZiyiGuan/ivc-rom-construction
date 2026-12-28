@@ -1,0 +1,6 @@
+n=262144 rep=1  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:05.89 Maximum resident set size (kbytes): 11286560 
+n=1048576 rep=1  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:20.77 Maximum resident set size (kbytes): 42751920 
+n=1048576 rep=2  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:20.83 Maximum resident set size (kbytes): 43284732 
+n=262144 rep=2  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:05.95 Maximum resident set size (kbytes): 11224260 
+n=262144 rep=3  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.07 Maximum resident set size (kbytes): 11286696 
+n=1048576 rep=3  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:20.61 Maximum resident set size (kbytes): 43415680 

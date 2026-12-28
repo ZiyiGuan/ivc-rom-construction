@@ -1,0 +1,23 @@
+	Command being timed: "/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/recursive/target-native/release/flock-tower-matched tower-verify --file /home/ubuntu/scratch/ivc-followup-20261222/tower-work/tower-16-r2/root.bin --blocks 1024 --reps 5 --claim-h-end b7c565825aeff7ef284e3d7d066e7dff487df8b822c32b333b264b2338d3107837052751532b05f5fb9c1eb1a8080bbe01dfc80543d8beb5c9f9921fed48ba83 --claim-n-blocks 16384"
+	User time (seconds): 12.28
+	System time (seconds): 3.54
+	Percent of CPU this job got: 212%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.46
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2786908
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 2514888
+	Voluntary context switches: 9826
+	Involuntary context switches: 2830
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

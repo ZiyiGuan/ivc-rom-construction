@@ -1,0 +1,89 @@
+{
+  "accepted": true,
+  "build": {
+    "debug_assertions": false,
+    "domain": "flock-blake3-chain-v1",
+    "env_PCS_TRACE": null,
+    "env_RAYON_NUM_THREADS": "4",
+    "hash": "blake3",
+    "rayon_threads": 4,
+    "target_features": {
+      "avx2": true,
+      "avx512f": true,
+      "gfni": true,
+      "neon": false,
+      "pclmulqdq": true,
+      "sha": true,
+      "vpclmulqdq": true
+    }
+  },
+  "mem_after_setup": {
+    "process_peak_mib": 835.09375,
+    "vmhwm_mib": 835.09375,
+    "vmrss_mib": 627.23828125
+  },
+  "mem_end": {
+    "process_peak_mib": 835.09375,
+    "vmhwm_mib": 835.09375,
+    "vmrss_mib": 629.59765625
+  },
+  "mode": "verify",
+  "opt": false,
+  "process_ms_to_here": 1468.285767,
+  "proof_bytes": 399032,
+  "read_ms": 0.177739,
+  "runs": [
+    {
+      "err": null,
+      "ok": true,
+      "verify_ms": 32.573505000000004
+    },
+    {
+      "err": null,
+      "ok": true,
+      "verify_ms": 18.284727
+    },
+    {
+      "err": null,
+      "ok": true,
+      "verify_ms": 18.162041
+    }
+  ],
+  "setup_log": [
+    {
+      "build_block_r1cs_ms": 1044.473069,
+      "csc_lincheck_circuit_ms": 280.429509,
+      "mem_after": {
+        "process_peak_mib": 626.1796875,
+        "vmhwm_mib": 626.1796875,
+        "vmrss_mib": 626.1796875
+      },
+      "mem_before": {
+        "process_peak_mib": 3.9765625,
+        "vmhwm_mib": 3.9765625,
+        "vmrss_mib": 3.97265625
+      },
+      "nu0": 13,
+      "what": "block_r1cs"
+    },
+    {
+      "digest_ms": 73.775379,
+      "mem_after": {
+        "process_peak_mib": 835.09375,
+        "vmhwm_mib": 835.09375,
+        "vmrss_mib": 627.23828125
+      },
+      "new_ms": 0.008305,
+      "nu": 13,
+      "what": "registry"
+    }
+  ],
+  "statement": {
+    "domain": "flock-blake3-chain-v1",
+    "h_end": "d05f2ab92db33ef5f1af613927ee6603086febc03779fba3ea49ab67b7ff47ada0dfa6611fd0c678cbf877fab9b5f25eebd5e52e77eec8655eadc9ee4a94ff3d",
+    "h_start": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "n": 8192
+  },
+  "stem": "proof",
+  "verifier_setup_ms": 1398.899141
+}

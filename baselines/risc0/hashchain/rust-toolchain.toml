@@ -1,0 +1,6 @@
+# Host toolchain (prover and verifier binaries). The guest is built by risc0-build with the
+# RISC Zero toolchain that rzup installed (rust 1.97.0 for riscv32im-risc0-zkvm-elf).
+[toolchain]
+channel = "1.100.1"
+components = ["rustfmt", "rust-src"]
+profile = "minimal"

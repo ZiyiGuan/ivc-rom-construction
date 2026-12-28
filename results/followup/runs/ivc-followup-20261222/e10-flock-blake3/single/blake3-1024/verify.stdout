@@ -1,0 +1,89 @@
+{
+  "accepted": true,
+  "build": {
+    "debug_assertions": false,
+    "domain": "flock-blake3-chain-v1",
+    "env_PCS_TRACE": null,
+    "env_RAYON_NUM_THREADS": "4",
+    "hash": "blake3",
+    "rayon_threads": 4,
+    "target_features": {
+      "avx2": true,
+      "avx512f": true,
+      "gfni": true,
+      "neon": false,
+      "pclmulqdq": true,
+      "sha": true,
+      "vpclmulqdq": true
+    }
+  },
+  "mem_after_setup": {
+    "process_peak_mib": 834.5625,
+    "vmhwm_mib": 834.5625,
+    "vmrss_mib": 626.90625
+  },
+  "mem_end": {
+    "process_peak_mib": 834.5625,
+    "vmhwm_mib": 834.5625,
+    "vmrss_mib": 628.8828125
+  },
+  "mode": "verify",
+  "opt": false,
+  "process_ms_to_here": 1451.172454,
+  "proof_bytes": 328848,
+  "read_ms": 0.14504399999999998,
+  "runs": [
+    {
+      "err": null,
+      "ok": true,
+      "verify_ms": 25.318050000000003
+    },
+    {
+      "err": null,
+      "ok": true,
+      "verify_ms": 12.306492
+    },
+    {
+      "err": null,
+      "ok": true,
+      "verify_ms": 11.012087000000001
+    }
+  ],
+  "setup_log": [
+    {
+      "build_block_r1cs_ms": 1047.080653,
+      "csc_lincheck_circuit_ms": 284.73801100000003,
+      "mem_after": {
+        "process_peak_mib": 626.08203125,
+        "vmhwm_mib": 626.08203125,
+        "vmrss_mib": 626.08203125
+      },
+      "mem_before": {
+        "process_peak_mib": 3.8828125,
+        "vmhwm_mib": 3.8828125,
+        "vmrss_mib": 3.87890625
+      },
+      "nu0": 10,
+      "what": "block_r1cs"
+    },
+    {
+      "digest_ms": 70.253875,
+      "mem_after": {
+        "process_peak_mib": 834.5625,
+        "vmhwm_mib": 834.5625,
+        "vmrss_mib": 626.90625
+      },
+      "new_ms": 0.00703,
+      "nu": 10,
+      "what": "registry"
+    }
+  ],
+  "statement": {
+    "domain": "flock-blake3-chain-v1",
+    "h_end": "4c30cfc5f22a7a9488c20bd16ce02c01e45601ee4dd9a9bb87abf7a4fae0d98aa06587fac5ec70c1e684d0f3cd9916cd2c5a8f23e638a34b847d60c0259974c9",
+    "h_start": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "n": 1024
+  },
+  "stem": "proof",
+  "verifier_setup_ms": 1402.2945820000002
+}

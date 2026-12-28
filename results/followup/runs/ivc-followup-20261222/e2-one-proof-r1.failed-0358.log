@@ -1,0 +1,4 @@
+usage: one_proof.py [-h] [--binary BINARY] [--profile PROFILE] [--n N]
+                    [--provers PROVERS] [--verify-runs VERIFY_RUNS]
+                    [--ivc N=DIR] [--include DIR] [--out OUT]
+one_proof.py: error: --provers takes a comma-separated subset of cached, low-memory

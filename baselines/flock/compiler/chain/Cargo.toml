@@ -1,0 +1,31 @@
+[package]
+name = "flock-chain"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Iterated SHA-256 hash chain (or, with feature blake3-chain, the BLAKE3 compression chain of Flock's tower) proved with Flock's circuit (wiring) prover: benchmark driver"
+
+[dependencies]
+flock-prover = { path = "../../upstream/crates/flock-prover" }
+flock-core = { path = "../../upstream/crates/flock-core" }
+bincode = "1.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+rayon = "1.10"
+libc = "0.2"
+# Only for the BLAKE3 build (src/blake.rs): Flock's own compression (as in the tower) and the reference crate.
+flock-hash = { path = "../../upstream/crates/flock-hash", optional = true }
+blake3 = { version = "1.8", optional = true }
+
+[features]
+blake3-chain = ["dep:flock-hash", "dep:blake3"]
+
+# Mirrors Flock's own [profile.bench] (the profile behind its README numbers):
+# thin LTO across the flock crates, one codegen unit, line tables only.
+# Flock's .cargo/config.toml adds `-C target-cpu=native`; that flag is passed
+# per build through RUSTFLAGS (see ../../build.sh) so the generic build can omit it.
+[profile.release]
+lto = "thin"
+codegen-units = 1
+debug = "line-tables-only"

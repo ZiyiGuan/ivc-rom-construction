@@ -1,0 +1,19 @@
+/home/ubuntu/flock-final-pkg.tar.gz: OK
+sha n=4096 b0=1024 rep=1  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.14 Maximum resident set size (kbytes): 738560 last-release=identical verify=accepted
+sha n=16384 b0=4096 rep=1  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.39 Maximum resident set size (kbytes): 988284 last-release=identical verify=accepted
+sha n=65536 b0=4096 rep=1  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.39 Maximum resident set size (kbytes): 1356248 last-release=identical verify=accepted
+sha n=262144 b0=4096 rep=1  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.21 Maximum resident set size (kbytes): 2245740 last-release=identical verify=accepted
+blake3 n=16384 b0=4096 rep=1  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.66 Maximum resident set size (kbytes): 824996 last-release=identical verify=accepted
+blake3 n=65536 b0=4096 rep=1  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.29 Maximum resident set size (kbytes): 1004312 last-release=identical verify=accepted
+blake3 n=65536 b0=4096 rep=2  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.28 Maximum resident set size (kbytes): 995912 last-release=identical verify=accepted
+blake3 n=16384 b0=4096 rep=2  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.67 Maximum resident set size (kbytes): 824308 last-release=identical verify=accepted
+sha n=262144 b0=4096 rep=2  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.39 Maximum resident set size (kbytes): 2349248 last-release=identical verify=accepted
+sha n=65536 b0=4096 rep=2  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.38 Maximum resident set size (kbytes): 1340816 last-release=identical verify=accepted
+sha n=16384 b0=4096 rep=2  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.40 Maximum resident set size (kbytes): 987096 last-release=identical verify=accepted
+sha n=4096 b0=1024 rep=2  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.14 Maximum resident set size (kbytes): 737008 last-release=identical verify=accepted
+sha n=4096 b0=1024 rep=3  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.13 Maximum resident set size (kbytes): 737524 last-release=identical verify=accepted
+sha n=16384 b0=4096 rep=3  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.39 Maximum resident set size (kbytes): 987496 last-release=identical verify=accepted
+sha n=65536 b0=4096 rep=3  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.40 Maximum resident set size (kbytes): 1346116 last-release=identical verify=accepted
+sha n=262144 b0=4096 rep=3  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.43 Maximum resident set size (kbytes): 2407024 last-release=identical verify=accepted
+blake3 n=16384 b0=4096 rep=3  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.66 Maximum resident set size (kbytes): 825232 last-release=identical verify=accepted
+blake3 n=65536 b0=4096 rep=3  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.30 Maximum resident set size (kbytes): 1001548 last-release=identical verify=accepted

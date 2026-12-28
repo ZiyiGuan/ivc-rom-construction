@@ -1,0 +1,19 @@
+# native affine ladder of m24_fast.toml: log_n=17 initial_k=6 rates=[1, 5]
+log_n = 17
+initial_k = 6
+
+[[levels]]
+log_inv_rate = 1
+log_msg_cols = 11
+log_num_interleaved = 6
+eta = 0.02
+queries = 246
+grinding_bits = 16
+
+[[levels]]
+log_inv_rate = 5
+log_msg_cols = 7
+log_num_interleaved = 4
+eta = 0.02
+queries = 48
+grinding_bits = 16

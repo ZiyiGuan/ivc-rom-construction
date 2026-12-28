@@ -1,0 +1,19 @@
+SHA256 N=16384, B=100, 164 updates, (2539469, 10538) constraints, mode compress-every, setup 25.37s
+Compression keys 3.855s
+Released update 10 (1000 hashes): compressed 15552 bytes, fold 2.710s, compress 19.799s, encode 0.000s, write 0.000s
+Released update 20 (2000 hashes): compressed 15552 bytes, fold 2.757s, compress 19.471s, encode 0.000s, write 0.000s
+Released update 30 (3000 hashes): compressed 15552 bytes, fold 2.639s, compress 19.555s, encode 0.000s, write 0.000s
+Released update 40 (4000 hashes): compressed 15552 bytes, fold 2.773s, compress 19.765s, encode 0.000s, write 0.000s
+Released update 50 (5000 hashes): compressed 15552 bytes, fold 2.793s, compress 19.755s, encode 0.000s, write 0.000s
+Released update 60 (6000 hashes): compressed 15552 bytes, fold 2.637s, compress 20.224s, encode 0.000s, write 0.000s
+Released update 70 (7000 hashes): compressed 15552 bytes, fold 2.793s, compress 19.784s, encode 0.000s, write 0.000s
+Released update 80 (8000 hashes): compressed 15552 bytes, fold 2.778s, compress 19.392s, encode 0.000s, write 0.000s
+Released update 90 (9000 hashes): compressed 15552 bytes, fold 2.782s, compress 19.705s, encode 0.000s, write 0.000s
+Released update 100 (10000 hashes): compressed 15552 bytes, fold 2.573s, compress 19.330s, encode 0.000s, write 0.000s
+Released update 110 (11000 hashes): compressed 15552 bytes, fold 2.767s, compress 19.829s, encode 0.000s, write 0.000s
+Released update 120 (12000 hashes): compressed 15552 bytes, fold 2.772s, compress 19.763s, encode 0.000s, write 0.000s
+Released update 130 (13000 hashes): compressed 15552 bytes, fold 2.775s, compress 19.741s, encode 0.000s, write 0.000s
+Released update 140 (14000 hashes): compressed 15552 bytes, fold 2.777s, compress 19.805s, encode 0.000s, write 0.000s
+Released update 150 (15000 hashes): compressed 15552 bytes, fold 2.768s, compress 19.856s, encode 0.000s, write 0.000s
+Released update 160 (16000 hashes): compressed 15552 bytes, fold 2.572s, compress 19.846s, encode 0.000s, write 0.000s
+Released update 164 (16384 hashes): compressed 15552 bytes, fold 2.577s, compress 19.814s, encode 0.000s, write 0.000s

@@ -1,0 +1,12 @@
+SHA256 N=1024, B=100, 11 updates, (2539469, 10538) constraints, mode uncompressed-each, setup 25.36s
+Released update 1 (100 hashes): recursive 163456888 bytes, fold 0.604s, compress 0.000s, encode 0.137s, write 0.044s
+Released update 2 (200 hashes): recursive 163456888 bytes, fold 0.983s, compress 0.000s, encode 0.201s, write 0.043s
+Released update 3 (300 hashes): recursive 163456888 bytes, fold 1.556s, compress 0.000s, encode 0.197s, write 0.043s
+Released update 4 (400 hashes): recursive 163456888 bytes, fold 1.998s, compress 0.000s, encode 0.199s, write 0.043s
+Released update 5 (500 hashes): recursive 163456888 bytes, fold 2.277s, compress 0.000s, encode 0.197s, write 0.043s
+Released update 6 (600 hashes): recursive 163456888 bytes, fold 2.370s, compress 0.000s, encode 0.199s, write 0.043s
+Released update 7 (700 hashes): recursive 163456888 bytes, fold 2.366s, compress 0.000s, encode 0.198s, write 0.044s
+Released update 8 (800 hashes): recursive 163456888 bytes, fold 2.639s, compress 0.000s, encode 0.201s, write 0.044s
+Released update 9 (900 hashes): recursive 163456888 bytes, fold 2.448s, compress 0.000s, encode 0.199s, write 0.044s
+Released update 10 (1000 hashes): recursive 163456888 bytes, fold 2.734s, compress 0.000s, encode 0.202s, write 0.043s
+Released update 11 (1024 hashes): recursive 163456888 bytes, fold 2.677s, compress 0.000s, encode 0.199s, write 0.044s

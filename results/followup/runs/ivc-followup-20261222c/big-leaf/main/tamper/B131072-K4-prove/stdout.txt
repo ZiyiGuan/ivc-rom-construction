@@ -1,0 +1,78 @@
+  [envelope rows live/target] b3 11090/11264 | b3b 10601/10752 | swap 10488/10496 | spread 812/1024 | pow 1020/1024 | family 1024/1024 | el600 2299/2304 | el602 92/256 | el500 420/512 | el400 366/512 | el0 26/256 | el601 156/256 | el8 66/256 | el318 1686/1792 | el890 410/512 | el891 512/512 | el892 512/512 | el900 36/256 | el901 812/1024 | el902 11028/11264 | el903 6772/6912 | el904 1230/1280 | publics 1866/3382 | acc_chain 152/160 | acc_main 0/896 | pass 0/96 | app 10/10
+  [envelope rows live/target] b3 11090/11264 | b3b 10601/10752 | swap 10488/10496 | spread 812/1024 | pow 1020/1024 | family 1024/1024 | el600 2299/2304 | el602 92/256 | el500 420/512 | el400 366/512 | el0 26/256 | el601 156/256 | el8 66/256 | el318 1686/1792 | el890 410/512 | el891 512/512 | el892 512/512 | el900 36/256 | el901 812/1024 | el902 11028/11264 | el903 6772/6912 | el904 1230/1280 | publics 1866/3382 | acc_chain 152/160 | acc_main 0/896 | pass 0/96 | app 10/10
+  [envelope rows live/target] b3 11090/11264 | b3b 10601/10752 | swap 10488/10496 | spread 812/1024 | pow 1020/1024 | family 1024/1024 | el600 2299/2304 | el602 92/256 | el500 420/512 | el400 366/512 | el0 26/256 | el601 156/256 | el8 66/256 | el318 1686/1792 | el890 410/512 | el891 512/512 | el892 512/512 | el900 36/256 | el901 812/1024 | el902 11028/11264 | el903 6772/6912 | el904 1230/1280 | publics 1866/3382 | acc_chain 152/160 | acc_main 0/896 | pass 0/96 | app 10/10
+  [envelope rows live/target] b3 9959/9984 | b3b 7093/7168 | swap 6188/6400 | spread 504/512 | pow 1922/2048 | family 1024/1024 | el600 2845/3072 | el602 7830/7936 | el500 552/768 | el400 1028/1280 | el0 212/256 | el601 184/256 | el8 1520/1536 | el318 2994/3072 | el890 380/512 | el891 512/512 | el892 512/512 | el900 34/256 | el901 504/512 | el902 3044/3072 | el903 3732/3840 | el904 678/768 | publics 2429/3382 | acc_chain 152/160 | acc_main 852/896 | pass 0/96 | app 10/10
+
+THE 2->1 RECURSION NODE (two children + 45 folds, ONE proof)
+  children: dense_m 29 / mu 23, one circuit, distinct FS points
+  regions: 2x the complete deferred verifier (swap assembly, shared slots)
+         + the fold region; CONNECTED: all points, z_partial lows, sigma fully,
+         and the matrix/element EVAL VALUES to the children's bound advice —
+         lagrange lows DERIVED in-circuit from each child's z_skip wire
+  outer: BLAKE rows 17152 across [9984, 7168] | nu 14 | dense_m 29 | mu 23 (cell slots: 300 gate + 1 public)
+  PER PROOF (online): fold 191 + child tapes 10 + witgen/trace 7 + witness asm 0 + prove 516 = 725 ms | verify 15 ms (DEFERRED 5 ms) | proof 217.8 KiB
+  SETUP: circuit build (per SHAPE, cacheable) 562 ms | tape pins+locates (shape-stable) 59 ms
+
+  [envelope rows live/target] b3 10367/10496 | b3b 7093/7168 | swap 6188/6400 | spread 504/512 | pow 2008/2048 | family 1024/1024 | el600 2871/3072 | el602 8162/8192 | el500 552/768 | el400 1110/1280 | el0 212/256 | el601 184/256 | el8 1520/1536 | el318 3130/3328 | el890 380/512 | el891 512/512 | el892 512/512 | el900 34/256 | el901 504/512 | el902 3044/3072 | el903 3732/3840 | el904 678/768 | publics 2437/3382 | acc_chain 152/160 | acc_main 852/896 | pass 90/96 | app 10/10
+
+THE 2->1 RECURSION NODE (two children + 46 folds, ONE proof)
+  children: dense_m 29 / mu 23, one circuit, distinct FS points
+  regions: 2x the complete deferred verifier (swap assembly, shared slots)
+         + the fold region; CONNECTED: all points, z_partial lows, sigma fully,
+         and the matrix/element EVAL VALUES to the children's bound advice —
+         lagrange lows DERIVED in-circuit from each child's z_skip wire
+  outer: BLAKE rows 17664 across [10496, 7168] | nu 14 | dense_m 29 | mu 23 (cell slots: 300 gate + 1 public)
+  PER PROOF (online): fold 144 + child tapes 10 + witgen/trace 8 + witness asm 0 + prove 514 = 677 ms | verify 15 ms (DEFERRED 5 ms) | proof 217.8 KiB
+  SETUP: circuit build (per SHAPE, cacheable) 533 ms | tape pins+locates (shape-stable) 59 ms
+
+  [envelope rows live/target] b3 11090/11264 | b3b 10601/10752 | swap 10488/10496 | spread 812/1024 | pow 1020/1024 | family 1024/1024 | el600 2299/2304 | el602 92/256 | el500 420/512 | el400 366/512 | el0 26/256 | el601 156/256 | el8 66/256 | el318 1686/1792 | el890 410/512 | el891 512/512 | el892 512/512 | el900 36/256 | el901 812/1024 | el902 11028/11264 | el903 6772/6912 | el904 1230/1280 | publics 1866/3382 | acc_chain 152/160 | acc_main 0/896 | pass 0/96 | app 10/10
+  [envelope rows live/target] b3 11090/11264 | b3b 10601/10752 | swap 10488/10496 | spread 812/1024 | pow 1020/1024 | family 1024/1024 | el600 2299/2304 | el602 92/256 | el500 420/512 | el400 366/512 | el0 26/256 | el601 156/256 | el8 66/256 | el318 1686/1792 | el890 410/512 | el891 512/512 | el892 512/512 | el900 36/256 | el901 812/1024 | el902 11028/11264 | el903 6772/6912 | el904 1230/1280 | publics 1866/3382 | acc_chain 152/160 | acc_main 0/896 | pass 0/96 | app 10/10
+  [envelope rows live/target] b3 9959/9984 | b3b 7093/7168 | swap 6188/6400 | spread 504/512 | pow 1922/2048 | family 1024/1024 | el600 2845/3072 | el602 7830/7936 | el500 552/768 | el400 1028/1280 | el0 212/256 | el601 184/256 | el8 1520/1536 | el318 2994/3072 | el890 380/512 | el891 512/512 | el892 512/512 | el900 34/256 | el901 504/512 | el902 3044/3072 | el903 3732/3840 | el904 678/768 | publics 2429/3382 | acc_chain 152/160 | acc_main 852/896 | pass 0/96 | app 10/10
+
+THE 2->1 RECURSION NODE (two children + 45 folds, ONE proof)
+  children: dense_m 29 / mu 23, one circuit, distinct FS points
+  regions: 2x the complete deferred verifier (swap assembly, shared slots)
+         + the fold region; CONNECTED: all points, z_partial lows, sigma fully,
+         and the matrix/element EVAL VALUES to the children's bound advice —
+         lagrange lows DERIVED in-circuit from each child's z_skip wire
+  outer: BLAKE rows 17152 across [9984, 7168] | nu 14 | dense_m 29 | mu 23 (cell slots: 300 gate + 1 public)
+  PER PROOF (online): fold 116 + child tapes 0 + witgen/trace 7 + witness asm 0 + prove 525 = 649 ms | verify 0 ms (DEFERRED 0 ms) | proof 217.8 KiB
+  SETUP: circuit build (per SHAPE, cacheable) 201 ms | tape pins+locates (shape-stable) 58 ms
+
+{
+  "build": {
+    "avx2": true,
+    "avx512f": true,
+    "debug_assertions": false,
+    "env_RAYON_NUM_THREADS": "4",
+    "env_TOWER_LEAF_ZC": null,
+    "env_TOWER_OUTER_ZC": null,
+    "neon": false,
+    "os": "linux",
+    "rayon_threads": 4,
+    "target_arch": "x86_64",
+    "zerocheck": "rs"
+  },
+  "cmd": "prove",
+  "config": "Sha256Chain128",
+  "encode_s": 0.000386903,
+  "hashes_per_leaf": 131072,
+  "maxrss_bytes": 9504276480,
+  "maxrss_bytes_after_setup": 9163341824,
+  "n_leaves": 4,
+  "native_h_end": "775e3585c1481917b7c24b662063e42546e21acbb01473aaa925e6fbf8692cfc",
+  "online_prove_s": 11.923087627,
+  "root_bundle_bytes": 298031,
+  "root_discharge_s": 0.047449662,
+  "root_proof_kib": 217.8388671875,
+  "self_checks": "Skip",
+  "setup_s": 23.783705734,
+  "statement": {
+    "h_end": "775e3585c1481917b7c24b662063e42546e21acbb01473aaa925e6fbf8692cfc",
+    "h_start": "0000000000000000000000000000000000000000000000000000000000000000",
+    "n_hashes": 524288,
+    "tag_h_end": "69975b0437c35a137e681f6437ab195fb00cfbca1654f19207414e36dab91d55",
+    "tag_h_start": "69975b0437c35a137e681f6437ab195fb00cfbca1654f19207414e36dab91d55"
+  },
+  "vmhwm_bytes": 9504276480
+}

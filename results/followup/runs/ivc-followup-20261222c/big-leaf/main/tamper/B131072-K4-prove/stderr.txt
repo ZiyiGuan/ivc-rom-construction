@@ -1,0 +1,2 @@
+TOWER_PHASE_TIMES {"n_leaves":6,"blocks_per_leaf":131072,"self_checks":"Full","total_ms":22900.505,"walk_wait_ms":[100.249,0.004,0.005,0.004,0.005,0.004],"leaf_ms":[2859.995,2189.281,2350.575,2336.207,2358.733,2415.028],"fl_ms":[3007.160,1349.122,1321.108],"base_ms":1290.612,"spine_ms":[1265.478]}
+TOWER_PHASE_TIMES {"n_leaves":4,"blocks_per_leaf":131072,"self_checks":"Skip","total_ms":11915.503,"walk_wait_ms":[103.831,0.004,0.004,0.004],"leaf_ms":[2309.983,2335.831,2406.697,2322.884],"fl_ms":[811.851,794.315],"base_ms":793.314,"spine_ms":[]}

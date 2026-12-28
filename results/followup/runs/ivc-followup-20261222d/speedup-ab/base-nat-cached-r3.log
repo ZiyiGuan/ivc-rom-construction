@@ -1,0 +1,4 @@
+[1/1] n=16384 cached rep=1
+   done checks_ok=True prover_s 37.3713 maxrss 4741.7 MiB verify 28.51 ms 
+n=16384 cached     runs=1 prover_s median 37.37 maxrss median 4741.7 MiB verify median 28.51 ms
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/base-nat-cached-r3", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["cached"]}}}

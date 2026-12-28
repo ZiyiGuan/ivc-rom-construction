@@ -1,0 +1,386 @@
+[
+  {
+    "profile": "native-paired-bcgm-g20",
+    "n": 1024,
+    "prover": "cached",
+    "stripes": null,
+    "workers": 4,
+    "sha256_backend": "x86_64 SHA-NI",
+    "plan": {
+      "b": 4,
+      "bytes": 284655,
+      "l": 16384,
+      "n": 1024,
+      "switches": [
+        [
+          16,
+          8,
+          88
+        ],
+        [
+          16,
+          8,
+          88
+        ]
+      ],
+      "u": 176
+    },
+    "wall_s": 2.1985668430006626,
+    "setup_ms": 90.68455,
+    "native_ms": 0.056753,
+    "prove_ms": 2084.201191,
+    "prove_s_with_setup": 2.1749424939999997,
+    "self_verify_ms": 15.194223,
+    "polls": 512,
+    "delay": 512,
+    "certificate_bytes": 284655,
+    "proof_bytes": 284687,
+    "proof_sha256": "fc84453e7b74db9d676f46298746a9517f5630057bc0365063a99db966c50944",
+    "peak_heap_bytes": 812135381,
+    "prove_heap_bytes": 812135381,
+    "setup_heap_bytes": 38976846,
+    "peak_rss_bytes": 834170880,
+    "process_peak_rss_bytes": 834170880,
+    "prover_instructions": null,
+    "verify_ms": 14.968693,
+    "verify_ms_all": [
+      14.968693
+    ],
+    "verify_setup_ms": 95.21906,
+    "verify_wall_s": 0.16809466800077644,
+    "verify_peak_rss_bytes": 71491584,
+    "negative_checks": 11,
+    "ivc_schedule": {
+      "native-paired-bcgm-g20": {
+        "cap": null,
+        "cutoff": 256,
+        "final_certificates": [
+          [
+            0,
+            512
+          ],
+          [
+            512,
+            256
+          ]
+        ],
+        "final_replay": 256,
+        "longest_proved": 512,
+        "n": 1024,
+        "pending": [
+          {
+            "delay": 128,
+            "len": 512,
+            "polls": 0,
+            "start": 512
+          },
+          {
+            "delay": 512,
+            "len": 1024,
+            "polls": 0,
+            "start": 0
+          }
+        ],
+        "pending_hash_equivalents": 0.0,
+        "profile": "native-paired-bcgm-g20",
+        "proved_hashes": 1024,
+        "proved_jobs": 3,
+        "proved_over_n": 1.0,
+        "proved_spans": [
+          {
+            "count": 2,
+            "len": 256
+          },
+          {
+            "count": 1,
+            "len": 512
+          }
+        ]
+      },
+      "native-paired-bcgm-g20-cap4096": {
+        "cap": 4096,
+        "cutoff": 256,
+        "final_certificates": [
+          [
+            0,
+            512
+          ],
+          [
+            512,
+            256
+          ]
+        ],
+        "final_replay": 256,
+        "longest_proved": 512,
+        "n": 1024,
+        "pending": [
+          {
+            "delay": 128,
+            "len": 512,
+            "polls": 0,
+            "start": 512
+          },
+          {
+            "delay": 512,
+            "len": 1024,
+            "polls": 0,
+            "start": 0
+          }
+        ],
+        "pending_hash_equivalents": 0.0,
+        "profile": "native-paired-bcgm-g20-cap4096",
+        "proved_hashes": 1024,
+        "proved_jobs": 3,
+        "proved_over_n": 1.0,
+        "proved_spans": [
+          {
+            "count": 2,
+            "len": 256
+          },
+          {
+            "count": 1,
+            "len": 512
+          }
+        ]
+      },
+      "native-paired-bcgm-g20-cap8192": {
+        "cap": 8192,
+        "cutoff": 256,
+        "final_certificates": [
+          [
+            0,
+            512
+          ],
+          [
+            512,
+            256
+          ]
+        ],
+        "final_replay": 256,
+        "longest_proved": 512,
+        "n": 1024,
+        "pending": [
+          {
+            "delay": 128,
+            "len": 512,
+            "polls": 0,
+            "start": 512
+          },
+          {
+            "delay": 512,
+            "len": 1024,
+            "polls": 0,
+            "start": 0
+          }
+        ],
+        "pending_hash_equivalents": 0.0,
+        "profile": "native-paired-bcgm-g20-cap8192",
+        "proved_hashes": 1024,
+        "proved_jobs": 3,
+        "proved_over_n": 1.0,
+        "proved_spans": [
+          {
+            "count": 2,
+            "len": 256
+          },
+          {
+            "count": 1,
+            "len": 512
+          }
+        ]
+      }
+    }
+  },
+  {
+    "profile": "native-paired-bcgm-g20",
+    "n": 1024,
+    "prover": "low-memory",
+    "stripes": 4,
+    "workers": 4,
+    "sha256_backend": "x86_64 SHA-NI",
+    "plan": {
+      "b": 4,
+      "bytes": 284655,
+      "l": 16384,
+      "n": 1024,
+      "switches": [
+        [
+          16,
+          8,
+          88
+        ],
+        [
+          16,
+          8,
+          88
+        ]
+      ],
+      "u": 176
+    },
+    "wall_s": 3.6372840299991367,
+    "setup_ms": 90.93889700000001,
+    "native_ms": 0.053848,
+    "prove_ms": 3524.3102670000003,
+    "prove_s_with_setup": 3.6153030120000005,
+    "self_verify_ms": 15.01694,
+    "polls": 512,
+    "delay": 512,
+    "certificate_bytes": 284655,
+    "proof_bytes": 284687,
+    "proof_sha256": "fc84453e7b74db9d676f46298746a9517f5630057bc0365063a99db966c50944",
+    "peak_heap_bytes": 66950926,
+    "prove_heap_bytes": 50583653,
+    "setup_heap_bytes": 38976870,
+    "peak_rss_bytes": 71548928,
+    "process_peak_rss_bytes": 71548928,
+    "prover_instructions": null,
+    "verify_ms": 14.996974999999999,
+    "verify_ms_all": [
+      14.996974999999999
+    ],
+    "verify_setup_ms": 90.220428,
+    "verify_wall_s": 0.16250222499911615,
+    "verify_peak_rss_bytes": 71393280,
+    "negative_checks": 11,
+    "ivc_schedule": {
+      "native-paired-bcgm-g20": {
+        "cap": null,
+        "cutoff": 256,
+        "final_certificates": [
+          [
+            0,
+            512
+          ],
+          [
+            512,
+            256
+          ]
+        ],
+        "final_replay": 256,
+        "longest_proved": 512,
+        "n": 1024,
+        "pending": [
+          {
+            "delay": 128,
+            "len": 512,
+            "polls": 0,
+            "start": 512
+          },
+          {
+            "delay": 512,
+            "len": 1024,
+            "polls": 0,
+            "start": 0
+          }
+        ],
+        "pending_hash_equivalents": 0.0,
+        "profile": "native-paired-bcgm-g20",
+        "proved_hashes": 1024,
+        "proved_jobs": 3,
+        "proved_over_n": 1.0,
+        "proved_spans": [
+          {
+            "count": 2,
+            "len": 256
+          },
+          {
+            "count": 1,
+            "len": 512
+          }
+        ]
+      },
+      "native-paired-bcgm-g20-cap4096": {
+        "cap": 4096,
+        "cutoff": 256,
+        "final_certificates": [
+          [
+            0,
+            512
+          ],
+          [
+            512,
+            256
+          ]
+        ],
+        "final_replay": 256,
+        "longest_proved": 512,
+        "n": 1024,
+        "pending": [
+          {
+            "delay": 128,
+            "len": 512,
+            "polls": 0,
+            "start": 512
+          },
+          {
+            "delay": 512,
+            "len": 1024,
+            "polls": 0,
+            "start": 0
+          }
+        ],
+        "pending_hash_equivalents": 0.0,
+        "profile": "native-paired-bcgm-g20-cap4096",
+        "proved_hashes": 1024,
+        "proved_jobs": 3,
+        "proved_over_n": 1.0,
+        "proved_spans": [
+          {
+            "count": 2,
+            "len": 256
+          },
+          {
+            "count": 1,
+            "len": 512
+          }
+        ]
+      },
+      "native-paired-bcgm-g20-cap8192": {
+        "cap": 8192,
+        "cutoff": 256,
+        "final_certificates": [
+          [
+            0,
+            512
+          ],
+          [
+            512,
+            256
+          ]
+        ],
+        "final_replay": 256,
+        "longest_proved": 512,
+        "n": 1024,
+        "pending": [
+          {
+            "delay": 128,
+            "len": 512,
+            "polls": 0,
+            "start": 512
+          },
+          {
+            "delay": 512,
+            "len": 1024,
+            "polls": 0,
+            "start": 0
+          }
+        ],
+        "pending_hash_equivalents": 0.0,
+        "profile": "native-paired-bcgm-g20-cap8192",
+        "proved_hashes": 1024,
+        "proved_jobs": 3,
+        "proved_over_n": 1.0,
+        "proved_spans": [
+          {
+            "count": 2,
+            "len": 256
+          },
+          {
+            "count": 1,
+            "len": 512
+          }
+        ]
+      }
+    }
+  }
+]

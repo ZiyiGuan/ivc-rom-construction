@@ -1,0 +1,8 @@
+base r1 n=16384 cached     runs=1 prover_s median 59.24 maxrss median 4685.5 MiB verify median 32.23 ms
+huge r1 n=16384 cached     runs=1 prover_s median 56.39 maxrss median 4976.3 MiB verify median 32.11 ms
+huge r2 n=16384 cached     runs=1 prover_s median 56.55 maxrss median 4745.4 MiB verify median 32.26 ms
+base r2 n=16384 cached     runs=1 prover_s median 58.83 maxrss median 5035.6 MiB verify median 32.40 ms
+base r3 n=16384 cached     runs=1 prover_s median 96.60 maxrss median 4748.6 MiB verify median 32.15 ms
+huge r3 n=16384 cached     runs=1 prover_s median 49.02 maxrss median 4744.3 MiB verify median 31.98 ms
+base r1 n=16384 low-memory runs=1 prover_s median 82.71 maxrss median 132.3 MiB verify median 32.18 ms
+huge r1 n=16384 low-memory runs=1 prover_s median 81.93 maxrss median 139.8 MiB verify median 32.27 ms

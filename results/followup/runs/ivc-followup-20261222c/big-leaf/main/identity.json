@@ -1,0 +1,19 @@
+{
+ "stage1": {
+  "exit": 0,
+  "bundle_sha256": "cbac2630606db54c6a785a8b4fe2f24ae39f0210fd9ca94b68ae587f8a8d7067",
+  "bundle_bytes": 297999,
+  "h_end_matches_hashlib": true,
+  "binary_sha256": "cc4b8701f770680596bc2c85bb55d9fa67988875b0d73a6163424b9bc7d0ae09"
+ },
+ "big_leaf": {
+  "exit": 0,
+  "bundle_sha256": "cbac2630606db54c6a785a8b4fe2f24ae39f0210fd9ca94b68ae587f8a8d7067",
+  "bundle_bytes": 297999,
+  "h_end_matches_hashlib": true,
+  "binary_sha256": "158758f4a0e336b96114f5bd86753e7f25c0fd58235210435be9b93da452c78a"
+ },
+ "identical": true,
+ "leaves": 8,
+ "hashes_per_leaf": 512
+}

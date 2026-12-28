@@ -1,0 +1,150 @@
+{
+  "abandoned_pending": [
+    {
+      "deadline": 768,
+      "hashes": 51200,
+      "pub_end": 512,
+      "pub_start": 0
+    },
+    {
+      "deadline": 704,
+      "hashes": 12800,
+      "pub_end": 640,
+      "pub_start": 512
+    },
+    {
+      "deadline": 672,
+      "hashes": 6400,
+      "pub_end": 640,
+      "pub_start": 576
+    },
+    {
+      "deadline": 664,
+      "hashes": 1536,
+      "pub_end": 656,
+      "pub_start": 640
+    },
+    {
+      "deadline": 658,
+      "hashes": 336,
+      "pub_end": 656,
+      "pub_start": 652
+    },
+    {
+      "deadline": 660,
+      "hashes": 736,
+      "pub_end": 656,
+      "pub_start": 648
+    }
+  ],
+  "abandoned_running": {
+    "deadline": 657,
+    "pub_end": 656,
+    "pub_start": 654
+  },
+  "block_r1cs_ms": 1415.905212,
+  "build": {
+    "debug_assertions": false,
+    "domain": "flock-blake3-chain-v1",
+    "env_PCS_TRACE": null,
+    "env_RAYON_NUM_THREADS": "4",
+    "hash": "blake3",
+    "rayon_threads": 4,
+    "target_features": {
+      "avx2": true,
+      "avx512f": true,
+      "gfni": true,
+      "neon": false,
+      "pclmulqdq": true,
+      "sha": true,
+      "vpclmulqdq": true
+    }
+  },
+  "every": 100,
+  "h_final": "128cc171badbbe98955b230944f893fafbe016895d12a3b765464fc45bb85754b4b36f76aad448601853ea546063ce8535fe406652bb62e6676174a0cedcaaf1",
+  "intervals_done": 646,
+  "latency_max_ms": 408.000007,
+  "latency_median_ms": 22.436285,
+  "latency_p99_ms": 138.188595,
+  "max_hashes": 0,
+  "mem_end": {
+    "process_peak_mib": 1486.87890625,
+    "vmhwm_mib": 1486.87890625,
+    "vmrss_mib": 1115.98828125
+  },
+  "min_hashes": 0,
+  "mode": "incremental",
+  "n": 65536,
+  "opt": false,
+  "prefix": {
+    "between_releases_ms": {
+      "max": 410.55692700000003,
+      "median": 24.872494,
+      "n": 655,
+      "p95": 48.667158,
+      "p99": 139.707888
+    },
+    "cumulative_follower_bytes": 177896056,
+    "cumulative_prefix_bytes": 1424764856,
+    "final": {
+      "hashes": 65536,
+      "n_proofs": 8,
+      "prefix_bytes": 2590508,
+      "prefix_sha256": "dae77ea1ac89622d0b706f28e6766b58fdf78f00e228c585fb4b31c9ee6c8a37",
+      "proof_bytes": 2589584,
+      "publication": 656,
+      "replay_hashes": 136,
+      "state_bytes": 256
+    },
+    "max_prefix_bytes": 2898668,
+    "params": {
+      "every": 100,
+      "format_version": 1,
+      "h0": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "max_hashes": 0,
+      "min_hashes": 0,
+      "opt": false,
+      "param_id": "d38f86f74a3d4a16eef8ab8b0d8bb951892565783791c2af62bd694e51ba18a1",
+      "param_string": "flock-chain-prefix;version=1;domain=flock-blake3-chain-v1;flock=d5050a6baaccec3270c0609dd74c9f8d75dd5f24;pcs=ligerito-fast;statement=blake3-xof64-iterated-on-64-raw-bytes;schedule=dyadic-publications-ready-half-v1;every=100;min_hashes=0;max_hashes=0;opt=0;h0=00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "schedule": "dyadic-publications-ready-half-v1"
+    },
+    "proof_store_peak_bytes": 3240144,
+    "release_latency_ms": {
+      "max": 408.317963,
+      "median": 22.812962,
+      "n": 656,
+      "p95": 46.443937,
+      "p99": 138.38378600000001
+    },
+    "wait_ms": {
+      "max": 408.000007,
+      "median": 22.436285,
+      "n": 656,
+      "p95": 46.128305000000005,
+      "p99": 138.188595
+    },
+    "write": "all"
+  },
+  "process_ms_to_here": 20975.122707000002,
+  "publications": 656,
+  "publications_released_within_1ms": 10,
+  "released_last_ms": 20973.063632999998,
+  "setup_log": [
+    {
+      "build_block_r1cs_ms": 1124.878193,
+      "csc_lincheck_circuit_ms": 290.889469,
+      "mem_after": {
+        "process_peak_mib": 626.3046875,
+        "vmhwm_mib": 626.3046875,
+        "vmrss_mib": 626.3046875
+      },
+      "mem_before": {
+        "process_peak_mib": 3.66015625,
+        "vmhwm_mib": 3.65625,
+        "vmrss_mib": 3.53125
+      },
+      "nu0": 8,
+      "what": "block_r1cs"
+    }
+  ]
+}

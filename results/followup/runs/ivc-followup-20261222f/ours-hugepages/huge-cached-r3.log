@@ -1,0 +1,4 @@
+[1/1] n=16384 cached rep=1
+   done checks_ok=True prover_s 49.0167 maxrss 4744.3 MiB verify 31.98 ms 
+n=16384 cached     runs=1 prover_s median 49.02 maxrss median 4744.3 MiB verify median 31.98 ms
+{"out": "/home/ubuntu/results/ivc-followup-20261222f/ours-hugepages/huge-cached-r3", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["cached"]}}}

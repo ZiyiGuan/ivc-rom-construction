@@ -1,0 +1,8 @@
+{
+  "domain": "flock-sha256-chain-v1",
+  "h_end": "f60c1f44444e6f7de67d2d109503110672006d0aea7d68a424a0d4a30b178e24",
+  "h_start": "e38e4d032c9608222d38708dbe5b2682dc820b53aca7430ddb9a123774ed5b58",
+  "n": 200,
+  "opt": false,
+  "proof_file": "int-1052-1054.bin"
+}

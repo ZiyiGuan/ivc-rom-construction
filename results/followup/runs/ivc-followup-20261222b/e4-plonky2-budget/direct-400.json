@@ -1,0 +1,183 @@
+{
+  "batch": 400,
+  "chunks": [
+    {
+      "chunk": 0,
+      "digest": "d2115d6aa3621f323f2b6647f2873e4628e28dc84e0533740d8981e9e59a293e",
+      "from": 0,
+      "hashes": 400,
+      "inputs_ms": 0.011498999999999999,
+      "peak_rss_mib": 32495.734375,
+      "proof_bytes": 194712,
+      "prove_ms": 115433.748732,
+      "publication": 1,
+      "to": 400,
+      "total_ms": 118755.971905,
+      "verify_ms": 6.722724,
+      "witness_ms": 3322.205189
+    },
+    {
+      "chunk": 1,
+      "digest": "acab39d6de9a73bd06a469225d81a1c37e3b8a06e43339d1ec60c34914d14c33",
+      "from": 400,
+      "hashes": 400,
+      "inputs_ms": 0.013909,
+      "peak_rss_mib": 35106.61328125,
+      "proof_bytes": 194712,
+      "prove_ms": 113321.076124,
+      "publication": 2,
+      "to": 800,
+      "total_ms": 116627.127467,
+      "verify_ms": 6.722851,
+      "witness_ms": 3306.027662
+    }
+  ],
+  "chunks_done": 2,
+  "circuit": "direct",
+  "complete": true,
+  "config": "std",
+  "degree_bits": 20,
+  "final_digest": "acab39d6de9a73bd06a469225d81a1c37e3b8a06e43339d1ec60c34914d14c33",
+  "fri": {
+    "cap_height": 4,
+    "num_challenges": 2,
+    "num_query_rounds": 28,
+    "proof_of_work_bits": 16,
+    "rate_bits": 3,
+    "reduction_arity_bits": [
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  "gate_types": 13,
+  "gates_before_build": 560495,
+  "hashes_done": 800,
+  "k": 400,
+  "list_check": {
+    "chunks": 2,
+    "from_zero_to_digest": true
+  },
+  "load_after": {
+    "loadavg": "",
+    "proc_loadavg": "3.29 3.48 3.55 1/332 31054",
+    "swapusage": "",
+    "time": 1798010042
+  },
+  "load_before": {
+    "loadavg": "",
+    "proc_loadavg": "3.78 3.71 3.67 1/326 30921",
+    "swapusage": "",
+    "time": 1798009702
+  },
+  "n": 800,
+  "num_constants": 5,
+  "num_public_inputs": 17,
+  "padded_rows": 1048576,
+  "peak_rss_mib": 35106.61328125,
+  "plonky2": "1.1.0",
+  "publications": [
+    {
+      "chunk_sizes": [
+        400
+      ],
+      "chunks": 1,
+      "digest": "d2115d6aa3621f323f2b6647f2873e4628e28dc84e0533740d8981e9e59a293e",
+      "hashes": 400,
+      "prefix_proof_bytes": 194712,
+      "prove_ms": 118755.971905,
+      "publication": 1
+    },
+    {
+      "chunk_sizes": [
+        400
+      ],
+      "chunks": 1,
+      "digest": "acab39d6de9a73bd06a469225d81a1c37e3b8a06e43339d1ec60c34914d14c33",
+      "hashes": 800,
+      "prefix_proof_bytes": 389424,
+      "prove_ms": 116627.127467,
+      "publication": 2
+    }
+  ],
+  "rows_before_padding": 560753,
+  "rss_after_build_mib": 19361.37890625,
+  "setup": {
+    "build_ms": 104687.230224,
+    "total_ms": 104687.23475500001
+  },
+  "sha256_gadget": "JumpCrypto plonky2-crypto via WisdomRoot fork d57970bd3e1ec8b7821b71b7b4fb4f8f4773b4dd, patched (vendor/plonky2-crypto.patch)",
+  "summary": {
+    "chunk_ms": {
+      "count": 2,
+      "max": 118755.971905,
+      "mean": 117691.549686,
+      "median": 117691.549686,
+      "min": 116627.127467,
+      "p95": 118755.971905,
+      "p99": 118755.971905,
+      "total": 235383.099372
+    },
+    "inputs_ms": {
+      "count": 2,
+      "max": 0.013909,
+      "mean": 0.012704,
+      "median": 0.012704,
+      "min": 0.011498999999999999,
+      "p95": 0.013909,
+      "p99": 0.013909,
+      "total": 0.025408
+    },
+    "proof_bytes_all_chunks": 389424,
+    "proof_bytes_per_chunk_min_max": [
+      194712,
+      194712
+    ],
+    "prove_ms": {
+      "count": 2,
+      "max": 115433.748732,
+      "mean": 114377.412428,
+      "median": 114377.412428,
+      "min": 113321.076124,
+      "p95": 115433.748732,
+      "p99": 115433.748732,
+      "total": 228754.824856
+    },
+    "prove_total_ms_with_base": 235383.099372,
+    "publication_ms": {
+      "count": 2,
+      "max": 118755.971905,
+      "mean": 117691.549686,
+      "median": 117691.549686,
+      "min": 116627.127467,
+      "p95": 118755.971905,
+      "p99": 118755.971905,
+      "total": 235383.099372
+    },
+    "verify_ms": {
+      "count": 2,
+      "max": 6.722851,
+      "mean": 6.722787500000001,
+      "median": 6.722787500000001,
+      "min": 6.722724,
+      "p95": 6.722851,
+      "p99": 6.722851,
+      "total": 13.445575000000002
+    },
+    "witness_ms": {
+      "count": 2,
+      "max": 3322.205189,
+      "mean": 3314.1164255,
+      "median": 3314.1164255,
+      "min": 3306.027662,
+      "p95": 3322.205189,
+      "p99": 3322.205189,
+      "total": 6628.232851
+    }
+  },
+  "system": "plonky2_sha256_chunks",
+  "vk_bytes": 1777,
+  "vk_sha256": "97b5b487a1b94d2fd95936b28464c249e6bff2d5e5e556c476e18471012f960a",
+  "workers": 4
+}

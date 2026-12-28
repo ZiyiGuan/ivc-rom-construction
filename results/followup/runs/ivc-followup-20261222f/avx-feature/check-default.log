@@ -1,0 +1,13 @@
+[1/4] n=1024 cached rep=1
+   done checks_ok=True prover_s 3.1251 maxrss 434.7 MiB verify 32.25 ms 
+[2/4] n=1024 low-memory rep=1
+   done checks_ok=True prover_s 4.6283 maxrss 68.2 MiB verify 32.22 ms 
+[3/4] n=1284 cached rep=1
+   done checks_ok=True prover_s 13.0815 maxrss 842.6 MiB verify 63.63 ms 
+[4/4] n=1284 low-memory rep=1
+   done checks_ok=True prover_s 20.7944 maxrss 74.2 MiB verify 63.8 ms 
+n=1024 cached     runs=1 prover_s median 3.13 maxrss median 434.7 MiB verify median 32.25 ms
+n=1024 low-memory runs=1 prover_s median 4.63 maxrss median 68.2 MiB verify median 32.22 ms
+n=1284 cached     runs=1 prover_s median 13.08 maxrss median 842.6 MiB verify median 63.63 ms
+n=1284 low-memory runs=1 prover_s median 20.79 maxrss median 74.2 MiB verify median 63.80 ms
+{"out": "/home/ubuntu/results/ivc-followup-20261222f/avx-feature/check-default", "runs": 4, "all_ok": true, "same_bytes": {"1024": {"runs": 2, "distinct": 1, "ok": true, "provers": ["cached", "low-memory"]}, "1284": {"runs": 2, "distinct": 1, "ok": true, "provers": ["cached", "low-memory"]}}}

@@ -1,0 +1,10 @@
+cached     base-gen prover_s median  39.51 [39.36, 39.51, 39.66]  base-gen/this 1.00  rss  4842 MiB  sys  13.0 s  minor faults  9026183  Ginstr:u   1622  Gcycles:u   506  runs 3  checks True
+cached     new-gen  prover_s median  17.19 [17.13, 17.25, 17.19]  base-gen/this 2.30  rss  4306 MiB  sys   6.4 s  minor faults  4442104  Ginstr:u    385  Gcycles:u   209  runs 3  checks True
+cached     base-nat prover_s median  37.29 [37.24, 37.29, 37.37]  base-gen/this 1.06  rss  4742 MiB  sys  12.9 s  minor faults  9015221  Ginstr:u   1285  Gcycles:u   473  runs 3  checks True
+cached     new-nat  prover_s median  17.17 [17.19, 17.16, 17.17]  base-gen/this 2.30  rss  4277 MiB  sys   6.4 s  minor faults  4457055  Ginstr:u    342  Gcycles:u   210  runs 3  checks True
+low-memory base-gen prover_s median  70.73 [70.73, 70.91, 70.61]  base-gen/this 1.00  rss   141 MiB  sys   4.5 s  minor faults    80649  Ginstr:u   3209  Gcycles:u   940  runs 3  checks True
+low-memory new-gen  prover_s median  39.95 [39.89, 40.19, 39.95]  base-gen/this 1.77  rss   140 MiB  sys   4.6 s  minor faults    72565  Ginstr:u   1073  Gcycles:u   468  runs 3  checks True
+low-memory base-nat prover_s median  70.33 [70.75, 70.01, 70.33]  base-gen/this 1.01  rss   141 MiB  sys   4.4 s  minor faults    80633  Ginstr:u   3271  Gcycles:u   943  runs 3  checks True
+low-memory new-nat  prover_s median  39.34 [39.57, 39.34, 39.08]  base-gen/this 1.80  rss   140 MiB  sys   4.5 s  minor faults    72823  Ginstr:u    961  Gcycles:u   463  runs 3  checks True
+distinct outputs over all runs: 1 (must be 1)
+ALL_OK

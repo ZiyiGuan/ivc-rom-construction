@@ -1,0 +1,8 @@
+[final] proved (0, 4096] hashes=409600 8483.2 ms bytes=556032
+[final] proved (4096, 8192] hashes=409600 7643.8 ms bytes=556032
+[final] proved (8192, 9216] hashes=102400 1872.5 ms bytes=499760
+[final] proved (9216, 9728] hashes=51200 982.5 ms bytes=479504
+[final] proved (9728, 9984] hashes=25600 534.5 ms bytes=443984
+[final] proved (9984, 10240] hashes=25600 456.3 ms bytes=443984
+[final] proved (10240, 10368] hashes=12800 329.8 ms bytes=368736
+[final] proved (10368, 10432] hashes=6400 235.4 ms bytes=328664

@@ -1,0 +1,222 @@
+   Compiling autocfg v1.5.2
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling zerocopy v0.8.66
+   Compiling crossbeam-utils v0.8.23
+   Compiling rand_core v0.6.4
+   Compiling crossbeam-epoch v0.9.21
+   Compiling crossbeam-deque v0.8.8
+   Compiling cfg-if v1.0.5
+   Compiling cpufeatures v0.3.2
+   Compiling rayon-core v1.13.0
+   Compiling allocator-api2 v0.2.22
+   Compiling zeroize v1.9.2
+   Compiling once_cell v1.21.4
+   Compiling either v1.19.0
+   Compiling generic-array v0.14.7
+   Compiling ahash v0.8.17
+   Compiling num-traits v0.2.19
+   Compiling hashbrown v0.17.2
+   Compiling syn v2.0.119
+   Compiling syn v3.0.10
+   Compiling hybrid-array v0.4.16
+   Compiling num-integer v0.1.47
+   Compiling num-bigint v0.4.8
+   Compiling block-buffer v0.12.2
+   Compiling crypto-common v0.2.2
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling rayon v1.12.0
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.3
+   Compiling enum-ordinalize-derive v4.4.2
+   Compiling enum-ordinalize v4.4.2
+   Compiling ark-serialize-derive v0.6.0
+   Compiling educe v0.6.0
+   Compiling ark-ff-macros v0.6.0
+   Compiling ark-ff-asm v0.6.0
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_chacha v0.3.1
+   Compiling rand v0.8.8
+   Compiling ark-std v0.6.0
+   Compiling ark-serialize v0.6.0
+   Compiling ark-ff v0.6.0
+   Compiling ark-poly v0.6.0
+   Compiling ivc17 v0.1.0 (/home/ubuntu/speedup/new/prover)
+    Finished `release` profile [optimized] target(s) in 1m 33s
+     Running unittests src/lib.rs (/home/ubuntu/speedup/target-test/release/deps/ivc17-5d103101ebcff9c0)
+
+running 105 tests
+test cut::nibbles::nibble_prover_rejects_a_wide_live_value - should panic ... ok
+test batch::tests::finite_differences_and_endpoints ... ok
+test batch::tests::delayed_cover_and_wire_size ... ok
+test auth::tests::frames_bind_identifier_and_draw_count ... ok
+test batch::tests::reject_noncanonical_and_reordered ... ok
+test auth::tests::strict_decoding ... ok
+test cut::shared_tests::version6_headers_and_raw_identifiers ... ok
+test cut::nibbles::installed_header_binds_the_alphabet ... ok
+test cut::shared_tests::zero_branch_residuals_are_checked_per_certificate ... ok
+test batch::tests::joint_aggregate_and_independent_zero_checks ... ok
+test cut::shared_tests::opening_of_another_cover_of_the_same_shape ... ok
+test cut::tests::binding_and_framing ... ok
+test cut::tests::chunked_replay_checks_the_endpoint - should panic ... ok
+test cut::shared_tests::front_under_another_plan_header ... ok
+test batch::tests::line_degrees_on_arbitrary_inputs ... ok
+test cut::tests::grouped_replay_checks_the_endpoint - should panic ... ok
+test cut::shared_tests::wrong_transition_in_a_shared_test ... ok
+test cut::tests::inconsistent_lift_breaks_the_prover_sumcheck - should panic ... ok
+test cut::tests::endpoint_rejects_one_wrong_transition_with_consistent_anchor ... ok
+test cut::tests::kept_layer_input_gives_identical_proofs ... ok
+test cut::tests::one_bad_auxiliary_cell_with_correct_public_endpoints ... ok
+test cut::tests::replay_checks_the_endpoint - should panic ... ok
+test cut::tests::replay_rejects_bad_stripes - should panic ... ok
+test cut::tests::replay_rejects_selective_mode - should panic ... ok
+test auth::cache::tests::cached_cosets_match_streamed_openings ... ok
+test cut::shared_tests::twice_opened_tree ... ok
+test cut::tests::sync_replay_checks_the_checkpoints - should panic ... ok
+test cut::tests::sync_replay_checks_the_endpoint - should panic ... ok
+test cut::nibbles::nibble_endpoints_prove_verify_and_encode ... ok
+test cut::tests::mixed_rows_and_openings ... ok
+test field::tests::arithmetic ... ok
+test field::tests::field_axioms ... ok
+test field::tests::multilinear_weights_match_arkworks ... ok
+test cut::tests::replay_width_one_and_zero_input ... ok
+test field::tests::tower_basis_and_roots ... ok
+test fast::tests::transpose_and_forward ... ok
+test cut::nibbles::nibble_grinding_endpoints ... ok
+test gl::tests::ext_basis_and_dot_match_field ... ok
+test gl::tests::base_and_ext_match_arkworks ... ok
+test gl::tests::cubic_and_quartic_match_schoolbook ... ok
+test grind::tests::kinds_use_distinct_queries ... ok
+test grind::tests::midstate_matches_the_binding ... ok
+test gl::tests::long_accumulations_at_the_top_of_the_range ... ok
+test grind::tests::cap_is_an_explicit_error ... ok
+test grind::tests::wrong_nonce_and_too_few_bits_are_rejected ... ok
+test grind::tests::prove_then_check ... ok
+test cut::tests::cached_endpoint_parity_and_framing ... ok
+test local::fast::tests::top_input_matches_arkworks ... ok
+test local::grouped::tests::grid_messages_match_direct_sums ... ok
+test auth::tests::native_reference ... ok
+test local::grouped::tests::schedules_cover_every_round ... ok
+test local::table::tests::benchmark_4096x1024 ... ignored, Four-thread native wire benchmark with a large reference table
+test cut::tests::grouped_replay_matches_stored_proof ... ok
+test batch::tests::batch_and_resume_every_prefix ... ok
+test machine::cut_starts_tests::early_exit_keeps_the_retained_trace ... ok
+test local::grouped::tests::packed_kernels_match_scalar ... ok
+test machine::kept_tests::kept_input_equals_restored_input ... ok
+test machine::packed_trace_tests::signed_cell_round_trip ... ok
+test cut::tests::chunked_replay_matches_sequential_replay ... ok
+test grind::tests::smallest_nonce_and_determinism ... ok
+test ntt::tests::coset_rows_match_arkworks ... ok
+test ntt::tests::stage_twiddles ... ok
+test open::deadlines::tests::valid_authentication_does_not_replace_the_mixed_evaluation_check ... ok
+test field::tests::reference_vectors ... ok
+test cut::tests::grinding_endpoint_proofs ... ok
+test open::shared::tests::claim_digests ... ok
+test open::shared::tests::interleaved_layouts ... ok
+test cut::tests::sync_replay_matches_stored_proof ... ok
+test open::shared::tests::regions_cover_the_opening ... ok
+test open::shared::tests::recomputed_leaves_match_the_cache ... ok
+test local::table::tests::parity_and_fallback ... ok
+test open::shared::tests::transcript_variants_layouts_and_identifiers ... ok
+test open::tests::mixed_contraction ... ok
+test open::shared::tests::shared_openings_match_dense_claims ... ok
+test local::fast::tests::fast_wire_matches_arkworks ... ok
+test sections::tests::changing_widths_and_constant_rows ... ok
+test sections::tests::quadratic_sections_and_padding ... ok
+test simd::tests::arithmetic_matches_gl ... ok
+test simd::tests::base_grids_match_gl ... ok
+test simd::tests::block_sums_match_gl ... ok
+test simd::tests::gather_and_spread ... ok
+test simd::tests::grids_match_gl ... ok
+test record::tests::both_residuals_on_arbitrary_statements ... ok
+test simd::tests::longest_layer_rows_match_gl ... ok
+test simd::tests::moments_match_gl ... ok
+test simd::tests::instructions_match_the_model ... ok
+test simd::tests::scaled_sums_and_loads_match_gl ... ok
+test stretch::tests::identity_and_separate_roles ... ok
+test simd::tests::rounds_and_folds_match_gl ... ok
+test stretch::tests::reject_invalid_parameters ... ok
+test stretch::tests::matches_explicit_empty_bindings ... ok
+test open::word_parity::opening_helpers_match_arkworks ... ok
+test open::fft_parity::raw_and_switch_trees_match_arkworks ... ok
+test cut::tests::replayed_endpoint_has_identical_proof_at_every_stripe_size ... ok
+test local::wide::tests::parity_under_small_pair_limits ... ok
+test auth::tests::cosets_and_carries ... ok
+test cut::shared_tests::replayed_fronts_and_shared_tests_match_the_cached_prover ... ok
+test local::fast::tests::packed_passes_match_scalar ... ok
+test open::joint::tests::shared_opening ... ok
+test open::tests::contraction_and_recovery ... ok
+test ntt::tests::packed_cosets_match_scalar ... ok
+test cut::shared_tests::shared_tests_accept_honest_covers_and_reject_tampering ... ok
+test machine::tests::wrong_transition_with_consistent_authentication ... ok
+test machine::packed_trace_tests::deep_packed_trace_matches_dense ... ok
+test auth::tests::full_digest_trees ... ok
+
+test result: ok. 104 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 8.00s
+
+     Running unittests src/main.rs (/home/ubuntu/speedup/target-test/release/deps/ivc17-7941c906904ce239)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/chain.rs (/home/ubuntu/speedup/target-test/release/deps/chain-40bbb98155fd80ae)
+
+running 2 tests
+test zero_terminal_and_heterogeneous_width ... ok
+test every_update ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.66s
+
+     Running tests/deadlines.rs (/home/ubuntu/speedup/target-test/release/deps/deadlines-395c67e6624430de)
+
+running 2 tests
+test adaptive_messages_and_one_shared_inner_product ... ok
+test latest_message_cannot_change_earlier_challenges ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/golden.rs (/home/ubuntu/speedup/target-test/release/deps/golden-56f7bea52f92d34b)
+
+running 1 test
+test existing_formats_are_unchanged ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/joint.rs (/home/ubuntu/speedup/target-test/release/deps/joint-bc5e8150c60f94ac)
+
+running 1 test
+test joint_prefixes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.51s
+
+     Running tests/meter.rs (/home/ubuntu/speedup/target-test/release/deps/meter-de0c1584e331e4be)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/parity.rs (/home/ubuntu/speedup/target-test/release/deps/parity-abf629ecfff82253)
+
+running 1 test
+test native_parity ... ignored, requires standalone reference.cpp executable named by IVC17_REFERENCE
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/unified.rs (/home/ubuntu/speedup/target-test/release/deps/unified-35dc9a121ea9f931)
+
+running 1 test
+test direct_and_full_rank_reduction_share_one_verifier ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+
+   Doc-tests ivc17
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

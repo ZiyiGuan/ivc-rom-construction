@@ -1,0 +1,35 @@
+# native affine ladder of m29_slim.toml: log_n=22 initial_k=5 rates=[2, 4, 6, 8]
+log_n = 22
+initial_k = 5
+
+[[levels]]
+log_inv_rate = 2
+log_msg_cols = 17
+log_num_interleaved = 5
+eta = 0.02
+queries = 119
+grinding_bits = 16
+
+[[levels]]
+log_inv_rate = 4
+log_msg_cols = 13
+log_num_interleaved = 4
+eta = 0.02
+queries = 60
+grinding_bits = 16
+
+[[levels]]
+log_inv_rate = 6
+log_msg_cols = 9
+log_num_interleaved = 4
+eta = 0.02
+queries = 41
+grinding_bits = 16
+
+[[levels]]
+log_inv_rate = 8
+log_msg_cols = 5
+log_num_interleaved = 4
+eta = 0.02
+queries = 32
+grinding_bits = 16

@@ -1,0 +1,29 @@
+[package]
+name = "ivc17-hashchain"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+# The benchmark originally shared a Cargo project with other experiments.
+# Keep their two extra direct dependencies so that Cargo resolves identical
+# features on the transitive crates used by Nova, including rand and hashbrown.
+ark-ff = "=0.6.0"
+ark-poly = "=0.6.0"
+nova-snark = "=0.76.0"
+ff = "0.13"
+sha2 = "=0.10.9"
+sha3 = "0.10"
+keccak = "=0.1.6"
+serde_json = "1"
+bincode = { version = "2", features = ["serde"] }
+flate2 = "1"
+rayon = "1.12"
+
+[profile.release]
+codegen-units = 1
+
+[features]
+# BN254/Grumpkin with HyperKZG or Mercury compression in nova_sha256. The test-utils feature
+# (no new dependencies) lets nova-snark sample a random tau for the SRS; that is not secure.
+kzg = ["nova-snark/test-utils"]

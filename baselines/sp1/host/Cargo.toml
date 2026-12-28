@@ -1,0 +1,32 @@
+[package]
+name = "sp1-hashchain"
+version = "0.1.0"
+edition = "2021"
+publish = false
+default-run = "sp1_chain"
+
+[[bin]]
+name = "sp1_chain"
+path = "src/main.rs"
+
+[dependencies]
+# SP1 6.10.0, the latest stable release on 2026-12-19; default features only (CPU prover, no
+# network, no CUDA, no native gnark).
+sp1-sdk = { version = "=6.10.0" }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+sha2 = "0.10.9"
+serde_json = "1"
+bincode = "1.3"
+hex = "0.4"
+anyhow = "1"
+serde = "1"
+rayon = "1"
+# Mode once: a tracing layer times SP1's own spans (both crates are already in SP1's tree).
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["registry"] }
+
+[build-dependencies]
+sp1-build = { version = "=6.10.0" }
+
+[profile.release]
+debug = 1

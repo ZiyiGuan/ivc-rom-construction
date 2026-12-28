@@ -1,0 +1,15 @@
+# Guest workspace (RISC-V, built by sp1-build with the `succinct` toolchain from host/build.rs).
+# Separate from the host workspace so that the SP1 sha2 patch applies to the guests only
+# (SP1 docs, "Patched Crates": separate workspaces have separate patches and lock files).
+[workspace]
+members = ["every", "step", "agg"]
+resolver = "2"
+
+[workspace.dependencies]
+sp1-zkvm = { version = "=6.10.0" }
+# The patch below replaces this crates.io release by SP1's precompile-backed fork.
+sha2 = { version = "=0.10.9", default-features = false }
+
+[patch.crates-io]
+# SP1 6.10.0 patch table (docs.succinct.xyz/docs/sp1/optimizing-programs/precompiles).
+sha2 = { git = "https://github.com/sp1-patches/RustCrypto-hashes", package = "sha2", tag = "patch-sha2-0.10.9-sp1-6.10.0" }

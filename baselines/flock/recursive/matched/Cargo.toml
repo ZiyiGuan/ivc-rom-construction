@@ -1,0 +1,24 @@
+[package]
+name = "flock-tower-matched"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Flock's recursion tower versus the same BLAKE3 leaves proved independently and verified as a list"
+
+[dependencies]
+flock-prover = { path = "../../upstream/crates/flock-prover" }
+flock-core = { path = "../../upstream/crates/flock-core" }
+flock-hash = { path = "../../upstream/crates/flock-hash" }
+bincode = "1.3"
+blake3 = "1.5"
+libc = "0.2"
+rayon = "1.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# No [profile.release] override on purpose. The upstream tower example is run
+# with `cargo run --release --example tower`, i.e. the upstream workspace's
+# default release profile (no LTO, 16 codegen units). This crate uses the same
+# profile so that its tower runs and its independent leaves are compiled the
+# same way as the example. `-C target-cpu=native` comes from RUSTFLAGS
+# (see ../run.py), as in ../../build.sh.

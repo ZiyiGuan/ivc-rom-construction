@@ -1,0 +1,171 @@
+{
+  "blocks_per_leaf": 1024,
+  "build": {
+    "debug_assertions": false,
+    "env_RAYON_NUM_THREADS": "4",
+    "env_TOWER_LEAF_ZC": null,
+    "env_TOWER_OUTER_ZC": null,
+    "leaf_zerocheck": "rs",
+    "neon": false,
+    "os": "linux",
+    "rayon_threads": 4,
+    "target_arch": "x86_64"
+  },
+  "bytes": 2233080,
+  "cmd": "leaves-verify",
+  "leaf": {
+    "blocks_per_leaf": 1024,
+    "circuit_digest": "f7a065447042245cccc573887e714d1a9f754583a7d0f120c9753e51d6037fa3",
+    "dense_m": 24,
+    "log_batch_size": 6,
+    "nu": 10,
+    "num_lanes": 46,
+    "pcs_prover_config_ok": true,
+    "profile": "fast-affine",
+    "registry_digest": "c2a387fffa3d06ccf25e341c2faa4e5d9b62015fc3f74a8364206ff08abb24a3",
+    "setup_ms": {
+      "block_r1cs_ms": 0.448477,
+      "csc_lincheck_ms": 283.157126,
+      "shape_ms": 1104.3473640000002
+    },
+    "zerocheck": "rs"
+  },
+  "maxrss_bytes": 702169088,
+  "maxrss_bytes_after_setup": 702169088,
+  "read_s": 0.000751269,
+  "runs": [
+    {
+      "detail": {
+        "bytes": 2233080,
+        "n_leaves": 8,
+        "parse_ms": 0.42678,
+        "per_leaf_verify_ms": [
+          28.532802,
+          10.163134000000001,
+          10.106923,
+          10.203557,
+          9.880936,
+          10.099329000000001,
+          10.136587,
+          10.292605
+        ],
+        "statement": {
+          "h_end": "d05f2ab92db33ef5f1af613927ee6603086febc03779fba3ea49ab67b7ff47ada0dfa6611fd0c678cbf877fab9b5f25eebd5e52e77eec8655eadc9ee4a94ff3d",
+          "h_start": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "n_blocks": 8192
+        },
+        "total_ms": 99.846088
+      },
+      "verify_s": 0.099896131
+    },
+    {
+      "detail": {
+        "bytes": 2233080,
+        "n_leaves": 8,
+        "parse_ms": 0.397825,
+        "per_leaf_verify_ms": [
+          9.975012,
+          10.039399,
+          9.966895,
+          9.975836,
+          10.680962000000001,
+          9.839671,
+          10.029595,
+          10.462348
+        ],
+        "statement": {
+          "h_end": "d05f2ab92db33ef5f1af613927ee6603086febc03779fba3ea49ab67b7ff47ada0dfa6611fd0c678cbf877fab9b5f25eebd5e52e77eec8655eadc9ee4a94ff3d",
+          "h_start": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "n_blocks": 8192
+        },
+        "total_ms": 81.370002
+      },
+      "verify_s": 0.08141907
+    },
+    {
+      "detail": {
+        "bytes": 2233080,
+        "n_leaves": 8,
+        "parse_ms": 0.378393,
+        "per_leaf_verify_ms": [
+          10.350285000000001,
+          10.959124000000001,
+          10.75048,
+          10.199975,
+          9.920365,
+          10.158835,
+          9.883538000000001,
+          10.180242000000002
+        ],
+        "statement": {
+          "h_end": "d05f2ab92db33ef5f1af613927ee6603086febc03779fba3ea49ab67b7ff47ada0dfa6611fd0c678cbf877fab9b5f25eebd5e52e77eec8655eadc9ee4a94ff3d",
+          "h_start": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "n_blocks": 8192
+        },
+        "total_ms": 82.78381399999999
+      },
+      "verify_s": 0.082833603
+    },
+    {
+      "detail": {
+        "bytes": 2233080,
+        "n_leaves": 8,
+        "parse_ms": 0.38885,
+        "per_leaf_verify_ms": [
+          10.308832,
+          10.209112,
+          10.148825,
+          10.024483,
+          10.064362000000001,
+          9.945584,
+          10.160752,
+          10.163333999999999
+        ],
+        "statement": {
+          "h_end": "d05f2ab92db33ef5f1af613927ee6603086febc03779fba3ea49ab67b7ff47ada0dfa6611fd0c678cbf877fab9b5f25eebd5e52e77eec8655eadc9ee4a94ff3d",
+          "h_start": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "n_blocks": 8192
+        },
+        "total_ms": 81.416473
+      },
+      "verify_s": 0.081465392
+    },
+    {
+      "detail": {
+        "bytes": 2233080,
+        "n_leaves": 8,
+        "parse_ms": 0.388683,
+        "per_leaf_verify_ms": [
+          9.886201000000002,
+          9.883738,
+          10.46801,
+          10.962693000000002,
+          9.942456,
+          9.915416,
+          10.541808999999999,
+          9.842458
+        ],
+        "statement": {
+          "h_end": "d05f2ab92db33ef5f1af613927ee6603086febc03779fba3ea49ab67b7ff47ada0dfa6611fd0c678cbf877fab9b5f25eebd5e52e77eec8655eadc9ee4a94ff3d",
+          "h_start": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "n_blocks": 8192
+        },
+        "total_ms": 81.83382
+      },
+      "verify_s": 0.081882961
+    }
+  ],
+  "setup_s": 1.387956698,
+  "statement": {
+    "h_end": "d05f2ab92db33ef5f1af613927ee6603086febc03779fba3ea49ab67b7ff47ada0dfa6611fd0c678cbf877fab9b5f25eebd5e52e77eec8655eadc9ee4a94ff3d",
+    "h_start": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "n_blocks": 8192
+  },
+  "verify_s": [
+    0.099896131,
+    0.08141907,
+    0.082833603,
+    0.081465392,
+    0.081882961
+  ]
+}

@@ -1,0 +1,25 @@
+[package]
+name = "flock-sha-tower"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Flock's recursion tower over the SHA-256 chain, through patches/sha256-tower.patch"
+
+# The paths below name an UNPATCHED checkout and do not build as they stand:
+# this crate needs the API that ../patches/sha256-tower.patch adds
+# (`TowerConfig::Sha256Chain128`, `sha256_tower_state`, ...). ../run_sha_tower.py
+# exports the pinned revision with `git archive`, applies the patch, copies this
+# crate next to the export and points these paths at it.
+[dependencies]
+flock-prover = { path = "../../upstream/crates/flock-prover" }
+flock-core = { path = "../../upstream/crates/flock-core" }
+flock-hash = { path = "../../upstream/crates/flock-hash" }
+bincode = "1.3"
+blake3 = "1.5"
+libc = "0.2"
+rayon = "1.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# No [profile.release] override, as in ../matched: the upstream workspace's
+# default release profile. `-C target-cpu=native` comes from RUSTFLAGS.

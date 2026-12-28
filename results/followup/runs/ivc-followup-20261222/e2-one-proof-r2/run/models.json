@@ -1,0 +1,72 @@
+[
+  {
+    "profile": "native-paired-bcgm-g20-cap4096",
+    "n": 16384,
+    "prover": "cached",
+    "spans": {
+      "4096": 3
+    },
+    "proved_hashes": 12288,
+    "model_prove_ms": 33316.602606,
+    "one_proof_ms": 26348.955837999998,
+    "model_over_one_proof": 1.2644373010770842
+  },
+  {
+    "profile": "native-paired-bcgm-g20-cap4096",
+    "n": 65536,
+    "prover": "cached",
+    "spans": {
+      "4096": 15
+    },
+    "proved_hashes": 61440,
+    "model_prove_ms": 166583.01302999997,
+    "one_proof_ms": 134661.79832200002,
+    "model_over_one_proof": 1.2370472925934846
+  },
+  {
+    "profile": "native-paired-bcgm-g20-cap4096",
+    "n": 262144,
+    "prover": "cached",
+    "spans": {
+      "4096": 63
+    },
+    "proved_hashes": 258048,
+    "model_prove_ms": 699648.6547259999,
+    "one_proof_ms": null
+  },
+  {
+    "profile": "native-paired-bcgm-g20-cap4096",
+    "n": 16384,
+    "prover": "low-memory",
+    "spans": {
+      "4096": 3
+    },
+    "proved_hashes": 12288,
+    "model_prove_ms": 61257.22582200001,
+    "one_proof_ms": 41567.004275,
+    "model_over_one_proof": 1.473698354991689
+  },
+  {
+    "profile": "native-paired-bcgm-g20-cap4096",
+    "n": 65536,
+    "prover": "low-memory",
+    "spans": {
+      "4096": 15
+    },
+    "proved_hashes": 61440,
+    "model_prove_ms": 306286.12911000004,
+    "one_proof_ms": 181487.315887,
+    "model_over_one_proof": 1.6876448230723953
+  },
+  {
+    "profile": "native-paired-bcgm-g20-cap4096",
+    "n": 262144,
+    "prover": "low-memory",
+    "spans": {
+      "4096": 63
+    },
+    "proved_hashes": 258048,
+    "model_prove_ms": 1286401.7422620002,
+    "one_proof_ms": null
+  }
+]

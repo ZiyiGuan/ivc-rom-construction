@@ -1,0 +1,4 @@
+[1/1] n=16384 low-memory rep=1
+   done checks_ok=True prover_s 70.7257 maxrss 140.1 MiB verify 28.03 ms 
+n=16384 low-memory runs=1 prover_s median 70.73 maxrss median 140.1 MiB verify median 28.03 ms
+{"out": "/home/ubuntu/results/ivc-followup-20261222d/speedup-ab/base-gen-low-memory-r1", "runs": 1, "all_ok": true, "same_bytes": {"16384": {"runs": 1, "distinct": 1, "ok": true, "provers": ["low-memory"]}}}

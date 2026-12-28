@@ -1,0 +1,80 @@
+{
+  "blocks_per_leaf": 1024,
+  "build": {
+    "debug_assertions": false,
+    "env_RAYON_NUM_THREADS": "4",
+    "env_TOWER_LEAF_ZC": null,
+    "env_TOWER_OUTER_ZC": null,
+    "leaf_zerocheck": "rs",
+    "neon": false,
+    "os": "linux",
+    "rayon_threads": 4,
+    "target_arch": "x86_64"
+  },
+  "cmd": "leaves-prove",
+  "encode_s": 0.000209251,
+  "framing_bytes": 56,
+  "leaf": {
+    "blocks_per_leaf": 1024,
+    "circuit_digest": "f7a065447042245cccc573887e714d1a9f754583a7d0f120c9753e51d6037fa3",
+    "dense_m": 24,
+    "log_batch_size": 6,
+    "nu": 10,
+    "num_lanes": 46,
+    "pcs_prover_config_ok": true,
+    "profile": "fast-affine",
+    "registry_digest": "c2a387fffa3d06ccf25e341c2faa4e5d9b62015fc3f74a8364206ff08abb24a3",
+    "setup_ms": {
+      "block_r1cs_ms": 0.5317740000000001,
+      "csc_lincheck_ms": 287.581443,
+      "shape_ms": 1186.311423
+    },
+    "zerocheck": "rs"
+  },
+  "list_bytes": 1116584,
+  "maxrss_bytes": 700338176,
+  "n_leaves": 4,
+  "online_prove_s": 0.133143844,
+  "per_leaf": [
+    {
+      "proof_bytes": 279052,
+      "prove_ms": 47.904415,
+      "serialize_ms": 0.299192,
+      "total_ms": 50.563747,
+      "walk_ms": 0.44248699999999996,
+      "witgen_ms": 1.8836110000000001
+    },
+    {
+      "proof_bytes": 279052,
+      "prove_ms": 25.660916999999998,
+      "serialize_ms": 0.14869,
+      "total_ms": 27.540168,
+      "walk_ms": 0.443608,
+      "witgen_ms": 1.2795210000000001
+    },
+    {
+      "proof_bytes": 279052,
+      "prove_ms": 25.228073,
+      "serialize_ms": 0.099937,
+      "total_ms": 26.808789,
+      "walk_ms": 0.468501,
+      "witgen_ms": 1.005812
+    },
+    {
+      "proof_bytes": 279052,
+      "prove_ms": 26.312445,
+      "serialize_ms": 0.117772,
+      "total_ms": 28.145276,
+      "walk_ms": 0.447133,
+      "witgen_ms": 1.2610270000000001
+    }
+  ],
+  "proof_bytes": 1116208,
+  "setup_s": 1.4744288970000001,
+  "state_bytes": 320,
+  "statement": {
+    "h_end": "f9b4f96e436dccf1c8c67e9bb079e827411e9683ad1e73ec4a273784c4179ce8510e506ce1d844e0a1e80419aace3d7de09a6e2a27d2d60329f3ba2344592a6f",
+    "h_start": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "n_blocks": 4096
+  }
+}

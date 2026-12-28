@@ -1,0 +1,23 @@
+	Command being timed: "/home/ubuntu/art2/ivc-rom-artifact/baselines/flock/recursive/target-native/release/flock-tower-matched leaves-verify --file /home/ubuntu/scratch/ivc-followup-20261222/tower-64-work/leaves-64-r2/leaves.bin --blocks 1024 --reps 5 --claim-h-end 128cc171badbbe98955b230944f893fafbe016895d12a3b765464fc45bb85754b4b36f76aad448601853ea546063ce8535fe406652bb62e6676174a0cedcaaf1 --claim-n-blocks 65536"
+	User time (seconds): 10.81
+	System time (seconds): 0.44
+	Percent of CPU this job got: 226%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.96
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 701020
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 253332
+	Voluntary context switches: 3382
+	Involuntary context switches: 271
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

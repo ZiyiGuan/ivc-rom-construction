@@ -1,0 +1,7 @@
+   8192 cached     setup     89.7 ms  prove     17.92 s  verify   14.30 ms  155148 B  heap 4336186046  RSS 4385832960
+   8192 low-memory setup     90.3 ms  prove     30.33 s  verify   14.15 ms  155148 B  heap 78621514  RSS 145219584
+  32768 cached     setup     89.6 ms  prove     66.52 s  verify   15.72 ms  212273 B  heap 10407866316  RSS 10608480256
+  32768 low-memory setup     93.6 ms  prove     99.02 s  verify   15.46 ms  212273 B  heap 185410328  RSS 209293312
+ 131072 cached     setup     92.0 ms  prove    282.78 s  verify   16.69 ms  368063 B  heap 30661055291  RSS 30667071488
+ 131072 low-memory setup     89.1 ms  prove    343.16 s  verify   16.59 ms  368063 B  heap 602147617  RSS 641966080
+ 262144 low-memory setup     91.4 ms  prove    666.36 s  verify   18.08 ms  558165 B  heap 1143792397  RSS 1181310976

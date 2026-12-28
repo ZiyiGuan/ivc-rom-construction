@@ -1,0 +1,270 @@
+{
+ "configs": {
+  "64": {
+   "example": {
+    "setup_s": {
+     "median": 7.0,
+     "min": 6.9,
+     "max": 7.3,
+     "n": 3
+    },
+    "online_prove_s": {
+     "median": 40.47,
+     "min": 39.96,
+     "max": 41.61,
+     "n": 3
+    },
+    "root_discharge_s": {
+     "median": 0.049,
+     "min": 0.045,
+     "max": 0.05,
+     "n": 3
+    },
+    "vk_generate_s": {
+     "median": 5.2,
+     "min": 4.9,
+     "max": 5.4,
+     "n": 3
+    },
+    "verify_s": {
+     "median": 0.054,
+     "min": 0.052,
+     "max": 0.055,
+     "n": 3
+    },
+    "root_proof_kib": {
+     "median": 217.8,
+     "min": 217.8,
+     "max": 217.8,
+     "n": 3
+    },
+    "bundle_kib": {
+     "median": 291.0,
+     "min": 291.0,
+     "max": 291.0,
+     "n": 3
+    },
+    "online_nodes_total_ms": {
+     "median": 18508,
+     "min": 18077,
+     "max": 18636,
+     "n": 3
+    },
+    "wall_s": {
+     "median": 53.23,
+     "min": 52.1,
+     "max": 54.52,
+     "n": 3
+    },
+    "maxrss_bytes": {
+     "median": 3362177024,
+     "min": 3361050624,
+     "max": 3417567232,
+     "n": 3
+    },
+    "peak_footprint_bytes": null,
+    "all_ok": true
+   },
+   "tower-prove": {
+    "setup_s": {
+     "median": 7.182706384,
+     "min": 7.172841734,
+     "max": 7.316200107,
+     "n": 3
+    },
+    "online_prove_s": {
+     "median": 41.260459345,
+     "min": 41.193065268,
+     "max": 41.536087553,
+     "n": 3
+    },
+    "root_discharge_s": {
+     "median": 0.05125953,
+     "min": 0.049847236,
+     "max": 0.051327332,
+     "n": 3
+    },
+    "encode_s": {
+     "median": 0.00035331,
+     "min": 0.000336689,
+     "max": 0.000361776,
+     "n": 3
+    },
+    "bytes": {
+     "median": 297999,
+     "min": 297999,
+     "max": 297999,
+     "n": 3
+    },
+    "verify_first_s": null,
+    "verify_median_s": null,
+    "wall_s": {
+     "median": 48.72,
+     "min": 48.66,
+     "max": 49.17,
+     "n": 3
+    },
+    "maxrss_bytes": {
+     "median": 3272736768,
+     "min": 3215478784,
+     "max": 3291774976,
+     "n": 3
+    },
+    "peak_footprint_bytes": null,
+    "all_ok": true,
+    "bytes_sha256_distinct": 1
+   },
+   "tower-verify": {
+    "setup_s": {
+     "median": 7.192629883,
+     "min": 7.171266521,
+     "max": 7.258135573,
+     "n": 3
+    },
+    "online_prove_s": null,
+    "root_discharge_s": null,
+    "encode_s": null,
+    "bytes": {
+     "median": 297999,
+     "min": 297999,
+     "max": 297999,
+     "n": 3
+    },
+    "verify_first_s": {
+     "median": 0.054269016,
+     "min": 0.054221171,
+     "max": 0.054479812,
+     "n": 3
+    },
+    "verify_median_s": {
+     "median": 0.054221171,
+     "min": 0.054183542,
+     "max": 0.054269016,
+     "n": 3
+    },
+    "wall_s": {
+     "median": 7.68,
+     "min": 7.65,
+     "max": 7.94,
+     "n": 3
+    },
+    "maxrss_bytes": {
+     "median": 2868707328,
+     "min": 2849255424,
+     "max": 2872705024,
+     "n": 3
+    },
+    "peak_footprint_bytes": null,
+    "all_ok": true,
+    "bytes_sha256_distinct": 0,
+    "tamper_all_rejected": true,
+    "vk_chain_circuit": "f7a065447042245cccc573887e714d1a9f754583a7d0f120c9753e51d6037fa3"
+   },
+   "leaves-prove": {
+    "setup_s": {
+     "median": 1.438212997,
+     "min": 1.4316645860000001,
+     "max": 1.445612506,
+     "n": 3
+    },
+    "online_prove_s": {
+     "median": 1.727260105,
+     "min": 1.70730345,
+     "max": 1.746865817,
+     "n": 3
+    },
+    "root_discharge_s": null,
+    "encode_s": {
+     "median": 0.008829182,
+     "min": 0.008471429,
+     "max": 0.009232304,
+     "n": 3
+    },
+    "bytes": {
+     "median": 17864024,
+     "min": 17864024,
+     "max": 17864024,
+     "n": 3
+    },
+    "verify_first_s": null,
+    "verify_median_s": null,
+    "wall_s": {
+     "median": 3.23,
+     "min": 3.2,
+     "max": 3.24,
+     "n": 3
+    },
+    "maxrss_bytes": {
+     "median": 715255808,
+     "min": 714420224,
+     "max": 715939840,
+     "n": 3
+    },
+    "peak_footprint_bytes": null,
+    "all_ok": true,
+    "bytes_sha256_distinct": 1,
+    "leaf_prove_ms_per_leaf": {
+     "median": 24.8846585,
+     "min": 22.556108,
+     "max": 47.199186,
+     "n": 192
+    },
+    "leaf_proof_bytes": 279052,
+    "leaf_circuit_digest": "f7a065447042245cccc573887e714d1a9f754583a7d0f120c9753e51d6037fa3"
+   },
+   "leaves-verify": {
+    "setup_s": {
+     "median": 1.447970432,
+     "min": 1.437339705,
+     "max": 1.448984816,
+     "n": 3
+    },
+    "online_prove_s": null,
+    "root_discharge_s": null,
+    "encode_s": null,
+    "bytes": {
+     "median": 17864024,
+     "min": 17864024,
+     "max": 17864024,
+     "n": 3
+    },
+    "verify_first_s": {
+     "median": 0.708055685,
+     "min": 0.707903426,
+     "max": 0.708484017,
+     "n": 3
+    },
+    "verify_median_s": {
+     "median": 0.688500323,
+     "min": 0.684584183,
+     "max": 0.688798668,
+     "n": 3
+    },
+    "wall_s": {
+     "median": 4.96,
+     "min": 4.94,
+     "max": 8.59,
+     "n": 3
+    },
+    "maxrss_bytes": {
+     "median": 717844480,
+     "min": 717660160,
+     "max": 1013907456,
+     "n": 3
+    },
+    "peak_footprint_bytes": null,
+    "all_ok": true,
+    "bytes_sha256_distinct": 0,
+    "tamper_all_rejected": true
+   },
+   "derived": {
+    "aggregation_s_median_diff": 39.53319924,
+    "prover_ratio_tower_over_leaves": 23.8878089209384,
+    "bytes_ratio_tower_over_leaves": 0.01668151587794553,
+    "verify_ratio_leaves_over_tower": 12.69799803844148,
+    "same_leaf_circuit": true
+   }
+  }
+ },
+ "probes": []
+}

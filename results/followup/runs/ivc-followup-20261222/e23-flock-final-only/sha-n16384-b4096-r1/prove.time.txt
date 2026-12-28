@@ -1,0 +1,23 @@
+	Command being timed: "env RAYON_NUM_THREADS=4 /home/ubuntu/flock-final/target-sha/release/flock-chain final --n 16384 --every 100 --min-hashes 4096 --out /home/ubuntu/results/ivc-followup-20261222/e23-flock-final-only/sha-n16384-b4096-r1/run"
+	User time (seconds): 1.69
+	System time (seconds): 0.73
+	Percent of CPU this job got: 173%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.39
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 988284
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 459151
+	Voluntary context switches: 1276
+	Involuntary context switches: 567
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 2640
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,1290 @@
+[
+ {
+  "hashes_per_leaf": 4096,
+  "leaves": 4,
+  "n_hashes": 16384,
+  "exit": 0,
+  "honest_accepted": true,
+  "all_rejected": true,
+  "n_cases": 25,
+  "cases": [
+   {
+    "case": "statement h_end (SHA-256 word 0) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.473058,
+    "rejected": true
+   },
+   {
+    "case": "statement h_end (SHA-256 word 7, top bit) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.507643999999999,
+    "rejected": true
+   },
+   {
+    "case": "statement h_start (SHA-256 word 0) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.314432,
+    "rejected": true
+   },
+   {
+    "case": "statement h_start (SHA-256 word 5) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.418489000000001,
+    "rejected": true
+   },
+   {
+    "case": "statement under a wrong IV word (tag of IV[0] ^ 1)",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.561221,
+    "rejected": true
+   },
+   {
+    "case": "statement under a wrong padding word (tag of PAD[15] = 512)",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.334306000000002,
+    "rejected": true
+   },
+   {
+    "case": "statement under a wrong padding word (tag of PAD[8] = 0)",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.464297,
+    "rejected": true
+   },
+   {
+    "case": "statement h_end tag word 0 flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.323977000000001,
+    "rejected": true
+   },
+   {
+    "case": "count + one leaf pair",
+    "error": "verify_root_bytes: Proof(CircuitMismatch)",
+    "ms": 0.27583,
+    "rejected": true
+   },
+   {
+    "case": "count - one leaf pair",
+    "error": "verify_root_bytes: Geometry",
+    "ms": 0.232527,
+    "rejected": true
+   },
+   {
+    "case": "count + 1",
+    "error": "verify_root_bytes: Geometry",
+    "ms": 0.210855,
+    "rejected": true
+   },
+   {
+    "case": "leaf-size tag doubled",
+    "error": "verify_root_bytes: VkMismatch",
+    "ms": 0.201912,
+    "rejected": true
+   },
+   {
+    "case": "config tag set to the BLAKE3 tower",
+    "error": "verify_root_bytes: VkMismatch",
+    "ms": 0.18848399999999998,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 0 (h_start) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.623516,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 2 (tag) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.6379279999999999,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 4 (h_end) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.6184339999999999,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 7 (tag) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.564073,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 9 (counter base) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.632765,
+    "rejected": true
+   },
+   {
+    "case": "root public: middle word changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.5717409999999999,
+    "rejected": true
+   },
+   {
+    "case": "proof byte flipped near the end",
+    "error": "verify_root_bytes: Proof(PcsOpen(Ligerito))",
+    "ms": 14.936263,
+    "rejected": true
+   },
+   {
+    "case": "proof byte flipped in the middle",
+    "error": "verify_root_bytes: Proof(PcsOpen(Ligerito))",
+    "ms": 14.740214,
+    "rejected": true
+   },
+   {
+    "case": "truncated by one byte",
+    "error": "verify_root_bytes: Encoding(Bincode(Io(Kind(UnexpectedEof))))",
+    "ms": 0.26109499999999997,
+    "rejected": true
+   },
+   {
+    "case": "honest bundle, wrong claimed h_end",
+    "error": "consumer: h_end cff6a055443c520f3fe3b25c4a2e2bea7f1a5277cde9c99c8a91ad3325bf269f is not the claimed cff6a055443c520f3fe3b25c4a2e2bea7f1a5277cde9c99c8a91ad3325bf269e",
+    "ms": 55.337477,
+    "rejected": true
+   },
+   {
+    "case": "honest bundle, wrong claimed count",
+    "error": "consumer: n_hashes 16384 is not the claimed 24576",
+    "ms": 54.127665,
+    "rejected": true
+   },
+   {
+    "case": "honest bundle, consumer expects the wrong-IV tag",
+    "error": "consumer: the certified states do not carry the expected binding tag",
+    "ms": 54.284766999999995,
+    "rejected": true
+   }
+  ]
+ },
+ {
+  "hashes_per_leaf": 4096,
+  "leaves": 8,
+  "n_hashes": 32768,
+  "exit": 0,
+  "honest_accepted": true,
+  "all_rejected": true,
+  "n_cases": 25,
+  "cases": [
+   {
+    "case": "statement h_end (SHA-256 word 0) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.730606000000002,
+    "rejected": true
+   },
+   {
+    "case": "statement h_end (SHA-256 word 7, top bit) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.677877,
+    "rejected": true
+   },
+   {
+    "case": "statement h_start (SHA-256 word 0) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.397516,
+    "rejected": true
+   },
+   {
+    "case": "statement h_start (SHA-256 word 5) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.351082,
+    "rejected": true
+   },
+   {
+    "case": "statement under a wrong IV word (tag of IV[0] ^ 1)",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.601491000000001,
+    "rejected": true
+   },
+   {
+    "case": "statement under a wrong padding word (tag of PAD[15] = 512)",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.166992,
+    "rejected": true
+   },
+   {
+    "case": "statement under a wrong padding word (tag of PAD[8] = 0)",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 16.138466,
+    "rejected": true
+   },
+   {
+    "case": "statement h_end tag word 0 flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.910159,
+    "rejected": true
+   },
+   {
+    "case": "count + one leaf pair",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.303163999999999,
+    "rejected": true
+   },
+   {
+    "case": "count - one leaf pair",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.296335,
+    "rejected": true
+   },
+   {
+    "case": "count + 1",
+    "error": "verify_root_bytes: Geometry",
+    "ms": 0.210237,
+    "rejected": true
+   },
+   {
+    "case": "leaf-size tag doubled",
+    "error": "verify_root_bytes: VkMismatch",
+    "ms": 0.19337,
+    "rejected": true
+   },
+   {
+    "case": "config tag set to the BLAKE3 tower",
+    "error": "verify_root_bytes: VkMismatch",
+    "ms": 0.168021,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 0 (h_start) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.54426,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 2 (tag) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.591707,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 4 (h_end) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.542083,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 7 (tag) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.550388,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 9 (counter base) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.606145,
+    "rejected": true
+   },
+   {
+    "case": "root public: middle word changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.454797,
+    "rejected": true
+   },
+   {
+    "case": "proof byte flipped near the end",
+    "error": "verify_root_bytes: Proof(PcsOpen(Ligerito))",
+    "ms": 15.049335000000001,
+    "rejected": true
+   },
+   {
+    "case": "proof byte flipped in the middle",
+    "error": "verify_root_bytes: Proof(PcsOpen(Ligerito))",
+    "ms": 14.676222,
+    "rejected": true
+   },
+   {
+    "case": "truncated by one byte",
+    "error": "verify_root_bytes: Encoding(Bincode(Io(Kind(UnexpectedEof))))",
+    "ms": 0.2043,
+    "rejected": true
+   },
+   {
+    "case": "honest bundle, wrong claimed h_end",
+    "error": "consumer: h_end 38c92142f152cef55049e91a842121d5a25010d3c9669d5c090a2bcf5021b151 is not the claimed 38c92142f152cef55049e91a842121d5a25010d3c9669d5c090a2bcf5021b150",
+    "ms": 57.670258000000004,
+    "rejected": true
+   },
+   {
+    "case": "honest bundle, wrong claimed count",
+    "error": "consumer: n_hashes 32768 is not the claimed 40960",
+    "ms": 57.651353,
+    "rejected": true
+   },
+   {
+    "case": "honest bundle, consumer expects the wrong-IV tag",
+    "error": "consumer: the certified states do not carry the expected binding tag",
+    "ms": 58.800377,
+    "rejected": true
+   }
+  ]
+ },
+ {
+  "hashes_per_leaf": 16384,
+  "leaves": 4,
+  "n_hashes": 65536,
+  "exit": 0,
+  "honest_accepted": true,
+  "all_rejected": true,
+  "n_cases": 25,
+  "cases": [
+   {
+    "case": "statement h_end (SHA-256 word 0) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 16.108772000000002,
+    "rejected": true
+   },
+   {
+    "case": "statement h_end (SHA-256 word 7, top bit) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.394773,
+    "rejected": true
+   },
+   {
+    "case": "statement h_start (SHA-256 word 0) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.600905,
+    "rejected": true
+   },
+   {
+    "case": "statement h_start (SHA-256 word 5) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.646065,
+    "rejected": true
+   },
+   {
+    "case": "statement under a wrong IV word (tag of IV[0] ^ 1)",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.166815,
+    "rejected": true
+   },
+   {
+    "case": "statement under a wrong padding word (tag of PAD[15] = 512)",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.527189,
+    "rejected": true
+   },
+   {
+    "case": "statement under a wrong padding word (tag of PAD[8] = 0)",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.449222,
+    "rejected": true
+   },
+   {
+    "case": "statement h_end tag word 0 flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.278412,
+    "rejected": true
+   },
+   {
+    "case": "count + one leaf pair",
+    "error": "verify_root_bytes: Proof(CircuitMismatch)",
+    "ms": 0.25422999999999996,
+    "rejected": true
+   },
+   {
+    "case": "count - one leaf pair",
+    "error": "verify_root_bytes: Geometry",
+    "ms": 0.19425900000000001,
+    "rejected": true
+   },
+   {
+    "case": "count + 1",
+    "error": "verify_root_bytes: Geometry",
+    "ms": 0.187483,
+    "rejected": true
+   },
+   {
+    "case": "leaf-size tag doubled",
+    "error": "verify_root_bytes: VkMismatch",
+    "ms": 0.183994,
+    "rejected": true
+   },
+   {
+    "case": "config tag set to the BLAKE3 tower",
+    "error": "verify_root_bytes: VkMismatch",
+    "ms": 0.20094399999999998,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 0 (h_start) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.566841,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 2 (tag) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.526476,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 4 (h_end) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.569457,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 7 (tag) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.573491,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 9 (counter base) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.5607439999999999,
+    "rejected": true
+   },
+   {
+    "case": "root public: middle word changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.702902,
+    "rejected": true
+   },
+   {
+    "case": "proof byte flipped near the end",
+    "error": "verify_root_bytes: Proof(PcsOpen(Ligerito))",
+    "ms": 14.900503,
+    "rejected": true
+   },
+   {
+    "case": "proof byte flipped in the middle",
+    "error": "verify_root_bytes: Proof(PcsOpen(Ligerito))",
+    "ms": 14.431874,
+    "rejected": true
+   },
+   {
+    "case": "truncated by one byte",
+    "error": "verify_root_bytes: Encoding(Bincode(Io(Kind(UnexpectedEof))))",
+    "ms": 0.273333,
+    "rejected": true
+   },
+   {
+    "case": "honest bundle, wrong claimed h_end",
+    "error": "consumer: h_end fbaa67c8721dae798fc3251941eed2828f34d932348152c8bae68c703814b6fe is not the claimed fbaa67c8721dae798fc3251941eed2828f34d932348152c8bae68c703814b6ff",
+    "ms": 53.640015999999996,
+    "rejected": true
+   },
+   {
+    "case": "honest bundle, wrong claimed count",
+    "error": "consumer: n_hashes 65536 is not the claimed 98304",
+    "ms": 54.200785,
+    "rejected": true
+   },
+   {
+    "case": "honest bundle, consumer expects the wrong-IV tag",
+    "error": "consumer: the certified states do not carry the expected binding tag",
+    "ms": 54.451073,
+    "rejected": true
+   }
+  ]
+ },
+ {
+  "hashes_per_leaf": 16384,
+  "leaves": 8,
+  "n_hashes": 131072,
+  "exit": 0,
+  "honest_accepted": true,
+  "all_rejected": true,
+  "n_cases": 25,
+  "cases": [
+   {
+    "case": "statement h_end (SHA-256 word 0) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.831305,
+    "rejected": true
+   },
+   {
+    "case": "statement h_end (SHA-256 word 7, top bit) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.442572,
+    "rejected": true
+   },
+   {
+    "case": "statement h_start (SHA-256 word 0) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.358592000000002,
+    "rejected": true
+   },
+   {
+    "case": "statement h_start (SHA-256 word 5) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.666098999999999,
+    "rejected": true
+   },
+   {
+    "case": "statement under a wrong IV word (tag of IV[0] ^ 1)",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 16.113982999999998,
+    "rejected": true
+   },
+   {
+    "case": "statement under a wrong padding word (tag of PAD[15] = 512)",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.585728999999999,
+    "rejected": true
+   },
+   {
+    "case": "statement under a wrong padding word (tag of PAD[8] = 0)",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.410013,
+    "rejected": true
+   },
+   {
+    "case": "statement h_end tag word 0 flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 16.264577,
+    "rejected": true
+   },
+   {
+    "case": "count + one leaf pair",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.263723,
+    "rejected": true
+   },
+   {
+    "case": "count - one leaf pair",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 16.282677999999997,
+    "rejected": true
+   },
+   {
+    "case": "count + 1",
+    "error": "verify_root_bytes: Geometry",
+    "ms": 0.26244799999999996,
+    "rejected": true
+   },
+   {
+    "case": "leaf-size tag doubled",
+    "error": "verify_root_bytes: VkMismatch",
+    "ms": 0.191952,
+    "rejected": true
+   },
+   {
+    "case": "config tag set to the BLAKE3 tower",
+    "error": "verify_root_bytes: VkMismatch",
+    "ms": 0.188493,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 0 (h_start) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.5784170000000001,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 2 (tag) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.582669,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 4 (h_end) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.66625,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 7 (tag) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.633579,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 9 (counter base) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.689791,
+    "rejected": true
+   },
+   {
+    "case": "root public: middle word changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.656138,
+    "rejected": true
+   },
+   {
+    "case": "proof byte flipped near the end",
+    "error": "verify_root_bytes: Proof(PcsOpen(Ligerito))",
+    "ms": 14.868297,
+    "rejected": true
+   },
+   {
+    "case": "proof byte flipped in the middle",
+    "error": "verify_root_bytes: Proof(PcsOpen(Ligerito))",
+    "ms": 15.883498,
+    "rejected": true
+   },
+   {
+    "case": "truncated by one byte",
+    "error": "verify_root_bytes: Encoding(Bincode(Io(Kind(UnexpectedEof))))",
+    "ms": 0.249025,
+    "rejected": true
+   },
+   {
+    "case": "honest bundle, wrong claimed h_end",
+    "error": "consumer: h_end 1d0af77419bce9757dc8e7e53628864c4c9def18d1c06c81733b135765f39bcb is not the claimed 1d0af77419bce9757dc8e7e53628864c4c9def18d1c06c81733b135765f39bca",
+    "ms": 59.94553,
+    "rejected": true
+   },
+   {
+    "case": "honest bundle, wrong claimed count",
+    "error": "consumer: n_hashes 131072 is not the claimed 163840",
+    "ms": 58.645398,
+    "rejected": true
+   },
+   {
+    "case": "honest bundle, consumer expects the wrong-IV tag",
+    "error": "consumer: the certified states do not carry the expected binding tag",
+    "ms": 58.299527,
+    "rejected": true
+   }
+  ]
+ },
+ {
+  "hashes_per_leaf": 65536,
+  "leaves": 4,
+  "n_hashes": 262144,
+  "exit": 0,
+  "honest_accepted": true,
+  "all_rejected": true,
+  "n_cases": 25,
+  "cases": [
+   {
+    "case": "statement h_end (SHA-256 word 0) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 16.368392,
+    "rejected": true
+   },
+   {
+    "case": "statement h_end (SHA-256 word 7, top bit) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.686093000000001,
+    "rejected": true
+   },
+   {
+    "case": "statement h_start (SHA-256 word 0) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.669157,
+    "rejected": true
+   },
+   {
+    "case": "statement h_start (SHA-256 word 5) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.55837,
+    "rejected": true
+   },
+   {
+    "case": "statement under a wrong IV word (tag of IV[0] ^ 1)",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 16.049466,
+    "rejected": true
+   },
+   {
+    "case": "statement under a wrong padding word (tag of PAD[15] = 512)",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 16.200471,
+    "rejected": true
+   },
+   {
+    "case": "statement under a wrong padding word (tag of PAD[8] = 0)",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.819548,
+    "rejected": true
+   },
+   {
+    "case": "statement h_end tag word 0 flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.968096000000001,
+    "rejected": true
+   },
+   {
+    "case": "count + one leaf pair",
+    "error": "verify_root_bytes: Proof(CircuitMismatch)",
+    "ms": 0.24890600000000002,
+    "rejected": true
+   },
+   {
+    "case": "count - one leaf pair",
+    "error": "verify_root_bytes: Geometry",
+    "ms": 0.192785,
+    "rejected": true
+   },
+   {
+    "case": "count + 1",
+    "error": "verify_root_bytes: Geometry",
+    "ms": 0.190922,
+    "rejected": true
+   },
+   {
+    "case": "leaf-size tag doubled",
+    "error": "verify_root_bytes: VkMismatch",
+    "ms": 0.185914,
+    "rejected": true
+   },
+   {
+    "case": "config tag set to the BLAKE3 tower",
+    "error": "verify_root_bytes: VkMismatch",
+    "ms": 0.207157,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 0 (h_start) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.561346,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 2 (tag) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.484746,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 4 (h_end) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.6340169999999999,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 7 (tag) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.757752,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 9 (counter base) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.6640590000000001,
+    "rejected": true
+   },
+   {
+    "case": "root public: middle word changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.656787,
+    "rejected": true
+   },
+   {
+    "case": "proof byte flipped near the end",
+    "error": "verify_root_bytes: Proof(PcsOpen(Ligerito))",
+    "ms": 15.154597,
+    "rejected": true
+   },
+   {
+    "case": "proof byte flipped in the middle",
+    "error": "verify_root_bytes: Proof(PcsOpen(Ligerito))",
+    "ms": 14.820087,
+    "rejected": true
+   },
+   {
+    "case": "truncated by one byte",
+    "error": "verify_root_bytes: Encoding(Bincode(Io(Kind(UnexpectedEof))))",
+    "ms": 0.27310399999999996,
+    "rejected": true
+   },
+   {
+    "case": "honest bundle, wrong claimed h_end",
+    "error": "consumer: h_end ab2f70b90d3c1c8a5c40f4a409df9f1acbfd6ab795f292119af6dd7ce77a7b8d is not the claimed ab2f70b90d3c1c8a5c40f4a409df9f1acbfd6ab795f292119af6dd7ce77a7b8c",
+    "ms": 60.415552,
+    "rejected": true
+   },
+   {
+    "case": "honest bundle, wrong claimed count",
+    "error": "consumer: n_hashes 262144 is not the claimed 393216",
+    "ms": 60.385022,
+    "rejected": true
+   },
+   {
+    "case": "honest bundle, consumer expects the wrong-IV tag",
+    "error": "consumer: the certified states do not carry the expected binding tag",
+    "ms": 58.482716999999994,
+    "rejected": true
+   }
+  ]
+ },
+ {
+  "hashes_per_leaf": 65536,
+  "leaves": 8,
+  "n_hashes": 524288,
+  "exit": 0,
+  "honest_accepted": true,
+  "all_rejected": true,
+  "n_cases": 25,
+  "cases": [
+   {
+    "case": "statement h_end (SHA-256 word 0) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.557339,
+    "rejected": true
+   },
+   {
+    "case": "statement h_end (SHA-256 word 7, top bit) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.938962,
+    "rejected": true
+   },
+   {
+    "case": "statement h_start (SHA-256 word 0) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.802455,
+    "rejected": true
+   },
+   {
+    "case": "statement h_start (SHA-256 word 5) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.488636999999999,
+    "rejected": true
+   },
+   {
+    "case": "statement under a wrong IV word (tag of IV[0] ^ 1)",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.495706,
+    "rejected": true
+   },
+   {
+    "case": "statement under a wrong padding word (tag of PAD[15] = 512)",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.520277,
+    "rejected": true
+   },
+   {
+    "case": "statement under a wrong padding word (tag of PAD[8] = 0)",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.711172,
+    "rejected": true
+   },
+   {
+    "case": "statement h_end tag word 0 flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.66013,
+    "rejected": true
+   },
+   {
+    "case": "count + one leaf pair",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.665176999999998,
+    "rejected": true
+   },
+   {
+    "case": "count - one leaf pair",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.650030999999998,
+    "rejected": true
+   },
+   {
+    "case": "count + 1",
+    "error": "verify_root_bytes: Geometry",
+    "ms": 0.20571899999999999,
+    "rejected": true
+   },
+   {
+    "case": "leaf-size tag doubled",
+    "error": "verify_root_bytes: VkMismatch",
+    "ms": 0.18959,
+    "rejected": true
+   },
+   {
+    "case": "config tag set to the BLAKE3 tower",
+    "error": "verify_root_bytes: VkMismatch",
+    "ms": 0.156602,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 0 (h_start) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.454766,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 2 (tag) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.401355,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 4 (h_end) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.600175,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 7 (tag) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.625199,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 9 (counter base) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.568619,
+    "rejected": true
+   },
+   {
+    "case": "root public: middle word changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.5736530000000001,
+    "rejected": true
+   },
+   {
+    "case": "proof byte flipped near the end",
+    "error": "verify_root_bytes: Proof(PcsOpen(Ligerito))",
+    "ms": 15.158509,
+    "rejected": true
+   },
+   {
+    "case": "proof byte flipped in the middle",
+    "error": "verify_root_bytes: Proof(PcsOpen(Ligerito))",
+    "ms": 14.672433999999999,
+    "rejected": true
+   },
+   {
+    "case": "truncated by one byte",
+    "error": "verify_root_bytes: Encoding(Bincode(Io(Kind(UnexpectedEof))))",
+    "ms": 0.21607300000000002,
+    "rejected": true
+   },
+   {
+    "case": "honest bundle, wrong claimed h_end",
+    "error": "consumer: h_end 775e3585c1481917b7c24b662063e42546e21acbb01473aaa925e6fbf8692cfc is not the claimed 775e3585c1481917b7c24b662063e42546e21acbb01473aaa925e6fbf8692cfd",
+    "ms": 62.570976,
+    "rejected": true
+   },
+   {
+    "case": "honest bundle, wrong claimed count",
+    "error": "consumer: n_hashes 524288 is not the claimed 655360",
+    "ms": 60.753068,
+    "rejected": true
+   },
+   {
+    "case": "honest bundle, consumer expects the wrong-IV tag",
+    "error": "consumer: the certified states do not carry the expected binding tag",
+    "ms": 63.521635,
+    "rejected": true
+   }
+  ]
+ },
+ {
+  "hashes_per_leaf": 131072,
+  "leaves": 4,
+  "n_hashes": 524288,
+  "exit": 0,
+  "honest_accepted": true,
+  "all_rejected": true,
+  "n_cases": 25,
+  "cases": [
+   {
+    "case": "statement h_end (SHA-256 word 0) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.369391,
+    "rejected": true
+   },
+   {
+    "case": "statement h_end (SHA-256 word 7, top bit) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.388892,
+    "rejected": true
+   },
+   {
+    "case": "statement h_start (SHA-256 word 0) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.315646000000001,
+    "rejected": true
+   },
+   {
+    "case": "statement h_start (SHA-256 word 5) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 16.041363999999998,
+    "rejected": true
+   },
+   {
+    "case": "statement under a wrong IV word (tag of IV[0] ^ 1)",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.386495,
+    "rejected": true
+   },
+   {
+    "case": "statement under a wrong padding word (tag of PAD[15] = 512)",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 16.722601,
+    "rejected": true
+   },
+   {
+    "case": "statement under a wrong padding word (tag of PAD[8] = 0)",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.553495999999999,
+    "rejected": true
+   },
+   {
+    "case": "statement h_end tag word 0 flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.48653,
+    "rejected": true
+   },
+   {
+    "case": "count + one leaf pair",
+    "error": "verify_root_bytes: Proof(CircuitMismatch)",
+    "ms": 0.24307399999999998,
+    "rejected": true
+   },
+   {
+    "case": "count - one leaf pair",
+    "error": "verify_root_bytes: Geometry",
+    "ms": 0.16264599999999999,
+    "rejected": true
+   },
+   {
+    "case": "count + 1",
+    "error": "verify_root_bytes: Geometry",
+    "ms": 0.15509,
+    "rejected": true
+   },
+   {
+    "case": "leaf-size tag doubled",
+    "error": "verify_root_bytes: VkMismatch",
+    "ms": 0.154168,
+    "rejected": true
+   },
+   {
+    "case": "config tag set to the BLAKE3 tower",
+    "error": "verify_root_bytes: VkMismatch",
+    "ms": 0.153745,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 0 (h_start) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.540666,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 2 (tag) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.577449,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 4 (h_end) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.643081,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 7 (tag) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.6318079999999999,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 9 (counter base) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.444597,
+    "rejected": true
+   },
+   {
+    "case": "root public: middle word changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.584379,
+    "rejected": true
+   },
+   {
+    "case": "proof byte flipped near the end",
+    "error": "verify_root_bytes: Proof(PcsOpen(Ligerito))",
+    "ms": 14.88482,
+    "rejected": true
+   },
+   {
+    "case": "proof byte flipped in the middle",
+    "error": "verify_root_bytes: Proof(PcsOpen(Ligerito))",
+    "ms": 14.835499,
+    "rejected": true
+   },
+   {
+    "case": "truncated by one byte",
+    "error": "verify_root_bytes: Encoding(Bincode(Io(Kind(UnexpectedEof))))",
+    "ms": 0.242259,
+    "rejected": true
+   },
+   {
+    "case": "honest bundle, wrong claimed h_end",
+    "error": "consumer: h_end 775e3585c1481917b7c24b662063e42546e21acbb01473aaa925e6fbf8692cfc is not the claimed 775e3585c1481917b7c24b662063e42546e21acbb01473aaa925e6fbf8692cfd",
+    "ms": 61.008483000000005,
+    "rejected": true
+   },
+   {
+    "case": "honest bundle, wrong claimed count",
+    "error": "consumer: n_hashes 524288 is not the claimed 786432",
+    "ms": 59.567729,
+    "rejected": true
+   },
+   {
+    "case": "honest bundle, consumer expects the wrong-IV tag",
+    "error": "consumer: the certified states do not carry the expected binding tag",
+    "ms": 59.518271,
+    "rejected": true
+   }
+  ]
+ },
+ {
+  "hashes_per_leaf": 131072,
+  "leaves": 8,
+  "n_hashes": 1048576,
+  "exit": 0,
+  "honest_accepted": true,
+  "all_rejected": true,
+  "n_cases": 25,
+  "cases": [
+   {
+    "case": "statement h_end (SHA-256 word 0) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.464501,
+    "rejected": true
+   },
+   {
+    "case": "statement h_end (SHA-256 word 7, top bit) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.537456,
+    "rejected": true
+   },
+   {
+    "case": "statement h_start (SHA-256 word 0) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.213970999999999,
+    "rejected": true
+   },
+   {
+    "case": "statement h_start (SHA-256 word 5) flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.28027,
+    "rejected": true
+   },
+   {
+    "case": "statement under a wrong IV word (tag of IV[0] ^ 1)",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.196648999999999,
+    "rejected": true
+   },
+   {
+    "case": "statement under a wrong padding word (tag of PAD[15] = 512)",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.095208000000001,
+    "rejected": true
+   },
+   {
+    "case": "statement under a wrong padding word (tag of PAD[8] = 0)",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.246285,
+    "rejected": true
+   },
+   {
+    "case": "statement h_end tag word 0 flipped",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.478922,
+    "rejected": true
+   },
+   {
+    "case": "count + one leaf pair",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.639646,
+    "rejected": true
+   },
+   {
+    "case": "count - one leaf pair",
+    "error": "verify_root_bytes: Discharge(Statement)",
+    "ms": 15.360235999999999,
+    "rejected": true
+   },
+   {
+    "case": "count + 1",
+    "error": "verify_root_bytes: Geometry",
+    "ms": 0.197526,
+    "rejected": true
+   },
+   {
+    "case": "leaf-size tag doubled",
+    "error": "verify_root_bytes: VkMismatch",
+    "ms": 0.15462399999999998,
+    "rejected": true
+   },
+   {
+    "case": "config tag set to the BLAKE3 tower",
+    "error": "verify_root_bytes: VkMismatch",
+    "ms": 0.153919,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 0 (h_start) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.523336,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 2 (tag) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.582263,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 4 (h_end) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.512952,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 7 (tag) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.5410229999999999,
+    "rejected": true
+   },
+   {
+    "case": "root public: app word 9 (counter base) changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.6019629999999999,
+    "rejected": true
+   },
+   {
+    "case": "root public: middle word changed",
+    "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+    "ms": 0.572395,
+    "rejected": true
+   },
+   {
+    "case": "proof byte flipped near the end",
+    "error": "verify_root_bytes: Proof(PcsOpen(Ligerito))",
+    "ms": 15.381608,
+    "rejected": true
+   },
+   {
+    "case": "proof byte flipped in the middle",
+    "error": "verify_root_bytes: Proof(PcsOpen(Ligerito))",
+    "ms": 15.193009,
+    "rejected": true
+   },
+   {
+    "case": "truncated by one byte",
+    "error": "verify_root_bytes: Encoding(Bincode(Io(Kind(UnexpectedEof))))",
+    "ms": 0.200134,
+    "rejected": true
+   },
+   {
+    "case": "honest bundle, wrong claimed h_end",
+    "error": "consumer: h_end 1116b9812bc19b16fcf5a26432011ee507a07c3317a205e1ae6edbf39f95eceb is not the claimed 1116b9812bc19b16fcf5a26432011ee507a07c3317a205e1ae6edbf39f95ecea",
+    "ms": 64.392251,
+    "rejected": true
+   },
+   {
+    "case": "honest bundle, wrong claimed count",
+    "error": "consumer: n_hashes 1048576 is not the claimed 1310720",
+    "ms": 64.15963099999999,
+    "rejected": true
+   },
+   {
+    "case": "honest bundle, consumer expects the wrong-IV tag",
+    "error": "consumer: the certified states do not carry the expected binding tag",
+    "ms": 64.07810699999999,
+    "rejected": true
+   }
+  ]
+ }
+]

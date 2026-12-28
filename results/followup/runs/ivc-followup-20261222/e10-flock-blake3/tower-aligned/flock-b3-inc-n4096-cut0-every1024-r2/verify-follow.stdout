@@ -1,0 +1,79 @@
+{
+  "accepted": 4,
+  "build": {
+    "debug_assertions": false,
+    "domain": "flock-blake3-chain-v1",
+    "env_PCS_TRACE": null,
+    "env_RAYON_NUM_THREADS": "4",
+    "hash": "blake3",
+    "rayon_threads": 4,
+    "target_features": {
+      "avx2": true,
+      "avx512f": true,
+      "gfni": true,
+      "neon": false,
+      "pclmulqdq": true,
+      "sha": true,
+      "vpclmulqdq": true
+    }
+  },
+  "bytes_total": 729696,
+  "check_ms_total_first_rep": 26.506659000000003,
+  "components_cached": 1,
+  "dir": "/home/ubuntu/results/ivc-followup-20261222/e10-flock-blake3/tower-aligned/flock-b3-inc-n4096-cut0-every1024-r2/prover/prefixes",
+  "files": 4,
+  "follow": true,
+  "mem_end": {
+    "process_peak_mib": 834.0390625,
+    "vmhwm_mib": 834.0390625,
+    "vmrss_mib": 628.33203125
+  },
+  "mode": "verify-prefixes",
+  "params": {
+    "every": 1024,
+    "format_version": 1,
+    "h0": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "max_hashes": 0,
+    "min_hashes": 0,
+    "opt": false,
+    "param_id": "6d18e55fd007651921ac459b56f27698a7176c89871690ae915bdcb38353070f",
+    "param_string": "flock-chain-prefix;version=1;domain=flock-blake3-chain-v1;flock=d5050a6baaccec3270c0609dd74c9f8d75dd5f24;pcs=ligerito-fast;statement=blake3-xof64-iterated-on-64-raw-bytes;schedule=dyadic-publications-ready-half-v1;every=1024;min_hashes=0;max_hashes=0;opt=0;h0=00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "schedule": "dyadic-publications-ready-half-v1"
+  },
+  "process_ms_to_here": 1429.927509,
+  "read_ms_total": 0.24534599999999998,
+  "rejected": [],
+  "replay_ms_total_first_rep": 0.48299899999999996,
+  "reps": 1,
+  "setup_log": [
+    {
+      "build_block_r1cs_ms": 1047.4380219999998,
+      "csc_lincheck_circuit_ms": 280.765258,
+      "mem_after": {
+        "process_peak_mib": 625.6875,
+        "vmhwm_mib": 625.6875,
+        "vmrss_mib": 625.6875
+      },
+      "mem_before": {
+        "process_peak_mib": 4.2578125,
+        "vmhwm_mib": 4.2578125,
+        "vmrss_mib": 4.2578125
+      },
+      "nu0": 11,
+      "what": "block_r1cs"
+    },
+    {
+      "digest_ms": 73.384983,
+      "mem_after": {
+        "process_peak_mib": 834.0390625,
+        "vmhwm_mib": 834.0390625,
+        "vmrss_mib": 626.51171875
+      },
+      "new_ms": 0.009758000000000001,
+      "nu": 11,
+      "what": "registry"
+    }
+  ],
+  "setup_ms_total": 1401.802879,
+  "steady_ms_total_first_rep": 27.054741000000085
+}

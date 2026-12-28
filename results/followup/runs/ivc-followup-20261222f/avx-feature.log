@@ -1,0 +1,20 @@
+/home/ubuntu/avx-feature-pkg.tar.gz: OK
+677c646b1dcaa7749750c9c7afe848e726dd937412cd1ec98a498b4387cc32a0  zmm=0 madd52=0  default
+1c2635614b78601c345d37b67be2bea815a200cbb0a16fe3b5568a62bdcb951e  zmm=13362 madd52=892  avx512
+10
+stored bytes at 1,024 and 1,284 hashes: default ok
+stored bytes at 1,024 and 1,284 hashes: avx512 ok
+default cached rep 1: n=16384 cached     runs=1 prover_s median 46.25 maxrss median 4741.7 MiB verify median 32.31 ms
+avx512 cached rep 1: n=16384 cached     runs=1 prover_s median 19.83 maxrss median 4219.1 MiB verify median 32.39 ms
+default low-memory rep 1: n=16384 low-memory runs=1 prover_s median 83.76 maxrss median 140.7 MiB verify median 32.22 ms
+avx512 low-memory rep 1: n=16384 low-memory runs=1 prover_s median 48.30 maxrss median 141.2 MiB verify median 32.16 ms
+avx512 cached rep 2: n=16384 cached     runs=1 prover_s median 19.79 maxrss median 4405.7 MiB verify median 32.21 ms
+default cached rep 2: n=16384 cached     runs=1 prover_s median 46.10 maxrss median 4733.7 MiB verify median 32.12 ms
+avx512 low-memory rep 2: n=16384 low-memory runs=1 prover_s median 48.28 maxrss median 140.2 MiB verify median 32.21 ms
+default low-memory rep 2: n=16384 low-memory runs=1 prover_s median 83.40 maxrss median 141.7 MiB verify median 32.23 ms
+cached     default  prover_s median  46.18 [46.25, 46.10]  default/this 1.00  rss  4738 MiB  sys  14.5 s  minor faults   9038975  Ginstr:u   1622  Gcycles:u   515
+cached     avx512   prover_s median  19.81 [19.83, 19.79]  default/this 2.33  rss  4312 MiB  sys   7.4 s  minor faults   4440239  Ginstr:u    385  Gcycles:u   200
+low-memory default  prover_s median  83.58 [83.76, 83.40]  default/this 1.00  rss   141 MiB  sys   5.7 s  minor faults     80643  Ginstr:u   3209  Gcycles:u   953
+low-memory avx512   prover_s median  48.29 [48.30, 48.28]  default/this 1.73  rss   141 MiB  sys   5.2 s  minor faults     72812  Ginstr:u   1073  Gcycles:u   458
+distinct outputs over all 2^14 runs (both binaries, both provers): 1 (must be 1)
+ALL_OK

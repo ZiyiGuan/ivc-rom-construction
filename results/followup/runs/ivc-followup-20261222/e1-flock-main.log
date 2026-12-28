@@ -1,0 +1,37 @@
+[1/18] n=1024 cutoff=quarter rep=1
+   done checks_ok=True prover 1.13s final 602076 B
+[2/18] n=1024 cutoff=zero rep=1
+   done checks_ok=True prover 1.39s final 887612 B
+[3/18] n=4096 cutoff=quarter rep=1
+   done checks_ok=True prover 1.15s final 707276 B
+[4/18] n=4096 cutoff=zero rep=1
+   done checks_ok=True prover 2.67s final 1579308 B
+[5/18] n=16384 cutoff=quarter rep=1
+   done checks_ok=True prover 1.43s final 657596 B
+[6/18] n=16384 cutoff=zero rep=1
+   done checks_ok=True prover 7.82s final 1969476 B
+[7/18] n=1024 cutoff=zero rep=2
+   done checks_ok=True prover 1.39s final 887612 B
+[8/18] n=4096 cutoff=quarter rep=2
+   done checks_ok=True prover 1.15s final 707276 B
+[9/18] n=4096 cutoff=zero rep=2
+   done checks_ok=True prover 2.65s final 1579308 B
+[10/18] n=16384 cutoff=quarter rep=2
+   done checks_ok=True prover 1.43s final 657596 B
+[11/18] n=16384 cutoff=zero rep=2
+   done checks_ok=True prover 7.91s final 1969476 B
+[12/18] n=1024 cutoff=quarter rep=2
+   done checks_ok=True prover 1.11s final 602076 B
+[13/18] n=4096 cutoff=quarter rep=3
+   done checks_ok=True prover 1.16s final 707276 B
+[14/18] n=4096 cutoff=zero rep=3
+   done checks_ok=True prover 2.68s final 1579308 B
+[15/18] n=16384 cutoff=quarter rep=3
+   done checks_ok=True prover 1.42s final 657596 B
+[16/18] n=16384 cutoff=zero rep=3
+   done checks_ok=True prover 7.80s final 1969476 B
+[17/18] n=1024 cutoff=quarter rep=3
+   done checks_ok=True prover 1.10s final 602076 B
+[18/18] n=1024 cutoff=zero rep=3
+   done checks_ok=True prover 1.37s final 887612 B
+{"out": "/home/ubuntu/results/ivc-followup-20261222/e1-flock-main", "runs": 18, "all_ok": true}

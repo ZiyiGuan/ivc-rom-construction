@@ -1,0 +1,46 @@
+plonky2 IVC: n=4096 batch=100 config=std k=17 workers=4
+circuit: 2^15 rows (30563 gates before build), 2 fixed-point iterations, probe 3.9s, build 9.3s, 20 gate types
+base (dummy) proof 6.51s
+publication   1:   100 hashes, 6 steps, 30.60s, 153852 bytes, verified in 5.6ms, 2d7695a887c45cb61a80757127afd676bd16341a5e1cf0f8cb6962e5fca42517
+publication   2:   200 hashes, 6 steps, 24.09s, 153852 bytes, verified in 5.6ms, 1115c4445b6e885f4e252a62b22f3332d93cffb385e87efcb750cb1a4513d836
+publication   3:   300 hashes, 6 steps, 24.13s, 153852 bytes, verified in 5.5ms, 7f3d43ae9cb555192e60c2f12eb7bbd3550ad4c613463a25f5a58d9d39bbaeb6
+publication   4:   400 hashes, 6 steps, 24.03s, 153852 bytes, verified in 5.6ms, d2115d6aa3621f323f2b6647f2873e4628e28dc84e0533740d8981e9e59a293e
+publication   5:   500 hashes, 6 steps, 24.08s, 153852 bytes, verified in 5.6ms, cd1c775ddf6d0408e6441cccdcdcde7a772347bcfcc8920343e732e919ff1565
+publication   6:   600 hashes, 6 steps, 24.01s, 153852 bytes, verified in 5.6ms, 771f8a751729f10bf705a86cd924518022dc689a65855f746cc5de16a740ac88
+publication   7:   700 hashes, 6 steps, 24.12s, 153852 bytes, verified in 5.6ms, e03c7df83b91bfcbb3e2e51291813c7aef77ff5d996a0ab0347db9476f1210cc
+publication   8:   800 hashes, 6 steps, 24.12s, 153852 bytes, verified in 5.6ms, acab39d6de9a73bd06a469225d81a1c37e3b8a06e43339d1ec60c34914d14c33
+publication   9:   900 hashes, 6 steps, 24.02s, 153852 bytes, verified in 5.6ms, ca3b4b6d41d02acd1e8fb05240bcc11e340c2db8d328e14f62540816c7b379a3
+publication  10:  1000 hashes, 6 steps, 24.02s, 153852 bytes, verified in 5.6ms, 36c1cb4f826ae42ceba848227e0c5f786178ca9dceca6772e5d728d09c30a2f6
+publication  11:  1100 hashes, 6 steps, 23.98s, 153852 bytes, verified in 5.6ms, 2d7773201482571dcb3a8f4d66dcfb19877e37005f46b3030164fe1587cc92f6
+publication  12:  1200 hashes, 6 steps, 23.98s, 153852 bytes, verified in 5.6ms, f22cf564f333d7567e51dbede0c94b51e344ecfd79bf69884b19a0b05ed8524a
+publication  13:  1300 hashes, 6 steps, 24.06s, 153852 bytes, verified in 5.8ms, 8e14455905f3eeeeea4bba34d615b8c404d696c32244b1b98e60225ad84a9f0f
+publication  14:  1400 hashes, 6 steps, 23.99s, 153852 bytes, verified in 5.6ms, 879d43d51809f98a9984af6da41a7b5ab15b13d2886e51d86d0e470943d03a12
+publication  15:  1500 hashes, 6 steps, 23.96s, 153852 bytes, verified in 5.6ms, 9d4d1940b5c0c6d09c10add9631806f9df9467884d3e9ce4a147113e27f5c02a
+publication  16:  1600 hashes, 6 steps, 23.98s, 153852 bytes, verified in 5.6ms, 94c9ed5a6defeedaf0ceca4b608250becda0bcd0d46036d4820a4e34994961c8
+publication  17:  1700 hashes, 6 steps, 23.94s, 153852 bytes, verified in 5.6ms, 91fd545776fa989632c98eeb8c1019f187d14346e2c5d5eb8908f9918a8b12a5
+publication  18:  1800 hashes, 6 steps, 23.96s, 153852 bytes, verified in 5.6ms, be806326b31499d0676bc616d8eaaa31d3bff13b4478c54fee03394c729d83a7
+publication  19:  1900 hashes, 6 steps, 23.98s, 153852 bytes, verified in 5.6ms, 3587f2c2592f3656c10d4389e4a25c58050aae9e7697aaa370897722974b78d5
+publication  20:  2000 hashes, 6 steps, 23.90s, 153852 bytes, verified in 5.6ms, 4aa241482140ae279432edae9365b656b054a9598a28b670340b72545068c117
+publication  21:  2100 hashes, 6 steps, 23.86s, 153852 bytes, verified in 5.6ms, 3dda4ab2cfcef0bd313c4f0a343f06a3bfc117b47fcdfc97b9b42733ea720aed
+publication  22:  2200 hashes, 6 steps, 23.91s, 153852 bytes, verified in 5.6ms, ac8db1b3f67acce057c0488f6e12c35bcc7e7eba2433d7ccb47403d20ab68304
+publication  23:  2300 hashes, 6 steps, 23.96s, 153852 bytes, verified in 5.6ms, d6b0edbd66c3b1fd6591a4d7184cd2a25e0173f68e717e26c700bc7d077fe43e
+publication  24:  2400 hashes, 6 steps, 23.88s, 153852 bytes, verified in 5.6ms, e190a2d251fc49ba989c970f8e376af2caac70222d41b8f9641d5f2f63f8d628
+publication  25:  2500 hashes, 6 steps, 23.88s, 153852 bytes, verified in 5.5ms, cd6a906bd5c2f2310204628ea3d30a5acd285c5f0e90d93b9644503158e2a530
+publication  26:  2600 hashes, 6 steps, 23.85s, 153852 bytes, verified in 5.5ms, 4da98a8cb0612c1656632583b546fb97963010f7367f2069740a98ac5d41c132
+publication  27:  2700 hashes, 6 steps, 23.93s, 153852 bytes, verified in 5.6ms, a8a6dd1b135a23c2318e29a59d67ca296d0308f3eee8b38cce9f90c05325d18f
+publication  28:  2800 hashes, 6 steps, 23.83s, 153852 bytes, verified in 5.6ms, 16bd26e4c77ecc2d3e42079bafb58e30e1bef09d0bf2fcb8c674f902c60cb9ad
+publication  29:  2900 hashes, 6 steps, 23.89s, 153852 bytes, verified in 5.6ms, f6886225198cadb7dd8192828ee1c55439fcb175f7ea168dc233e70b94359828
+publication  30:  3000 hashes, 6 steps, 23.99s, 153852 bytes, verified in 5.6ms, ab410df22884a685cd50d3c24d0e7020366eec5143a77071ec9c5b768ec594fa
+publication  31:  3100 hashes, 6 steps, 23.97s, 153852 bytes, verified in 5.5ms, 7e3f1cd9ae11e5c2a311528e40874b57d7d6b0a998c512e127476ba82884629e
+publication  32:  3200 hashes, 6 steps, 23.96s, 153852 bytes, verified in 5.5ms, 511149b58639a75e149b81dcb3e8cb56507f8f374435b8ecc08d2f30d019952a
+publication  33:  3300 hashes, 6 steps, 23.93s, 153852 bytes, verified in 5.5ms, 4a7bf48afeb99c026830f2b96138a6fdab06beba096f9aed728fa82affbb51ef
+publication  34:  3400 hashes, 6 steps, 23.93s, 153852 bytes, verified in 5.6ms, a6537fd426ab2091b71d5283c4f69c08ab8e590eb3f17dc6269fe32ba1e6650a
+publication  35:  3500 hashes, 6 steps, 23.90s, 153852 bytes, verified in 5.6ms, ed200f8bb328b9b1c5472d6445e3f49f3b5474b8cbe9728dd9ab5a87a6ed5c7b
+publication  36:  3600 hashes, 6 steps, 23.83s, 153852 bytes, verified in 5.6ms, d68fea8b8342db1de47ddb91e1b066453df131530224fff240822e01bafe26c4
+publication  37:  3700 hashes, 6 steps, 23.97s, 153852 bytes, verified in 5.6ms, b0032fefa2875e3c6fc3ef1523283946d073e28b39561c88019b5d8dfd9ff3df
+publication  38:  3800 hashes, 6 steps, 23.98s, 153852 bytes, verified in 5.6ms, bdda478a800485787370ed725492ea92cddf28e71c049054692565be5d7ea70e
+publication  39:  3900 hashes, 6 steps, 23.89s, 153852 bytes, verified in 5.6ms, 97e041270fba28e334eb6521d0649118999bd4eb148e01c80978809163821a1f
+publication  40:  4000 hashes, 6 steps, 23.94s, 153852 bytes, verified in 5.6ms, e41edf43e0f4f7cc8103f71ca384cbf1db6ac8111feb250810ff159075963dfb
+publication  41:  4096 hashes, 6 steps, 23.95s, 153852 bytes, verified in 5.6ms, f34fce81c22cd52be6ede2808cda3a2f269bb810d9b14bed56e3acaf9d6d1c35
+final: 153852 bytes, compressed 140559 bytes, digest f34fce81c22cd52be6ede2808cda3a2f269bb810d9b14bed56e3acaf9d6d1c35
+proving 989.2s over 246 steps; peak RSS 1361 MiB

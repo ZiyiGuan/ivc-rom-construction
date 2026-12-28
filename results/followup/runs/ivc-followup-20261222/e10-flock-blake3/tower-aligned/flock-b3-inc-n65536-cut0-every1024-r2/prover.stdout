@@ -1,0 +1,144 @@
+{
+  "abandoned_pending": [
+    {
+      "deadline": 96,
+      "hashes": 65536,
+      "pub_end": 64,
+      "pub_start": 0
+    },
+    {
+      "deadline": 66,
+      "hashes": 4096,
+      "pub_end": 64,
+      "pub_start": 60
+    },
+    {
+      "deadline": 68,
+      "hashes": 8192,
+      "pub_end": 64,
+      "pub_start": 56
+    },
+    {
+      "deadline": 72,
+      "hashes": 16384,
+      "pub_end": 64,
+      "pub_start": 48
+    },
+    {
+      "deadline": 80,
+      "hashes": 32768,
+      "pub_end": 64,
+      "pub_start": 32
+    }
+  ],
+  "abandoned_running": {
+    "deadline": 65,
+    "pub_end": 64,
+    "pub_start": 62
+  },
+  "block_r1cs_ms": 1402.004048,
+  "build": {
+    "debug_assertions": false,
+    "domain": "flock-blake3-chain-v1",
+    "env_PCS_TRACE": null,
+    "env_RAYON_NUM_THREADS": "4",
+    "hash": "blake3",
+    "rayon_threads": 4,
+    "target_features": {
+      "avx2": true,
+      "avx512f": true,
+      "gfni": true,
+      "neon": false,
+      "pclmulqdq": true,
+      "sha": true,
+      "vpclmulqdq": true
+    }
+  },
+  "every": 1024,
+  "h_final": "128cc171badbbe98955b230944f893fafbe016895d12a3b765464fc45bb85754b4b36f76aad448601853ea546063ce8535fe406652bb62e6676174a0cedcaaf1",
+  "intervals_done": 57,
+  "latency_max_ms": 418.97951500000005,
+  "latency_median_ms": 37.36648,
+  "latency_p99_ms": 282.088206,
+  "max_hashes": 0,
+  "mem_end": {
+    "process_peak_mib": 1582.23046875,
+    "vmhwm_mib": 1582.23046875,
+    "vmrss_mib": 1142.6328125
+  },
+  "min_hashes": 0,
+  "mode": "incremental",
+  "n": 65536,
+  "opt": false,
+  "prefix": {
+    "between_releases_ms": {
+      "max": 420.88874500000003,
+      "median": 38.888896,
+      "n": 63,
+      "p95": 176.72821,
+      "p99": 283.725141
+    },
+    "cumulative_follower_bytes": 21237568,
+    "cumulative_prefix_bytes": 86589840,
+    "final": {
+      "hashes": 65536,
+      "n_proofs": 5,
+      "prefix_bytes": 1864052,
+      "prefix_sha256": "b80f9b12163411345efdac6beaa4458b61738298aef84572a11d73099d2207eb",
+      "proof_bytes": 1863392,
+      "publication": 64,
+      "replay_hashes": 2048,
+      "state_bytes": 160
+    },
+    "max_prefix_bytes": 1925836,
+    "params": {
+      "every": 1024,
+      "format_version": 1,
+      "h0": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "max_hashes": 0,
+      "min_hashes": 0,
+      "opt": false,
+      "param_id": "6d18e55fd007651921ac459b56f27698a7176c89871690ae915bdcb38353070f",
+      "param_string": "flock-chain-prefix;version=1;domain=flock-blake3-chain-v1;flock=d5050a6baaccec3270c0609dd74c9f8d75dd5f24;pcs=ligerito-fast;statement=blake3-xof64-iterated-on-64-raw-bytes;schedule=dyadic-publications-ready-half-v1;every=1024;min_hashes=0;max_hashes=0;opt=0;h0=00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "schedule": "dyadic-publications-ready-half-v1"
+    },
+    "proof_store_peak_bytes": 2306704,
+    "release_latency_ms": {
+      "max": 419.217766,
+      "median": 37.650580000000005,
+      "n": 64,
+      "p95": 175.049019,
+      "p99": 282.238628
+    },
+    "wait_ms": {
+      "max": 418.97951500000005,
+      "median": 37.36648,
+      "n": 64,
+      "p95": 174.827744,
+      "p99": 282.088206
+    },
+    "write": "all"
+  },
+  "process_ms_to_here": 5201.099544,
+  "publications": 64,
+  "publications_released_within_1ms": 7,
+  "released_last_ms": 5200.815875,
+  "setup_log": [
+    {
+      "build_block_r1cs_ms": 1114.532197,
+      "csc_lincheck_circuit_ms": 287.333175,
+      "mem_after": {
+        "process_peak_mib": 627.15234375,
+        "vmhwm_mib": 627.15234375,
+        "vmrss_mib": 627.15234375
+      },
+      "mem_before": {
+        "process_peak_mib": 3.71875,
+        "vmhwm_mib": 3.71875,
+        "vmrss_mib": 3.58984375
+      },
+      "nu0": 11,
+      "what": "block_r1cs"
+    }
+  ]
+}

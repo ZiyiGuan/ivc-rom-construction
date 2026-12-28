@@ -1,0 +1,234 @@
+  [envelope rows live/target] b3 11090/11264 | b3b 10601/10752 | swap 10488/10496 | spread 812/1024 | pow 1020/1024 | family 1024/1024 | el600 2299/2304 | el602 92/256 | el500 420/512 | el400 366/512 | el0 26/256 | el601 156/256 | el8 66/256 | el318 1686/1792 | el890 410/512 | el891 512/512 | el892 512/512 | el900 36/256 | el901 812/1024 | el902 11028/11264 | el903 6772/6912 | el904 1230/1280 | publics 1866/3382 | acc_chain 152/160 | acc_main 0/896 | pass 0/96 | app 10/10
+  [envelope rows live/target] b3 11090/11264 | b3b 10601/10752 | swap 10488/10496 | spread 812/1024 | pow 1020/1024 | family 1024/1024 | el600 2299/2304 | el602 92/256 | el500 420/512 | el400 366/512 | el0 26/256 | el601 156/256 | el8 66/256 | el318 1686/1792 | el890 410/512 | el891 512/512 | el892 512/512 | el900 36/256 | el901 812/1024 | el902 11028/11264 | el903 6772/6912 | el904 1230/1280 | publics 1866/3382 | acc_chain 152/160 | acc_main 0/896 | pass 0/96 | app 10/10
+  [envelope rows live/target] b3 11090/11264 | b3b 10601/10752 | swap 10488/10496 | spread 812/1024 | pow 1020/1024 | family 1024/1024 | el600 2299/2304 | el602 92/256 | el500 420/512 | el400 366/512 | el0 26/256 | el601 156/256 | el8 66/256 | el318 1686/1792 | el890 410/512 | el891 512/512 | el892 512/512 | el900 36/256 | el901 812/1024 | el902 11028/11264 | el903 6772/6912 | el904 1230/1280 | publics 1866/3382 | acc_chain 152/160 | acc_main 0/896 | pass 0/96 | app 10/10
+  [envelope rows live/target] b3 9959/9984 | b3b 7093/7168 | swap 6188/6400 | spread 504/512 | pow 1922/2048 | family 1024/1024 | el600 2845/3072 | el602 7830/7936 | el500 552/768 | el400 1028/1280 | el0 212/256 | el601 184/256 | el8 1520/1536 | el318 2994/3072 | el890 380/512 | el891 512/512 | el892 512/512 | el900 34/256 | el901 504/512 | el902 3044/3072 | el903 3732/3840 | el904 678/768 | publics 2429/3382 | acc_chain 152/160 | acc_main 852/896 | pass 0/96 | app 10/10
+
+THE 2->1 RECURSION NODE (two children + 45 folds, ONE proof)
+  children: dense_m 29 / mu 23, one circuit, distinct FS points
+  regions: 2x the complete deferred verifier (swap assembly, shared slots)
+         + the fold region; CONNECTED: all points, z_partial lows, sigma fully,
+         and the matrix/element EVAL VALUES to the children's bound advice —
+         lagrange lows DERIVED in-circuit from each child's z_skip wire
+  outer: BLAKE rows 17152 across [9984, 7168] | nu 14 | dense_m 29 | mu 23 (cell slots: 300 gate + 1 public)
+  PER PROOF (online): fold 195 + child tapes 10 + witgen/trace 8 + witness asm 0 + prove 518 = 732 ms | verify 16 ms (DEFERRED 5 ms) | proof 217.8 KiB
+  SETUP: circuit build (per SHAPE, cacheable) 574 ms | tape pins+locates (shape-stable) 58 ms
+
+  [envelope rows live/target] b3 10367/10496 | b3b 7093/7168 | swap 6188/6400 | spread 504/512 | pow 2008/2048 | family 1024/1024 | el600 2871/3072 | el602 8162/8192 | el500 552/768 | el400 1110/1280 | el0 212/256 | el601 184/256 | el8 1520/1536 | el318 3130/3328 | el890 380/512 | el891 512/512 | el892 512/512 | el900 34/256 | el901 504/512 | el902 3044/3072 | el903 3732/3840 | el904 678/768 | publics 2437/3382 | acc_chain 152/160 | acc_main 852/896 | pass 90/96 | app 10/10
+
+THE 2->1 RECURSION NODE (two children + 46 folds, ONE proof)
+  children: dense_m 29 / mu 23, one circuit, distinct FS points
+  regions: 2x the complete deferred verifier (swap assembly, shared slots)
+         + the fold region; CONNECTED: all points, z_partial lows, sigma fully,
+         and the matrix/element EVAL VALUES to the children's bound advice —
+         lagrange lows DERIVED in-circuit from each child's z_skip wire
+  outer: BLAKE rows 17664 across [10496, 7168] | nu 14 | dense_m 29 | mu 23 (cell slots: 300 gate + 1 public)
+  PER PROOF (online): fold 147 + child tapes 10 + witgen/trace 8 + witness asm 0 + prove 522 = 687 ms | verify 15 ms (DEFERRED 5 ms) | proof 217.8 KiB
+  SETUP: circuit build (per SHAPE, cacheable) 543 ms | tape pins+locates (shape-stable) 59 ms
+
+{
+  "accepted": true,
+  "build": {
+    "avx2": true,
+    "avx512f": true,
+    "debug_assertions": false,
+    "env_RAYON_NUM_THREADS": "4",
+    "env_TOWER_LEAF_ZC": null,
+    "env_TOWER_OUTER_ZC": null,
+    "neon": false,
+    "os": "linux",
+    "rayon_threads": 4,
+    "target_arch": "x86_64",
+    "zerocheck": "rs"
+  },
+  "bundle_sha256": "9505ea7d9ae4380ddb9b0267f47c47cce81ccd13f2e3e14ff98e00c242c92e9b",
+  "bytes": 298031,
+  "claim": {
+    "h_end": "775e3585c1481917b7c24b662063e42546e21acbb01473aaa925e6fbf8692cfc",
+    "n_hashes": 524288
+  },
+  "cmd": "verify",
+  "config": "Sha256Chain128",
+  "hashes_per_leaf": 131072,
+  "maxrss_bytes": 9104822272,
+  "maxrss_bytes_after_vk": 9104822272,
+  "read_s": 0.000132527,
+  "statement": {
+    "h_end": "775e3585c1481917b7c24b662063e42546e21acbb01473aaa925e6fbf8692cfc",
+    "h_start": "0000000000000000000000000000000000000000000000000000000000000000",
+    "n_hashes": 524288,
+    "tag_h_end": "69975b0437c35a137e681f6437ab195fb00cfbca1654f19207414e36dab91d55",
+    "tag_h_start": "69975b0437c35a137e681f6437ab195fb00cfbca1654f19207414e36dab91d55"
+  },
+  "tamper": {
+    "all_rejected": true,
+    "cases": [
+      {
+        "case": "statement h_end (SHA-256 word 0) flipped",
+        "error": "verify_root_bytes: Discharge(Statement)",
+        "ms": 15.369391,
+        "rejected": true
+      },
+      {
+        "case": "statement h_end (SHA-256 word 7, top bit) flipped",
+        "error": "verify_root_bytes: Discharge(Statement)",
+        "ms": 15.388892,
+        "rejected": true
+      },
+      {
+        "case": "statement h_start (SHA-256 word 0) flipped",
+        "error": "verify_root_bytes: Discharge(Statement)",
+        "ms": 15.315646000000001,
+        "rejected": true
+      },
+      {
+        "case": "statement h_start (SHA-256 word 5) flipped",
+        "error": "verify_root_bytes: Discharge(Statement)",
+        "ms": 16.041363999999998,
+        "rejected": true
+      },
+      {
+        "case": "statement under a wrong IV word (tag of IV[0] ^ 1)",
+        "error": "verify_root_bytes: Discharge(Statement)",
+        "ms": 15.386495,
+        "rejected": true
+      },
+      {
+        "case": "statement under a wrong padding word (tag of PAD[15] = 512)",
+        "error": "verify_root_bytes: Discharge(Statement)",
+        "ms": 16.722601,
+        "rejected": true
+      },
+      {
+        "case": "statement under a wrong padding word (tag of PAD[8] = 0)",
+        "error": "verify_root_bytes: Discharge(Statement)",
+        "ms": 15.553495999999999,
+        "rejected": true
+      },
+      {
+        "case": "statement h_end tag word 0 flipped",
+        "error": "verify_root_bytes: Discharge(Statement)",
+        "ms": 15.48653,
+        "rejected": true
+      },
+      {
+        "case": "count + one leaf pair",
+        "error": "verify_root_bytes: Proof(CircuitMismatch)",
+        "ms": 0.24307399999999998,
+        "rejected": true
+      },
+      {
+        "case": "count - one leaf pair",
+        "error": "verify_root_bytes: Geometry",
+        "ms": 0.16264599999999999,
+        "rejected": true
+      },
+      {
+        "case": "count + 1",
+        "error": "verify_root_bytes: Geometry",
+        "ms": 0.15509,
+        "rejected": true
+      },
+      {
+        "case": "leaf-size tag doubled",
+        "error": "verify_root_bytes: VkMismatch",
+        "ms": 0.154168,
+        "rejected": true
+      },
+      {
+        "case": "config tag set to the BLAKE3 tower",
+        "error": "verify_root_bytes: VkMismatch",
+        "ms": 0.153745,
+        "rejected": true
+      },
+      {
+        "case": "root public: app word 0 (h_start) changed",
+        "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+        "ms": 0.540666,
+        "rejected": true
+      },
+      {
+        "case": "root public: app word 2 (tag) changed",
+        "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+        "ms": 0.577449,
+        "rejected": true
+      },
+      {
+        "case": "root public: app word 4 (h_end) changed",
+        "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+        "ms": 0.643081,
+        "rejected": true
+      },
+      {
+        "case": "root public: app word 7 (tag) changed",
+        "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+        "ms": 0.6318079999999999,
+        "rejected": true
+      },
+      {
+        "case": "root public: app word 9 (counter base) changed",
+        "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+        "ms": 0.444597,
+        "rejected": true
+      },
+      {
+        "case": "root public: middle word changed",
+        "error": "verify_root_bytes: Proof(Zerocheck(InvalidGrindingNonce { which: \"initial\" }))",
+        "ms": 0.584379,
+        "rejected": true
+      },
+      {
+        "case": "proof byte flipped near the end",
+        "error": "verify_root_bytes: Proof(PcsOpen(Ligerito))",
+        "ms": 14.88482,
+        "rejected": true
+      },
+      {
+        "case": "proof byte flipped in the middle",
+        "error": "verify_root_bytes: Proof(PcsOpen(Ligerito))",
+        "ms": 14.835499,
+        "rejected": true
+      },
+      {
+        "case": "truncated by one byte",
+        "error": "verify_root_bytes: Encoding(Bincode(Io(Kind(UnexpectedEof))))",
+        "ms": 0.242259,
+        "rejected": true
+      },
+      {
+        "case": "honest bundle, wrong claimed h_end",
+        "error": "consumer: h_end 775e3585c1481917b7c24b662063e42546e21acbb01473aaa925e6fbf8692cfc is not the claimed 775e3585c1481917b7c24b662063e42546e21acbb01473aaa925e6fbf8692cfd",
+        "ms": 61.008483000000005,
+        "rejected": true
+      },
+      {
+        "case": "honest bundle, wrong claimed count",
+        "error": "consumer: n_hashes 524288 is not the claimed 786432",
+        "ms": 59.567729,
+        "rejected": true
+      },
+      {
+        "case": "honest bundle, consumer expects the wrong-IV tag",
+        "error": "consumer: the certified states do not carry the expected binding tag",
+        "ms": 59.518271,
+        "rejected": true
+      }
+    ],
+    "n_cases": 25
+  },
+  "verify_s": [
+    0.0615051
+  ],
+  "vk_fingerprint": {
+    "base_circuit": "7c3a8cb2c172fd3199fe5e64cf493a7dd48f8b5db4b2853c58c6d1eeca3b8a65",
+    "blocks_per_leaf": 131072,
+    "chain_circuit": "7d110d4db74ec9f591ac34f050ac69dc51d1c4a6628896fb0e0ffb37fa7ac749",
+    "chain_registry": "a82bbced654ce310ac2bf0ce00d67c1968740097a5da2499b31dedd38c1987b9",
+    "config": "Sha256Chain128",
+    "fl_circuit": "f3e41078711157cf614bfd477a4769468e7eb3687412feb8934a74da7fc0d6e4",
+    "outer_registry": "6f47f168e6d719033879f1327ae4e0dda9c77de749afb1ec9eb9f616cf74647e",
+    "publics_len": 4544,
+    "steady_circuit": "8d15ac80d76965814326cb149886a493d9c97f3c187ece07cfb32c72e71ee065"
+  },
+  "vk_generate_s": 23.853696602,
+  "vmhwm_bytes": 9104822272
+}

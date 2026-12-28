@@ -1,0 +1,23 @@
+{
+  "backend": "bn254-hyperkzg",
+  "batch": 100,
+  "compress_every": null,
+  "folds": 41,
+  "mode": "fold-only",
+  "n": 4096,
+  "pp_digest": "5a2723ea1046f1e469d71e60ae7197159aea4a248ae1bf5f28df6fd5c0517b02",
+  "proofs": [
+    {
+      "bytes": 163456888,
+      "digest": "f34fce81c22cd52be6ede2808cda3a2f269bb810d9b14bed56e3acaf9d6d1c35",
+      "file": "final.bin",
+      "hashes": 4096,
+      "kind": "recursive",
+      "update": 41
+    }
+  ],
+  "schema": "nova_sha256_modes/1",
+  "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+  "system": "nova_sha256",
+  "verifier_material": "pp.bin"
+}

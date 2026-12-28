@@ -1,0 +1,25 @@
+[1/12] n=65536 cutoff=quarter rep=1
+   done checks_ok=True prover 5.13s final 1216956 B
+[2/12] n=65536 cutoff=zero rep=1
+   done checks_ok=True prover 30.16s final 2881892 B
+[3/12] n=262144 cutoff=quarter rep=1
+   done checks_ok=True prover 25.42s final 2470060 B
+[4/12] n=262144 cutoff=zero rep=1
+   done checks_ok=True prover 126.76s final 3831996 B
+[5/12] n=65536 cutoff=zero rep=2
+   done checks_ok=True prover 30.66s final 2881892 B
+[6/12] n=262144 cutoff=quarter rep=2
+   done checks_ok=True prover 25.51s final 2470060 B
+[7/12] n=262144 cutoff=zero rep=2
+   done checks_ok=True prover 126.35s final 3831996 B
+[8/12] n=65536 cutoff=quarter rep=2
+   done checks_ok=True prover 5.21s final 1216956 B
+[9/12] n=262144 cutoff=quarter rep=3
+   done checks_ok=True prover 25.77s final 2470060 B
+[10/12] n=262144 cutoff=zero rep=3
+   done checks_ok=True prover 127.31s final 3831996 B
+[11/12] n=65536 cutoff=quarter rep=3
+   done checks_ok=True prover 5.13s final 1216956 B
+[12/12] n=65536 cutoff=zero rep=3
+   done checks_ok=True prover 30.50s final 2881892 B
+{"out": "/home/ubuntu/results/ivc-followup-20261222/e1-flock-long", "runs": 12, "all_ok": true}

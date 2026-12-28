@@ -1,0 +1,458 @@
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling ark-serialize v0.6.0
+   Compiling ark-ff v0.6.0
+   Compiling ark-poly v0.6.0
+   Compiling ivc17 v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/prover)
+    Finished `release` profile [optimized] target(s) in 1m 25s
+     Running unittests src/lib.rs (hashchain/target/release/deps/ivc17-5d103101ebcff9c0)
+
+running 91 tests
+test cut::nibbles::nibble_prover_rejects_a_wide_live_value - should panic ... ok
+test batch::tests::finite_differences_and_endpoints ... ok
+test batch::tests::delayed_cover_and_wire_size ... ok
+test auth::tests::frames_bind_identifier_and_draw_count ... ok
+test batch::tests::reject_noncanonical_and_reordered ... ok
+test auth::tests::strict_decoding ... ok
+test cut::nibbles::installed_header_binds_the_alphabet ... ok
+test cut::shared_tests::version6_headers_and_raw_identifiers ... ok
+test cut::shared_tests::zero_branch_residuals_are_checked_per_certificate ... ok
+test cut::tests::binding_and_framing ... ok
+test batch::tests::joint_aggregate_and_independent_zero_checks ... ok
+test cut::tests::chunked_replay_checks_the_endpoint - should panic ... ok
+test cut::shared_tests::front_under_another_plan_header ... ok
+test cut::shared_tests::opening_of_another_cover_of_the_same_shape ... ok
+test batch::tests::line_degrees_on_arbitrary_inputs ... ok
+test cut::tests::grouped_replay_checks_the_endpoint - should panic ... ok
+test cut::shared_tests::wrong_transition_in_a_shared_test ... ok
+test cut::tests::inconsistent_lift_breaks_the_prover_sumcheck - should panic ... ok
+test auth::cache::tests::cached_cosets_match_streamed_openings ... ok
+test cut::tests::endpoint_rejects_one_wrong_transition_with_consistent_anchor ... ok
+test cut::shared_tests::twice_opened_tree ... ok
+test cut::tests::replay_checks_the_endpoint - should panic ... ok
+test cut::tests::replay_rejects_bad_stripes - should panic ... ok
+test cut::tests::replay_rejects_selective_mode - should panic ... ok
+test cut::tests::one_bad_auxiliary_cell_with_correct_public_endpoints ... ok
+test cut::tests::kept_layer_input_gives_identical_proofs ... ok
+test cut::tests::sync_replay_checks_the_checkpoints - should panic ... ok
+test cut::tests::sync_replay_checks_the_endpoint - should panic ... ok
+test cut::nibbles::nibble_endpoints_prove_verify_and_encode ... ok
+test cut::tests::mixed_rows_and_openings ... ok
+test field::tests::arithmetic ... ok
+test field::tests::field_axioms ... ok
+test field::tests::multilinear_weights_match_arkworks ... ok
+test cut::tests::replay_width_one_and_zero_input ... ok
+test field::tests::tower_basis_and_roots ... ok
+test gl::tests::base_and_ext_match_arkworks ... ok
+test fast::tests::transpose_and_forward ... ok
+test gl::tests::ext_basis_and_dot_match_field ... ok
+test cut::nibbles::nibble_grinding_endpoints ... ok
+test gl::tests::cubic_and_quartic_match_schoolbook ... ok
+test grind::tests::kinds_use_distinct_queries ... ok
+test gl::tests::long_accumulations_at_the_top_of_the_range ... ok
+test grind::tests::midstate_matches_the_binding ... ok
+test grind::tests::prove_then_check ... ok
+test grind::tests::cap_is_an_explicit_error ... ok
+test grind::tests::wrong_nonce_and_too_few_bits_are_rejected ... ok
+test local::fast::tests::top_input_matches_arkworks ... ok
+test local::grouped::tests::grid_messages_match_direct_sums ... ok
+test local::grouped::tests::schedules_cover_every_round ... ok
+test local::table::tests::benchmark_4096x1024 ... ignored, Four-thread native wire benchmark with a large reference table
+test cut::tests::cached_endpoint_parity_and_framing ... ok
+test grind::tests::smallest_nonce_and_determinism ... ok
+test machine::cut_starts_tests::early_exit_keeps_the_retained_trace ... ok
+test auth::tests::native_reference ... ok
+test machine::kept_tests::kept_input_equals_restored_input ... ok
+test machine::packed_trace_tests::signed_cell_round_trip ... ok
+test batch::tests::batch_and_resume_every_prefix ... ok
+test cut::tests::grouped_replay_matches_stored_proof ... ok
+test open::deadlines::tests::valid_authentication_does_not_replace_the_mixed_evaluation_check ... ok
+test cut::tests::chunked_replay_matches_sequential_replay ... ok
+test ntt::tests::coset_rows_match_arkworks ... ok
+test open::shared::tests::claim_digests ... ok
+test open::shared::tests::interleaved_layouts ... ok
+test open::shared::tests::recomputed_leaves_match_the_cache ... ok
+test open::shared::tests::regions_cover_the_opening ... ok
+test field::tests::reference_vectors ... ok
+test local::fast::tests::fast_wire_matches_arkworks ... ok
+test cut::tests::sync_replay_matches_stored_proof ... ok
+test open::tests::mixed_contraction ... ok
+test open::shared::tests::shared_openings_match_dense_claims ... ok
+test open::shared::tests::transcript_variants_layouts_and_identifiers ... ok
+test sections::tests::changing_widths_and_constant_rows ... ok
+test sections::tests::quadratic_sections_and_padding ... ok
+test stretch::tests::identity_and_separate_roles ... ok
+test local::table::tests::parity_and_fallback ... ok
+test stretch::tests::reject_invalid_parameters ... ok
+test stretch::tests::matches_explicit_empty_bindings ... ok
+test record::tests::both_residuals_on_arbitrary_statements ... ok
+test open::word_parity::opening_helpers_match_arkworks ... ok
+test cut::tests::grinding_endpoint_proofs ... ok
+test cut::tests::replayed_endpoint_has_identical_proof_at_every_stripe_size ... ok
+test open::fft_parity::raw_and_switch_trees_match_arkworks ... ok
+test local::wide::tests::parity_under_small_pair_limits ... ok
+test auth::tests::cosets_and_carries ... ok
+test cut::shared_tests::replayed_fronts_and_shared_tests_match_the_cached_prover ... ok
+test open::joint::tests::shared_opening ... ok
+test open::tests::contraction_and_recovery ... ok
+test machine::packed_trace_tests::deep_packed_trace_matches_dense ... ok
+test machine::tests::wrong_transition_with_consistent_authentication ... ok
+test cut::shared_tests::shared_tests_accept_honest_covers_and_reject_tampering ... ok
+test auth::tests::full_digest_trees ... ok
+
+test result: ok. 90 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 7.98s
+
+     Running unittests src/main.rs (hashchain/target/release/deps/ivc17-7941c906904ce239)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/chain.rs (hashchain/target/release/deps/chain-40bbb98155fd80ae)
+
+running 2 tests
+test zero_terminal_and_heterogeneous_width ... ok
+test every_update ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.98s
+
+     Running tests/deadlines.rs (hashchain/target/release/deps/deadlines-395c67e6624430de)
+
+running 2 tests
+test adaptive_messages_and_one_shared_inner_product ... ok
+test latest_message_cannot_change_earlier_challenges ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/golden.rs (hashchain/target/release/deps/golden-56f7bea52f92d34b)
+
+running 1 test
+test existing_formats_are_unchanged ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/joint.rs (hashchain/target/release/deps/joint-bc5e8150c60f94ac)
+
+running 1 test
+test joint_prefixes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.44s
+
+     Running tests/meter.rs (hashchain/target/release/deps/meter-de0c1584e331e4be)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/parity.rs (hashchain/target/release/deps/parity-abf629ecfff82253)
+
+running 1 test
+test native_parity ... ignored, requires standalone reference.cpp executable named by IVC17_REFERENCE
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/unified.rs (hashchain/target/release/deps/unified-35dc9a121ea9f931)
+
+running 1 test
+test direct_and_full_rank_reduction_share_one_verifier ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+
+   Doc-tests ivc17
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling ivc17-hashchain v0.1.0 (/home/ubuntu/art2/ivc-rom-artifact/prover/hashchain)
+    Finished `release` profile [optimized] target(s) in 15.25s
+     Running unittests src/lib.rs (target/release/deps/ivc17_hashchain-82a93525b7681dc2)
+
+running 32 tests
+test background::capped_equals_paired_until_a_longer_span_is_ready ... ok
+test background::capped_is_maximal_ready_cover ... ok
+test background::paired_deadlines ... ok
+test background::paired_is_maximal_ready_cover ... ok
+test background::radix_four_is_maximal_ready_cover ... ok
+test background::tests::compare_with_all_aligned_intervals ... ok
+test background::tests::examples ... ok
+test background::tests::shape_and_checkpoint_availability ... ok
+test chain::chain_from_zero ... ok
+test circuit::packed_tests::all_packed_presentations_match_dense ... ok
+test circuit::tests::hash_chain ... ok
+test circuit::tests::shape_and_all_rounds ... ok
+test counters::reads_vmhwm ... ok
+test counters::reports_peak_rss ... ok
+test sha256_circuit::native::tests::compiled_machine_keeps_the_structure ... ok
+test sha256_circuit::native::tests::every_single_cell_change_is_detected ... ok
+test sha256_circuit::native::tests::forcing_order_and_unread_cells ... ok
+test sha256_circuit::native::tests::honest_rows_agree_with_sha2 ... ok
+test sha256_circuit::native::tests::native_and_register_certificates_do_not_cross_verify ... ok
+test sha256_circuit::native::tests::nibble_conversions_are_canonical ... ok
+test sha256_circuit::native::tests::range_check_polynomials ... ok
+test sha256_circuit::native::tests::ranks_follow_the_round_structure ... ok
+test sha256_circuit::native::tests::semantics::compiled_machine_computes_fips_sums ... ok
+test sha256_circuit::native::tests::semantics::fips_reference_matches_sha2 ... ok
+test sha256_circuit::native::tests::semantics::semantic_check_rejects_mutations ... ok
+test sha256_circuit::native::tests::shape_and_layer_messages ... ok
+test sha256_circuit::packed_sha256_parity ... ok
+test sha256_circuit::registers::tests::decode_all_digits ... ok
+test sha256_circuit::registers::tests::four_bit_rows ... ok
+test sha256_circuit::registers::tests::single_bit_rows ... ok
+test sha256_circuit::registers::tests::thin_schedule_and_rows ... ok
+test sha256_circuit::tests::vectors ... ok
+
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 25.32s
+
+     Running unittests src/bin/background_sha256.rs (target/release/deps/background_sha256-e856baf69a39181d)
+
+running 5 tests
+test tests::cadences_publish_the_same_prefixes ... ok
+test tests::one_proof_lengths_and_schedule_work ... ok
+test tests::one_proof_schedule_and_split_timing ... ok
+test tests::small_schedules_end_to_end ... ok
+test tests::sweep_plans_and_presentations_match_the_calculator ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 478.61s
+
+    Finished `release` profile [optimized] target(s) in 0.05s
+native-paired-bcgm-g20 Verified saved presentation at 16384 in 28.02 ms. Passed 9 negative checks.
+native-t128 Verified saved presentation at 16384 in 26.18 ms. Passed 9 negative checks.
+{
+  "profile": "native-paired-bcgm-g20",
+  "n": 1024,
+  "workers": 4,
+  "mode": "cached",
+  "bounded": false,
+  "saved_all": false,
+  "publications": 11,
+  "wall_s": 2.957363057999828,
+  "self_verify_s": 0.153601434,
+  "prover_s": 2.803761623999828,
+  "longest_update_ms": 743.219467,
+  "final_bytes": 342694,
+  "verify_ms": 27.85,
+  "peak_live_heap_bytes": 428625480,
+  "publications_sha256": "a33a9621315bfc55c91f69d5eb4a24f9a21421ffc4ca5af2ed5057a5ab075709"
+}
+{
+  "profile": "native-paired-bcgm-g20",
+  "n": 1024,
+  "workers": 4,
+  "mode": "low-memory",
+  "bounded": true,
+  "saved_all": false,
+  "publications": 11,
+  "wall_s": 4.241758368001683,
+  "self_verify_s": 0.154306088,
+  "prover_s": 4.087452280001683,
+  "longest_update_ms": 1177.323319,
+  "final_bytes": 342694,
+  "verify_ms": 27.82,
+  "peak_live_heap_bytes": 66950254,
+  "publications_sha256": "a33a9621315bfc55c91f69d5eb4a24f9a21421ffc4ca5af2ed5057a5ab075709"
+}
+(1) sum_i 2^i bit_i(v) = v: ok
+deg R = 30
+(2) R = prod (v-s) * T, deg T = 14
+(3) gcd(T, v^p - v) = [1]
+limb output = v + R(v): ok
+Z_1 = prod_{s<2}(k-s), Z_2 = 16 prod_{s<4}(k-s), Z_3 = 256 prod_{s<8}(k-s): ok
+7 * 2^32 < 2^35 < p: True
+total degree of irreducible factors of T by factor degree: {14: 14}
+T has a root in F_{p^1}: False
+T has a root in F_{p^2}: False
+T has a root in F_{p^3}: False
+T has a root in F_{p^4}: False
+T | x^{p^14} - x: True
+gcd(x^{p^2} - x, T) = [1]
+gcd(x^{p^7} - x, T) = [1]
+installed n=    64 l= 113871 stated  113871 ok
+      tag widths 119..134
+installed n=   128 l= 125591 stated  125591 ok
+      tag widths 119..134
+installed n=   256 l= 148575 stated  148575 ok
+      tag widths 119..134
+installed n=   512 l= 194087 stated  194087 ok
+      tag widths 119..134
+installed n=  1024 l= 284655 stated  284655 ok
+      tag widths 119..134
+installed n=  2048 l= 118205 stated  118205 ok
+      tag widths 107..137
+installed n=  4096 l= 129027 stated  129027 ok
+      tag widths 107..137
+installed n=  8192 l= 155116 stated  155116 ok
+      tag widths 105..137
+installed n= 16384 l= 255292 stated  255292 ok
+      tag widths 109..136
+installed n= 32768 l= 212241 stated  212241 ok
+      tag widths 105..137
+installed n= 65536 l= 273161 stated  273161 ok
+      tag widths 105..137
+installed n=131072 l= 368031 stated  368031 ok
+      tag widths 105..137
+installed n=262144 l= 558133 stated  558133 ok
+      tag widths 105..137
+
+A1 n=    64 l= 111072
+A1 n=   128 l= 118632
+A1 n=   256 l= 133296
+A1 n=   512 l= 162168
+A1 n=  1024 l= 219456
+A1 n=  4096 l= 123496
+A1 n=  8192 l= 145544
+A1 n= 16384 l= 226536
+A1 final 16,384: 269072
+A1 final 1,284: 554072
+mu = 2^-255.9999999987
+e^(1/2) < 5/3: True
+
+=== installed plans ===
+n=    64 H=  8 m=[100, 83, 152] D=[100, 250, 457] theta=['0.50250', '0.25151', '0.25082']  max beta_2 = 2^-194.0089
+        largest undiscounted: a_1 = 2^-227.0743
+        near nu: block gamma 2^-194.0276
+        near nu: beta_1 2^-194.0917
+        near nu: beta_2 2^-194.0089
+n=   128 H= 16 m=[90, 83, 152] D=[90, 250, 457] theta=['0.50278', '0.25151', '0.25082']  max beta_2 = 2^-194.0089
+        largest undiscounted: a_1 = 2^-227.0743
+        near nu: block gamma 2^-194.0860
+        near nu: beta_1 2^-194.0917
+        near nu: beta_2 2^-194.0089
+n=   256 H= 32 m=[82, 83, 152] D=[82, 250, 457] theta=['0.50305', '0.25151', '0.25082']  max beta_2 = 2^-194.0089
+        largest undiscounted: a_1 = 2^-227.0743
+        near nu: block gamma 2^-194.0207
+        near nu: beta_1 2^-194.0917
+        near nu: beta_2 2^-194.0089
+n=   512 H= 64 m=[74, 83, 152] D=[74, 250, 457] theta=['0.50338', '0.25151', '0.25082']  max beta_2 = 2^-194.0089
+        largest undiscounted: a_1 = 2^-227.0743
+        near nu: block gamma 2^-194.0508
+        near nu: beta_1 2^-194.0917
+        near nu: beta_2 2^-194.0089
+        near nu: positions T_0 2^-194.2901
+n=  1024 H=128 m=[67, 83, 152] D=[67, 250, 457] theta=['0.50373', '0.25151', '0.25082']  max beta_2 = 2^-194.0089
+        largest undiscounted: a_1 = 2^-227.0743
+        near nu: block gamma 2^-194.0473
+        near nu: beta_1 2^-194.0917
+        near nu: beta_2 2^-194.0089
+        near nu: positions T_0 2^-194.1121
+n=  2048 H= 16 m=[14, 12, 11, 21] D=[66, 126, 243, 460] theta=['0.18309', '0.09207', '0.04620', '0.04525']  max block gamma = 2^-194.0791
+        largest undiscounted: a_1 = 2^-225.0569
+        near nu: block gamma 2^-194.0791
+        near nu: beta_3 2^-194.2938
+        near nu: positions T_3 2^-194.1760
+n=  4096 H= 32 m=[12, 12, 16, 21] D=[57, 126, 244, 460] theta=['0.18414', '0.09207', '0.06445', '0.04525']  max positions T_2 = 2^-194.0466
+        largest undiscounted: a_1 = 2^-225.0569
+        near nu: beta_3 2^-194.2938
+        near nu: positions T_2 2^-194.0466
+        near nu: positions T_3 2^-194.1760
+n=  8192 H= 32 m=[14, 16, 11, 21] D=[43, 114, 243, 460] theta=['0.25893', '0.12891', '0.04620', '0.04525']  max positions T_3 = 2^-194.1760
+        largest undiscounted: a_1 = 2^-224.3469
+        near nu: beta_3 2^-194.2938
+        near nu: positions T_3 2^-194.1760
+n= 16384 H= 64 m=[27, 30, 27, 27] D=[27, 91, 191, 409] theta=['0.50926', '0.25417', '0.12731', '0.06366']  max block gamma = 2^-194.1154
+        largest undiscounted: a_1 = 2^-225.0004
+        near nu: block gamma 2^-194.1154
+        near nu: beta_1 2^-194.2624
+        near nu: beta_3 2^-194.2086
+        near nu: positions T_0 2^-194.2614
+n= 32768 H= 64 m=[15, 12, 12, 19] D=[28, 86, 184, 416] theta=['0.36534', '0.13021', '0.06510', '0.04536']  max positions T_3 = 2^-194.0384
+        largest undiscounted: a_1 = 2^-224.1643
+        near nu: beta_1 2^-194.2706
+        near nu: beta_2 2^-194.1711
+        near nu: beta_3 2^-194.1803
+        near nu: positions T_3 2^-194.0384
+n= 65536 H= 64 m=[18, 11, 12, 19] D=[18, 79, 184, 416] theta=['0.51389', '0.13068', '0.06510', '0.04536']  max beta_1 = 2^-194.0131
+        largest undiscounted: a_1 = 2^-223.4108
+        near nu: block gamma 2^-194.1188
+        near nu: beta_1 2^-194.0131
+        near nu: beta_2 2^-194.1711
+        near nu: beta_3 2^-194.1803
+        near nu: positions T_3 2^-194.0384
+n=131072 H=128 m=[16, 11, 12, 19] D=[16, 79, 184, 416] theta=['0.51562', '0.13068', '0.06510', '0.04536']  max beta_1 = 2^-194.0131
+        largest undiscounted: a_1 = 2^-223.4108
+        near nu: block gamma 2^-194.2742
+        near nu: beta_1 2^-194.0131
+        near nu: beta_2 2^-194.1711
+        near nu: beta_3 2^-194.1803
+        near nu: positions T_3 2^-194.0384
+n=262144 H=256 m=[14, 11, 12, 19] D=[14, 79, 184, 416] theta=['0.51786', '0.13068', '0.06510', '0.04536']  max beta_1 = 2^-194.0131
+        largest undiscounted: a_1 = 2^-223.4108
+        near nu: beta_1 2^-194.0131
+        near nu: beta_2 2^-194.1711
+        near nu: beta_3 2^-194.1803
+        near nu: positions T_3 2^-194.0384
+
+=== configurations (installed) ===
+1284           nu = 2^-194.008950  bound = 2^-128.129592
+2^10           nu = 2^-194.008950  bound = 2^-128.129592
+2^12           nu = 2^-194.008950  bound = 2^-128.129592
+2^14           nu = 2^-194.046600  bound = 2^-128.146526
+2^14 cap 8192  nu = 2^-194.046600  bound = 2^-128.146526
+2^14 cap 4096  nu = 2^-194.046600  bound = 2^-128.146526
+2^16           nu = 2^-194.013138  bound = 2^-128.131488
+2^16 cap 8192  nu = 2^-194.046600  bound = 2^-128.146526
+2^16 cap 4096  nu = 2^-194.046600  bound = 2^-128.146526
+2^18           nu = 2^-194.013138  bound = 2^-128.131488
+2^18 cap 8192  nu = 2^-194.046600  bound = 2^-128.146526
+2^18 cap 4096  nu = 2^-194.046600  bound = 2^-128.146526
+union of all plans: nu = 2^-194.008950, bound 2^-128.129592
+2^14 nu <= 2^-194.0466 ? True
+1284 nu <= 2^-194.0089 ? True
+
+=== A1 plans ===
+n=    64 H=  8 m=[152, 152, 152] D=[152, 457, 457] E=2^['84.18', '87.99', '81.99'] theta=['0.50164', '0.25082', '0.25082']  max positions T_0 = 2^-130.4741
+        largest undiscounted: a_1 = 2^-225.3311
+        positions T_0 2^-130.4741
+        positions T_1 2^-131.7347
+        positions T_2 2^-131.7347
+        beta_1 2^-188.0089
+n=   128 H= 16 m=[152, 152, 152] D=[152, 457, 457] E=2^['84.18', '87.99', '81.99'] theta=['0.50164', '0.25082', '0.25082']  max positions T_0 = 2^-130.4741
+        largest undiscounted: a_1 = 2^-225.3311
+        positions T_0 2^-130.4741
+        positions T_1 2^-131.7347
+        positions T_2 2^-131.7347
+        beta_1 2^-188.0089
+n=   256 H= 32 m=[152, 152, 152] D=[152, 457, 457] E=2^['84.18', '87.99', '81.99'] theta=['0.50164', '0.25082', '0.25082']  max positions T_0 = 2^-130.4741
+        largest undiscounted: a_1 = 2^-225.3311
+        positions T_0 2^-130.4741
+        positions T_1 2^-131.7347
+        positions T_2 2^-131.7347
+        block gamma 2^-187.8163
+n=   512 H= 64 m=[152, 152, 152] D=[152, 457, 457] E=2^['84.18', '87.99', '81.99'] theta=['0.50164', '0.25082', '0.25082']  max positions T_0 = 2^-130.4741
+        largest undiscounted: a_1 = 2^-225.3311
+        positions T_0 2^-130.4741
+        positions T_1 2^-131.7347
+        positions T_2 2^-131.7347
+        block gamma 2^-186.8163
+n=  1024 H=128 m=[152, 152, 152] D=[152, 457, 457] E=2^['84.18', '87.99', '81.99'] theta=['0.50164', '0.25082', '0.25082']  max positions T_0 = 2^-130.4741
+        largest undiscounted: a_1 = 2^-225.3311
+        positions T_0 2^-130.4741
+        positions T_1 2^-131.7347
+        positions T_2 2^-131.7347
+        block gamma 2^-185.8163
+n=  4096 H= 64 m=[152, 152, 152, 152] D=[709, 2284, 3293, 3293] E=2^['100.68', '107.99', '105.49', '99.49'] theta=['0.17736', '0.06271', '0.04434', '0.04434']  max positions T_1 = 2^-131.8673
+        largest undiscounted: a_1 = 2^-217.6859
+        positions T_1 2^-131.8673
+        positions T_0 2^-132.2868
+        positions T_2 2^-132.3816
+        positions T_3 2^-132.3816
+n=  8192 H= 64 m=[152, 152, 152, 152] D=[457, 1570, 3293, 3293] E=2^['99.18', '105.59', '105.49', '99.49'] theta=['0.25082', '0.08868', '0.04434', '0.04434']  max positions T_0 = 2^-131.7347
+        largest undiscounted: a_1 = 2^-217.7678
+        positions T_0 2^-131.7347
+        positions T_1 2^-131.8484
+        positions T_2 2^-132.3816
+        positions T_3 2^-132.3816
+n= 16384 H= 64 m=[152, 152, 152, 152] D=[152, 457, 1066, 2284] E=2^['94.18', '97.99', '98.99', '99.09'] theta=['0.50164', '0.25082', '0.12541', '0.06271']  max positions T_0 = 2^-130.4741
+        largest undiscounted: a_1 = 2^-220.3311
+        positions T_0 2^-130.4741
+        positions T_2 2^-130.8247
+        positions T_1 2^-131.7347
+        positions T_3 2^-131.8673
+A1 nu = 2^-130.474091
+A1 1284 nu = 2^-130.474091
+A1 16384 nu = 2^-130.474091
+A1 level lambda = 128.31688728315381301025788792115353026830025456602244027198294368713164180341616
+  level 128.3168 holds: True
+  level 128.3169 holds: False
+  level 128.3 holds: True
+Checked both figures. Wrote 142 groups and 5 cutoff estimates to /home/ubuntu/art2/ivc-rom-artifact/results/out.

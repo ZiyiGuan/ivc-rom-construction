@@ -1,0 +1,19 @@
+SHA256 N=16384, B=100, 164 updates, (2539469, 10538) constraints, mode compress-once, setup 25.38s
+Compression keys 3.859s
+SHA256 1000 of 16384, folds 20.078s
+SHA256 2000 of 16384, folds 46.657s
+SHA256 3000 of 16384, folds 73.340s
+SHA256 4000 of 16384, folds 100.709s
+SHA256 5000 of 16384, folds 128.173s
+SHA256 6000 of 16384, folds 154.918s
+SHA256 7000 of 16384, folds 181.626s
+SHA256 8000 of 16384, folds 208.643s
+SHA256 9000 of 16384, folds 235.674s
+SHA256 10000 of 16384, folds 262.549s
+SHA256 11000 of 16384, folds 289.449s
+SHA256 12000 of 16384, folds 316.390s
+SHA256 13000 of 16384, folds 343.609s
+SHA256 14000 of 16384, folds 370.325s
+SHA256 15000 of 16384, folds 397.116s
+SHA256 16000 of 16384, folds 423.856s
+Released update 164 (16384 hashes): compressed 15552 bytes, fold 2.585s, compress 19.308s, encode 0.000s, write 0.000s

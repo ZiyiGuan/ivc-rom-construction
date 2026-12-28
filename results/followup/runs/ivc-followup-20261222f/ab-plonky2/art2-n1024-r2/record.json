@@ -1,0 +1,11 @@
+{
+  "digest": "73b858b1c953da71f6c3949a9042ce57ee7c79c0e564e2c7632e9ce99d73f968",
+  "verification_in_prover_s": 0.061512247,
+  "final_proof_bytes": 153852,
+  "system": "plonky2",
+  "n": 1024,
+  "batch": 100,
+  "threads": 4,
+  "wall_s": 268.92830925,
+  "prover_s": 268.866797003
+}

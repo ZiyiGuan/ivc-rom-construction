@@ -1,0 +1,13 @@
+[incremental] proved (0, 16] k=4 hashes=1600 deadline=24 174.3 ms bytes=353504
+[incremental] proved (16, 32] k=4 hashes=1600 deadline=40 72.4 ms bytes=353504
+[incremental] proved (0, 32] k=5 hashes=3200 deadline=48 189.6 ms bytes=370968
+[incremental] proved (32, 48] k=4 hashes=1600 deadline=56 62.6 ms bytes=353504
+[incremental] proved (48, 64] k=4 hashes=1600 deadline=72 62.0 ms bytes=353504
+[incremental] proved (32, 64] k=5 hashes=3200 deadline=80 96.3 ms bytes=370968
+[incremental] proved (64, 80] k=4 hashes=1600 deadline=88 61.2 ms bytes=353504
+[incremental] proved (80, 96] k=4 hashes=1600 deadline=104 67.5 ms bytes=353504
+[incremental] proved (64, 96] k=5 hashes=3200 deadline=112 95.7 ms bytes=370968
+[incremental] proved (96, 112] k=4 hashes=1600 deadline=120 67.1 ms bytes=353504
+[incremental] proved (112, 128] k=4 hashes=1600 deadline=136 71.0 ms bytes=353504
+[incremental] proved (96, 128] k=5 hashes=3200 deadline=144 105.8 ms bytes=370968
+[incremental] proved (128, 144] k=4 hashes=1600 deadline=152 57.5 ms bytes=353504

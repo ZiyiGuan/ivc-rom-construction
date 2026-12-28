@@ -1,0 +1,96 @@
+{
+  "n": 1700,
+  "batch": 100,
+  "k": 18,
+  "config": "std",
+  "threads": 4,
+  "order": [
+    "cyclic"
+  ],
+  "scheduled_chunks": 102,
+  "scheduled_publications": 17,
+  "digest": "91fd545776fa989632c98eeb8c1019f187d14346e2c5d5eb8908f9918a8b12a5",
+  "python": "3.12.3",
+  "max_chunks": null,
+  "cyclic": {
+    "process_wall_s": 392.4517124979993,
+    "complete": true,
+    "chunks": 102,
+    "hashes": 1700,
+    "degree_bits": 15,
+    "padded_rows": 32768,
+    "rows_before_padding": 32048,
+    "gates_before_build": 31963,
+    "num_public_inputs": 85,
+    "gate_types": 20,
+    "vk_sha256": "3b4ecb084fb2225483033a846d9ca02b05c05803dd042d00d079cadba87dc16d",
+    "setup": {
+      "base_proof_ms": 5996.981452,
+      "fixed_point_iterations": 2,
+      "fixed_point_probe_ms": 3547.57278,
+      "real_build_ms": 8449.913411000001,
+      "total_ms": 17994.476874
+    },
+    "inputs_ms": {
+      "median": 0.547188,
+      "p95": 0.597779,
+      "max": 0.609956,
+      "total": 56.376765999999996
+    },
+    "witness_ms": {
+      "median": 168.8242895,
+      "p95": 171.338211,
+      "max": 172.79206399999998,
+      "total": 17234.471513
+    },
+    "prove_ms": {
+      "median": 3488.720715,
+      "p95": 3533.835101,
+      "max": 3604.862656,
+      "total": 356501.1309089998
+    },
+    "chunk_ms": {
+      "median": 3657.9652804999996,
+      "p95": 3704.888078,
+      "max": 3774.5294679999997,
+      "total": 373792.92420799995
+    },
+    "publication_ms": {
+      "median": 21980.899181999997,
+      "p95": 22114.456196,
+      "max": 22114.456196,
+      "total": 373792.92420800007
+    },
+    "in_process_verify_ms": {
+      "median": 5.056286500000001,
+      "p95": 5.175234,
+      "max": 5.32599,
+      "total": 517.5345440000003
+    },
+    "prove_total_ms_with_base": 379789.90566000005,
+    "proof_bytes_all_chunks": 15692904,
+    "proof_bytes_per_chunk_min_max": [
+      153852,
+      153852
+    ],
+    "final_prefix_proof_bytes": 153852,
+    "rss_after_build_mib": 1362.35546875,
+    "peak_rss_mib": 1362.35546875,
+    "fresh_verification": {
+      "verified": true,
+      "verify_ms": [
+        5.048206,
+        4.910051999999999,
+        4.966296
+      ],
+      "vk_load_ms": [
+        0.036656999999999995,
+        0.020222999999999998,
+        0.019452
+      ],
+      "proof_bytes": 153852,
+      "negative_all_rejected": true,
+      "publications_verified": 17
+    }
+  }
+}
